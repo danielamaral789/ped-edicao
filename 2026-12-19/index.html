@@ -6,123 +6,310 @@
 <title>PED — Platform Engineering Daily</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f7f7f8; color: #111827; padding-bottom: 72px; }
-  header { padding: 28px 20px 8px; }
-  header h1 { font-size: 34px; letter-spacing: -1px; }
-  header .sub { color: #6b7280; font-size: 14px; margin-top: 2px; }
-  header .promessa { color: #374151; font-size: 15px; margin-top: 14px; line-height: 1.45; }
-  .busca { margin: 16px 20px 4px; position: relative; }
-  .busca input { width: 100%; padding: 13px 16px 13px 42px; font-size: 15px; border: 1px solid #e5e7eb; border-radius: 999px; background: #fff; outline: none; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #ececf0; color: #111827; padding-bottom: 72px; }
+  .app { max-width: 480px; margin: 0 auto; background: #fbfbfc; min-height: 100vh; box-shadow: 0 0 24px rgba(0,0,0,.06); }
+
+  /* Cabeçalho */
+  header { padding: 22px 20px 4px; }
+  .topo { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: #111827; color: #fff;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 15px; font-weight: 800; letter-spacing: .02em; flex: none; }
+  .marca h1 { font-size: 19px; letter-spacing: -.02em; line-height: 1.1; }
+  .marca .sub { color: #6b7280; font-size: 11.5px; margin-top: 1px; }
+  .icones { margin-left: auto; display: flex; gap: 6px; }
+  .icone { width: 40px; height: 40px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff;
+           display: flex; align-items: center; justify-content: center; cursor: pointer; color: #111827; }
+  .icone svg { width: 19px; height: 19px; }
+  .icone .ponto { position: relative; }
+  .data { color: #6b7280; font-size: 12.5px; margin-top: 22px; }
+  .saudacao { font-size: 27px; font-weight: 800; letter-spacing: -.03em; margin-top: 2px; }
+  .apoio { color: #4b5563; font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
+
+  /* Busca (abre pelo ícone) */
+  .busca { margin: 14px 20px 2px; position: relative; display: none; }
+  .busca.aberta { display: block; }
+  .busca input { width: 100%; padding: 11px 14px 11px 40px; font-size: 14px; border: 1px solid #e5e7eb;
+                 border-radius: 999px; background: #fff; outline: none; }
   .busca input:focus { border-color: #2563eb; }
   .busca .lupa { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 16px; }
-  .vazio { text-align: center; color: #6b7280; font-size: 14px; padding: 28px 20px; display: none; }
-  header .data { color: #9ca3af; font-size: 12px; margin-top: 10px; text-transform: uppercase; letter-spacing: .08em; }
-  .navdata { display: flex; justify-content: space-between; align-items: center; margin: 14px 20px 2px; }
-  .navbtn { font-size: 13px; font-weight: 600; color: #2563eb; text-decoration: none; background: #fff; border: 1px solid #e5e7eb; padding: 7px 13px; border-radius: 999px; }
+  .vazio { text-align: center; color: #6b7280; font-size: 13px; padding: 28px 20px; display: none; }
+
+  /* Chips de categoria */
+  .categorias { display: flex; gap: 8px; overflow-x: auto; padding: 16px 20px 6px; scrollbar-width: none; }
+  .categorias::-webkit-scrollbar { display: none; }
+  .cat { flex: none; font-size: 12.5px; font-weight: 600; color: #374151; background: #fff;
+         border: 1px solid #e5e7eb; padding: 7px 13px; border-radius: 999px; cursor: pointer; }
+  .cat.ativo { background: #111827; color: #fff; border-color: #111827; }
+
+  main { padding: 10px 16px 4px; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: #fff; border-radius: 18px; padding: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05);
+          border: 1px solid #f0f0f2; }
+  .meta { display: flex; gap: 8px; align-items: center; margin-bottom: 9px; flex-wrap: wrap; }
+  .chip { font-size: 9.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+          text-transform: uppercase; letter-spacing: .05em; }
+  .selo { font-size: 9.5px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 3px 9px; border-radius: 999px; }
+  .card h2 { font-size: 15px; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 6px; }
+  .card p { font-size: 13px; line-height: 1.5; color: #4b5563; margin-bottom: 12px; }
+  .rodape { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            border-top: 1px solid #f3f4f6; padding-top: 11px; }
+  .rodape a { font-size: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  .leitura { font-size: 11.5px; color: #9ca3af; white-space: nowrap; }
+
+  /* Cartões comuns: texto à esquerda, imagem quadrada encaixada à direita */
+  .card .linha { display: flex; gap: 14px; align-items: flex-start; }
+  .card .texto { flex: 1; min-width: 0; }
+  .card img.thumb { width: 32%; max-width: 120px; aspect-ratio: 1 / 1; object-fit: cover;
+                    border-radius: 14px; display: block; flex: none; }
+  .card .texto .rodape { flex-wrap: wrap; row-gap: 4px; }
+  /* Destaque */
+  .destaque { padding: 0; overflow: hidden; }
+  .destaque img { width: 100%; display: block; aspect-ratio: 16 / 8.2; object-fit: cover; }
+  .destaque .corpo { padding: 15px; }
+  .destaque h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
+  .destaque p { font-size: 13.5px; }
+
+  /* Mais recentes */
+  .secao { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 4px 0; }
+  .secao h3 { font-size: 16px; letter-spacing: -.01em; }
+  .secao a { font-size: 12.5px; color: #2563eb; text-decoration: none; font-weight: 600; }
+
+  /* Navegação por data, discreta */
+  .navdata { display: flex; justify-content: space-between; align-items: center; margin: 18px 20px 20px; }
+  .navbtn { font-size: 12px; font-weight: 600; color: #2563eb; text-decoration: none; background: #fff;
+            border: 1px solid #e5e7eb; padding: 7px 13px; border-radius: 999px; }
   .navbtn.off { color: #d1d5db; }
-  .navhoje { font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: .06em; }
-  main { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
-  .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-  .meta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-  .chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
-  .selo { font-size: 11px; font-weight: 600; color: #b45309; background: #fef3c7; padding: 3px 9px; border-radius: 999px; }
-  .card h2 { font-size: 17px; line-height: 1.35; margin-bottom: 6px; }
-  .card p { font-size: 14px; line-height: 1.5; color: #4b5563; margin-bottom: 10px; }
-  .card a { font-size: 13px; color: #2563eb; text-decoration: none; font-weight: 600; }
-  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #111827; color: #9ca3af; display: flex; align-items: center; justify-content: center; font-size: 12px; letter-spacing: .06em; }
+  .navhoje { font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: .06em; }
+
+  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #111827; color: #9ca3af;
+                  display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: .06em; z-index: 10; }
 </style>
 </head>
 <body>
+<div class="app">
 <header>
-  <h1>PED</h1>
-  <div class="sub">Platform Engineering Daily</div>
-  <p class="promessa">Um app de notícias de verdade. Em 5 minutos, você sabe o que importa em Platform Engineering hoje, sem caçar em 20 sites em inglês.</p>
-  <div class="data">Edição de sábado, 19 de dezembro de 2026</div>
+  <div class="topo">
+    <div class="logo">PED</div>
+    <div class="marca">
+      <h1>PED</h1>
+      <div class="sub">Platform Engineering Daily</div>
+    </div>
+    <div class="icones">
+      <button class="icone" id="btn-busca" aria-label="Pesquisar na edição">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icone" aria-label="Notificações">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="data">Sábado, 19 de dezembro</div>
+  <div class="saudacao">Bom dia.</div>
+  <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
 </header>
-<nav class="navdata"><a class="navbtn" href="../2026-12-18/">‹ 18 dez</a><span class="navhoje">19 dez 2026</span><a class="navbtn" href="../2026-12-20/">20 dez ›</a></nav>
-<div class="busca">
+
+<div class="busca" id="busca-caixa">
   <span class="lupa">⌕</span>
   <input id="busca" type="search" placeholder="Pesquisar na edição, ex.: aap, kernel, kubernetes" autocomplete="off">
 </div>
-<div class="vazio" id="vazio">Nada nesta edição com esse termo.</div>
+
+<nav class="categorias" id="categorias">
+  <button class="cat ativo" data-cat="">Para você</button>
+  <button class="cat" data-cat="kubernetes">Kubernetes</button>
+  <button class="cat" data-cat="devops">DevOps</button>
+  <button class="cat" data-cat="cloud">Cloud</button>
+  <button class="cat" data-cat="arquitetura">Arquitetura</button>
+  <button class="cat" data-cat="carreira">Carreira</button>
+</nav>
+
+<div class="vazio" id="vazio">Nada nesta edição com esse filtro.</div>
+
 <main>
-    <article class="card">
+    <article class="card destaque" data-cats="kubernetes devops cloud">
+      <img src="../img/openshift.svg" alt="Ilustração de contêineres e nuvem">
+      <div class="corpo">
+        <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span><span class="selo">Atualização</span></div>
+        <h2>OpenShift 4.18.64: atualização Critical</h2>
+        <p>A Red Hat publicou a atualização Critical do OpenShift Container Platform 4.18.64, com correções de bugs e de segurança (RHSA-2026:115812).</p>
+        <div class="rodape">
+          <a href="https://access.redhat.com/errata/RHSA-2026:115812" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-cats="kubernetes devops cloud">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span><span class="selo">Não confirmado</span></div>
       <h2>OpenShift 5 lançado, segundo resumo de anúncio da Red Hat</h2>
       <p>Segundo resumo de anúncio da Red Hat datado de 18 de dezembro, o OpenShift 5 foi lançado com criptografia pós-quântica, políticas de rede estritas e melhor suporte a máquinas virtuais e cargas de IA.</p>
-      <a href="https://codenews.app/story/423372-red-hat-openshift-5-released" target="_blank" rel="noopener">Fonte: codenews.app ↗</a>
+      <div class="rodape">
+          <a href="https://codenews.app/story/423372-red-hat-openshift-5-released" target="_blank" rel="noopener">Fonte: codenews.app ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/openshift.svg" alt="Ilustração de contêineres e nuvem" loading="lazy">
+      </div>
     </article>
-    <article class="card">
-      <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span><span class="selo">Atualização</span></div>
-      <h2>OpenShift 4.18.64: atualização Critical</h2>
-      <p>A Red Hat publicou a atualização Critical do OpenShift Container Platform 4.18.64, com correções de bugs e de segurança (RHSA-2026:115812).</p>
-      <a href="https://access.redhat.com/errata/RHSA-2026:115812" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
-    </article>
-    <article class="card">
+    <article class="card" data-cats="devops">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">AAP</span><span class="selo">Atualização</span></div>
       <h2>AAP 2.6: correção de privilégios no automation-gateway</h2>
       <p>A Red Hat publicou atualização Important de segurança e correções do Ansible Automation Platform 2.6 (RHSA-2026:118913), incluindo correção no automation-gateway relacionada à atribuição incorreta de privilégios.</p>
-      <a href="https://access.redhat.com/errata/RHSA-2026:118913" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+      <div class="rodape">
+          <a href="https://access.redhat.com/errata/RHSA-2026:118913" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/aap.svg" alt="Ilustração de automação com engrenagens" loading="lazy">
+      </div>
     </article>
-    <article class="card">
+    <article class="card" data-cats="devops">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">AAP</span><span class="selo">Atualização</span></div>
       <h2>AAP 2.6: atualização de containers (RHSA-2026:118847)</h2>
       <p>A Red Hat publicou a atualização de containers do Ansible Automation Platform 2.6 (RHSA-2026:118847), classificada como Important.</p>
-      <a href="https://access.redhat.com/errata/RHSA-2026:118847" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+      <div class="rodape">
+          <a href="https://access.redhat.com/errata/RHSA-2026:118847" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/aap.svg" alt="Ilustração de automação com engrenagens" loading="lazy">
+      </div>
     </article>
-    <article class="card">
+    <article class="card" data-cats="kubernetes devops arquitetura">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#2563eb1a;color:#2563eb">Platform Engineering</span></div>
       <h2>HCP Terraform: investigação concluída sem acesso a dados de clientes</h2>
       <p>Atualização de 18 de dezembro relata que a HashiCorp concluiu a investigação do HCP Terraform sem evidência de acesso a dados de clientes por comprometimento da plataforma ou criptográfico, com reativação do auto-apply pelos clientes e exportação de logs de auditoria antes de 28 de dezembro.</p>
-      <a href="https://hacktrack.io/blog/hashicorp-investigates-ci-breach-that-may-have-exposed-its-software-signing-keys" target="_blank" rel="noopener">Fonte: hacktrack.io ↗</a>
+      <div class="rodape">
+          <a href="https://hacktrack.io/blog/hashicorp-investigates-ci-breach-that-may-have-exposed-its-software-signing-keys" target="_blank" rel="noopener">Fonte: hacktrack.io ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/plataforma.svg" alt="Ilustração de camadas de plataforma" loading="lazy">
+      </div>
     </article>
-    <article class="card">
+    <article class="card" data-cats="devops">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">Ansible</span></div>
       <h2>cisco.ios v12.0.0 chega com breaking changes em BGP</h2>
       <p>A collection cisco.ios v12.0.0 foi lançada como major release com breaking changes nos módulos de recursos BGP, removendo bmp.server, bmp.server_options e neighbors.bmp_activate.server e adicionando ios_ip_sla_global e ios_track_objects.</p>
-      <a href="https://forum.ansible.com/t/release-announcement-cisco-ios-v12-0-0-release/46988" target="_blank" rel="noopener">Fonte: forum.ansible.com ↗</a>
+      <div class="rodape">
+          <a href="https://forum.ansible.com/t/release-announcement-cisco-ios-v12-0-0-release/46988" target="_blank" rel="noopener">Fonte: forum.ansible.com ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/aap.svg" alt="Ilustração de automação com engrenagens" loading="lazy">
+      </div>
     </article>
-    <article class="card">
+    <article class="card" data-cats="devops cloud">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span></div>
       <h2>kpatch Critical para o kernel 6.12.0-264.20.1</h2>
       <p>A Red Hat publicou atualização Critical de kpatch para o kernel-6.12.0-264.20.1.el10_3 (RHSA-2026:118891), incluindo correção em bpf relacionada à liberação de programa cBPF de reuseport após RCU.</p>
-      <a href="https://access.redhat.com/errata/RHSA-2026:118891" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+      <div class="rodape">
+          <a href="https://access.redhat.com/errata/RHSA-2026:118891" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/seguranca.svg" alt="Ilustração de segurança" loading="lazy">
+      </div>
     </article>
-    <article class="card">
+    <div class="secao" id="secao-recentes">
+      <h3>Mais recentes</h3>
+      <a href="../2026-12-18/">Ver tudo ›</a>
+    </div>
+    <article class="card recente" data-cats="arquitetura carreira">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#16a34a1a;color:#16a34a">IA</span></div>
       <h2>Google apresenta o Gemini Helium, para até 25 agentes</h2>
       <p>O Google apresentou o Gemini Helium, modelo mais rápido capaz de trabalhar com até 25 agentes ao mesmo tempo em tarefas que exigem várias ferramentas.</p>
-      <a href="https://www.mundoia.com.ar/google-gemini-helium-agentes-inteligencia-artificial/" target="_blank" rel="noopener">Fonte: www.mundoia.com.ar ↗</a>
+      <div class="rodape">
+          <a href="https://www.mundoia.com.ar/google-gemini-helium-agentes-inteligencia-artificial/" target="_blank" rel="noopener">Fonte: www.mundoia.com.ar ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/ia.svg" alt="Ilustração de robô e rede neural" loading="lazy">
+      </div>
     </article>
-    <article class="card">
+    <article class="card recente" data-cats="cloud carreira">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#ca8a041a;color:#ca8a04">Mercado</span></div>
       <h2>Capex de hyperscalers em IA passa de US$ 907 bilhões no trimestre</h2>
       <p>Os gastos anualizados das hyperscalers com infraestrutura passaram de US$ 907,4 bilhões no terceiro trimestre, alta de 97,2% em um ano, mostrando a escala da corrida por capacidade de IA.</p>
-      <a href="https://AWSHUB.com.br/noticia/capex-das-hyperscalers-em-ia-ultrapassa-us-907-bilhoes-no-terceiro-trimestre" target="_blank" rel="noopener">Fonte: awshub.com.br ↗</a>
+      <div class="rodape">
+          <a href="https://AWSHUB.com.br/noticia/capex-das-hyperscalers-em-ia-ultrapassa-us-907-bilhoes-no-terceiro-trimestre" target="_blank" rel="noopener">Fonte: awshub.com.br ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/mercado.svg" alt="Ilustração de chip e circuito" loading="lazy">
+      </div>
     </article>
-    <article class="card">
+    <article class="card recente" data-cats="carreira">
+      <div class="linha">
+        <div class="texto">
       <div class="meta"><span class="chip" style="background:#0d94881a;color:#0d9488">Brasil</span><span class="selo">Proposta</span></div>
       <h2>Congresso busca consenso para votar a regulamentação da IA</h2>
       <p>Após a aprovação do Orçamento, o Congresso busca consenso para votar a regulamentação da IA na segunda-feira (21), última chance antes do recesso que começa em 23 de dezembro.</p>
-      <a href="https://noticiaes.com.br/m/apos-orcamento-congresso-deve-buscar-consenso-sobre-regulamentacao-da-ia.html" target="_blank" rel="noopener">Fonte: noticiaes.com.br ↗</a>
+      <div class="rodape">
+          <a href="https://noticiaes.com.br/m/apos-orcamento-congresso-deve-buscar-consenso-sobre-regulamentacao-da-ia.html" target="_blank" rel="noopener">Fonte: noticiaes.com.br ↗</a>
+          <span class="leitura">◷ 1 min de leitura</span>
+        </div>
+        </div>
+        <img class="thumb" src="../img/brasil.svg" alt="Ilustração de prédio governamental e balança" loading="lazy">
+      </div>
     </article>
 </main>
+
+<nav class="navdata"><a class="navbtn" href="../2026-12-18/">‹ 18 dez</a><span class="navhoje">19 dez 2026</span><a class="navbtn" href="../2026-12-20/">20 dez ›</a></nav>
+</div>
+
 <footer class="banner">ESPAÇO PUBLICITÁRIO</footer>
+
 <script>
   const input = document.getElementById('busca');
+  const caixa = document.getElementById('busca-caixa');
   const cards = document.querySelectorAll('.card');
   const vazio = document.getElementById('vazio');
+  const secao = document.getElementById('secao-recentes');
+  const botoes = document.querySelectorAll('.cat');
+  let categoria = '';
   const normalizar = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  input.addEventListener('input', () => {
+
+  function filtrar() {
     const termo = normalizar(input.value.trim());
-    let visiveis = 0;
+    let visiveis = 0, recentesVisiveis = 0;
     cards.forEach(card => {
-      const mostra = !termo || normalizar(card.textContent).includes(termo);
+      const okCat = !categoria || (card.dataset.cats || '').split(' ').includes(categoria);
+      const okTermo = !termo || normalizar(card.textContent).includes(termo);
+      const mostra = okCat && okTermo;
       card.style.display = mostra ? '' : 'none';
-      if (mostra) visiveis++;
+      if (mostra) { visiveis++; if (card.classList.contains('recente')) recentesVisiveis++; }
     });
     vazio.style.display = visiveis ? 'none' : 'block';
+    secao.style.display = recentesVisiveis ? '' : 'none';
+  }
+
+  document.getElementById('btn-busca').addEventListener('click', () => {
+    caixa.classList.toggle('aberta');
+    if (caixa.classList.contains('aberta')) input.focus();
+    else { input.value = ''; filtrar(); }
   });
+  input.addEventListener('input', filtrar);
+  botoes.forEach(btn => btn.addEventListener('click', () => {
+    botoes.forEach(b => b.classList.remove('ativo'));
+    btn.classList.add('ativo');
+    categoria = btn.dataset.cat;
+    filtrar();
+  }));
 </script>
 </body>
 </html>
