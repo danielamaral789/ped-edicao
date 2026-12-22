@@ -13,7 +13,7 @@ Obrigado pelo interesse. O PED — Platform Engineering Daily é um app de notí
 - Manchete caça-clique.
 - Rumor ou não confirmado sem selo claro.
 - Opinião disfarçada de notícia.
-- Item repetido dos últimos 7 dias sem mudança material.
+- Item repetido dos últimos 7 dias sem mudança material. (CVE ou errata publicada sobre assunto já coberto é mudança material: entra como **Atualização**, com o ID no título e relação com a edição anterior.)
 - Propaganda fora do banner pequeno embaixo — nada de tela cheia, nada disfarçado de notícia.
 - Conteúdo sem fonte e link.
 

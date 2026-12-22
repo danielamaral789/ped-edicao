@@ -19,7 +19,7 @@ Este repositório guarda a página das edições, publicada em https://danielama
 
 1. Busca e filtro das notícias do dia anterior, com Platform Engineering na frente e Brasil/economia pelo ângulo do setor.
 2. Checagem de cada item: fonte original identificada, com link; fato, proposta ou rumor — rumor e não confirmado ganham selo claro, nunca entram disfarçados.
-3. Trava anti-repetição: o que já saiu nos últimos 7 dias fica fora, e só volta com mudança material, marcado como **Atualização** e dizendo o que mudou.
+3. Trava anti-repetição: o que já saiu nos últimos 7 dias fica fora, e só volta com mudança material, marcado como **Atualização** e dizendo o que mudou. Notícia de segurança sempre cita o ID da CVE e/ou da errata, e CVE ou errata publicada sobre assunto já coberto sempre volta como atualização, relacionando com a edição anterior em que o assunto apareceu.
 4. Conteúdo internacional traduzido e resumido em português, mantendo o link para a fonte original.
 5. A notícia mais importante do dia vira a manchete, com cartão de destaque; as demais vêm em cartões enxutos, cada um com ilustração, contexto e fonte.
 6. Publicação: a edição nova entra na pasta da data e também vira a página da raiz.
