@@ -81,8 +81,14 @@
   .navbtn.off { color: #d1d5db; }
   .navhoje { font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: .06em; }
 
-  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #111827; color: #9ca3af;
-                  display: flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: .06em; z-index: 10; }
+  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #111827; color: #f9fafb;
+                  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 12px; z-index: 10; }
+  footer.banner img { height: 44px; width: 72px; object-fit: cover; border-radius: 8px; flex: none; }
+  footer.banner .adtexto { line-height: 1.25; min-width: 0; }
+  footer.banner .adtitulo { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer.banner .adapoio { font-size: 11px; color: #d1d5db; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer.banner .adselo { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+                          color: #111827; background: #fbbf24; border-radius: 4px; padding: 2px 5px; flex: none; }
 </style>
 </head>
 <body>
@@ -262,7 +268,7 @@
 <nav class="navdata"><span class="navbtn off">‹</span><span class="navhoje">16 dez 2026</span><a class="navbtn" href="../2026-12-17/">17 dez ›</a></nav>
 </div>
 
-<footer class="banner">ESPAÇO PUBLICITÁRIO</footer>
+<footer class="banner"><img src="../img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
 
 <script>
   const input = document.getElementById('busca');
