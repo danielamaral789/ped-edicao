@@ -11,6 +11,11 @@
   header h1 { font-size: 34px; letter-spacing: -1px; }
   header .sub { color: #6b7280; font-size: 14px; margin-top: 2px; }
   header .promessa { color: #374151; font-size: 15px; margin-top: 14px; line-height: 1.45; }
+  .busca { margin: 16px 20px 4px; position: relative; }
+  .busca input { width: 100%; padding: 13px 16px 13px 42px; font-size: 15px; border: 1px solid #e5e7eb; border-radius: 999px; background: #fff; outline: none; }
+  .busca input:focus { border-color: #2563eb; }
+  .busca .lupa { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 16px; }
+  .vazio { text-align: center; color: #6b7280; font-size: 14px; padding: 28px 20px; display: none; }
   header .data { color: #9ca3af; font-size: 12px; margin-top: 10px; text-transform: uppercase; letter-spacing: .08em; }
   main { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
   .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
@@ -30,6 +35,11 @@
   <p class="promessa">Um app de notícias de verdade. Em 5 minutos, você sabe o que importa em Platform Engineering hoje, sem caçar em 20 sites em inglês.</p>
   <div class="data">Edição de terça, 22 de dezembro de 2026</div>
 </header>
+<div class="busca">
+  <span class="lupa">⌕</span>
+  <input id="busca" type="search" placeholder="Pesquisar na edição, ex.: aap, kernel, kubernetes" autocomplete="off">
+</div>
+<div class="vazio" id="vazio">Nada na edição de hoje com esse termo.</div>
 <main>
     <article class="card">
       <div class="meta"><span class="chip" style="background:#2563eb1a;color:#2563eb">Platform Engineering</span></div>
@@ -87,5 +97,21 @@
     </article>
 </main>
 <footer class="banner">ESPAÇO PUBLICITÁRIO</footer>
+<script>
+  const input = document.getElementById('busca');
+  const cards = document.querySelectorAll('.card');
+  const vazio = document.getElementById('vazio');
+  const normalizar = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  input.addEventListener('input', () => {
+    const termo = normalizar(input.value.trim());
+    let visiveis = 0;
+    cards.forEach(card => {
+      const mostra = !termo || normalizar(card.textContent).includes(termo);
+      card.style.display = mostra ? '' : 'none';
+      if (mostra) visiveis++;
+    });
+    vazio.style.display = visiveis ? 'none' : 'block';
+  });
+</script>
 </body>
 </html>
