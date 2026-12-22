@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PED — Platform Engineering Daily</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f7f7f8; color: #111827; padding-bottom: 72px; }
+  header { padding: 28px 20px 8px; }
+  header h1 { font-size: 34px; letter-spacing: -1px; }
+  header .sub { color: #6b7280; font-size: 14px; margin-top: 2px; }
+  header .promessa { color: #374151; font-size: 15px; margin-top: 14px; line-height: 1.45; }
+  header .data { color: #9ca3af; font-size: 12px; margin-top: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  main { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .meta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+  .selo { font-size: 11px; font-weight: 600; color: #b45309; background: #fef3c7; padding: 3px 9px; border-radius: 999px; }
+  .card h2 { font-size: 17px; line-height: 1.35; margin-bottom: 6px; }
+  .card p { font-size: 14px; line-height: 1.5; color: #4b5563; margin-bottom: 10px; }
+  .card a { font-size: 13px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #111827; color: #9ca3af; display: flex; align-items: center; justify-content: center; font-size: 12px; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PED</h1>
+  <div class="sub">Platform Engineering Daily</div>
+  <p class="promessa">Um app de notícias de verdade. Em 5 minutos, você sabe o que importa em Platform Engineering hoje, sem caçar em 20 sites em inglês.</p>
+  <div class="data">Edição de terça, 22 de dezembro de 2026</div>
+</header>
+<main>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#2563eb1a;color:#2563eb">Platform Engineering</span></div>
+      <h2>kubectl kuberc estável no Kubernetes 1.38</h2>
+      <p>Aliases, padrões mais seguros e política para plugins de credencial, segundo anúncio do projeto.</p>
+      <a href="https://audiotale.net/articles/kubectl-kuberc-is-stable-in-kubernetes-1-38-aliases-safer-defaults-and-a-credential-plugin-policy" target="_blank" rel="noopener">Fonte: audiotale.net ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span><span class="selo">Atualização</span></div>
+      <h2>RHSA-2026:120884 — kernel com 17 CVEs, quatro críticas</h2>
+      <p>CVSS máximo de 9.8, incluindo o CVE-2026-99153 em scsi: libiscsi. Atualização urgente pra quem roda RHEL.</p>
+      <a href="https://notcve.org/advisory/RHSA-2026%3A120884/" target="_blank" rel="noopener">Fonte: notcve.org ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">AAP</span><span class="selo">Atualização</span></div>
+      <h2>Ansible Automation Platform 2.7: novo setup bundle</h2>
+      <p>RHBA-2026:120962 traz o containerized setup bundle 2.7-13.2.</p>
+      <a href="https://access.redhat.com/errata/RHBA-2026:120962" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span><span class="selo">Atualização</span></div>
+      <h2>OpenShift 5.0: advisory Important no CNF vRAN</h2>
+      <p>RHSA-2026:120864 atualiza o Topology Aware Lifecycle Manager dos extras CNF vRAN.</p>
+      <a href="https://access.redhat.com/errata/RHSA-2026:120864" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#0891b21a;color:#0891b2">Observabilidade</span><span class="selo">Não confirmado</span></div>
+      <h2>OpenTelemetry Transform processor chega à v1</h2>
+      <p>Estável para traces, métricas e logs no collector-contrib 1.6.0, com configuração congelada na série 1.x.</p>
+      <a href="https://bsky.app/profile/frpboy.bsky.social/post/3n56lrxk3tc26" target="_blank" rel="noopener">Fonte: bsky.app ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#16a34a1a;color:#16a34a">IA</span></div>
+      <h2>Meta lança Muse Network para agentes pessoais</h2>
+      <p>Agentes comparam calendários, trocam informações e cuidam de lembretes após convite aceito.</p>
+      <a href="https://freekonomist.com/pt/news/meta-muse-network-agents-2026-12-22/" target="_blank" rel="noopener">Fonte: freekonomist.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#ca8a041a;color:#ca8a04">Mercado</span></div>
+      <h2>Congresso dos EUA aprova lei de exportação de chips</h2>
+      <p>Votação de 331 a 0, com impacto para ASML e Nvidia e para a cadeia de hardware de IA.</p>
+      <a href="https://freekonomist.com/pt/news/us-congress-chip-export-bill-asml-nvidia-2026-12-21/" target="_blank" rel="noopener">Fonte: freekonomist.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#0d94881a;color:#0d9488">Brasil</span><span class="selo">Proposta</span></div>
+      <h2>Câmara adia regulamentação da IA para fevereiro de 2027</h2>
+      <p>A votação ficou para a primeira semana de fevereiro, abrindo espaço para novas negociações no texto.</p>
+      <a href="https://mundoba.com.br/politica/camara-adia-votacao-de-projeto-que-regulamenta-ia-para-fevereiro-de-2027/" target="_blank" rel="noopener">Fonte: mundoba.com.br ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#db27771a;color:#db2777">Repos de IA</span></div>
+      <h2>Leonxlnx/cinetic — +6.203 estrelas na semana</h2>
+      <p>Cria filmes de lançamento cinematográficos e motion design a partir de código, dirigido pelo agente de codificação.</p>
+      <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+    </article>
+</main>
+<footer class="banner">ESPAÇO PUBLICITÁRIO</footer>
+</body>
+</html>
