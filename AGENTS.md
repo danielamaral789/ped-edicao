@@ -43,6 +43,7 @@ A referência é a página atual publicada; replique a estrutura dela em vez de 
 - **Busca pelo ícone** no topo: abre a caixa de pesquisa, que filtra os cartões da edição enquanto digita, sem precisar de botão e funcionando sem acento.
 - **Seção "Mais recentes"** com "Ver tudo" levando ao histórico, e **navegação por data** (setas anterior/próxima) entre as edições.
 - **Banner pequeno fixo embaixo** para propaganda. É o único espaço de anúncio do PED.
+- **Página responsiva:** no celular e no app, coluna única como hoje; em tela larga (navegador de desktop, a partir de 768px), o contêiner alarga, a manchete ocupa a largura toda e os cartões comuns vão para grade de 2 colunas. Media queries só para tela larga, para o app nunca mudar.
 
 ## Regras que nunca mudam
 
