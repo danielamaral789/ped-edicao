@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PED — Platform Engineering Daily</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f7f7f8; color: #111827; padding-bottom: 72px; }
+  header { padding: 28px 20px 8px; }
+  header h1 { font-size: 34px; letter-spacing: -1px; }
+  header .sub { color: #6b7280; font-size: 14px; margin-top: 2px; }
+  header .promessa { color: #374151; font-size: 15px; margin-top: 14px; line-height: 1.45; }
+  .busca { margin: 16px 20px 4px; position: relative; }
+  .busca input { width: 100%; padding: 13px 16px 13px 42px; font-size: 15px; border: 1px solid #e5e7eb; border-radius: 999px; background: #fff; outline: none; }
+  .busca input:focus { border-color: #2563eb; }
+  .busca .lupa { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 16px; }
+  .vazio { text-align: center; color: #6b7280; font-size: 14px; padding: 28px 20px; display: none; }
+  header .data { color: #9ca3af; font-size: 12px; margin-top: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .navdata { display: flex; justify-content: space-between; align-items: center; margin: 14px 20px 2px; }
+  .navbtn { font-size: 13px; font-weight: 600; color: #2563eb; text-decoration: none; background: #fff; border: 1px solid #e5e7eb; padding: 7px 13px; border-radius: 999px; }
+  .navbtn.off { color: #d1d5db; }
+  .navhoje { font-size: 12px; font-weight: 700; color: #6b7280; text-transform: uppercase; letter-spacing: .06em; }
+  main { padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; }
+  .card { background: #fff; border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .meta { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; text-transform: uppercase; letter-spacing: .04em; }
+  .selo { font-size: 11px; font-weight: 600; color: #b45309; background: #fef3c7; padding: 3px 9px; border-radius: 999px; }
+  .card h2 { font-size: 17px; line-height: 1.35; margin-bottom: 6px; }
+  .card p { font-size: 14px; line-height: 1.5; color: #4b5563; margin-bottom: 10px; }
+  .card a { font-size: 13px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #111827; color: #9ca3af; display: flex; align-items: center; justify-content: center; font-size: 12px; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PED</h1>
+  <div class="sub">Platform Engineering Daily</div>
+  <p class="promessa">Um app de notícias de verdade. Em 5 minutos, você sabe o que importa em Platform Engineering hoje, sem caçar em 20 sites em inglês.</p>
+  <div class="data">Edição de quarta, 16 de dezembro de 2026</div>
+</header>
+<nav class="navdata"><span class="navbtn off">‹</span><span class="navhoje">16 dez 2026</span><a class="navbtn" href="../2026-12-17/">17 dez ›</a></nav>
+<div class="busca">
+  <span class="lupa">⌕</span>
+  <input id="busca" type="search" placeholder="Pesquisar na edição, ex.: aap, kernel, kubernetes" autocomplete="off">
+</div>
+<div class="vazio" id="vazio">Nada nesta edição com esse termo.</div>
+<main>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#2563eb1a;color:#2563eb">Platform Engineering</span></div>
+      <h2>HCP Terraform restaurado: revise antes de reativar o auto-apply</h2>
+      <p>Após acesso não autorizado e suspensão, o HCP Terraform foi restaurado com auto-apply desligado em todos os runs e workspaces; releases, providers mantidos pela HashiCorp, imagens e pacotes foram verificados como autênticos. Revise o ambiente antes de reativar o auto-apply.</p>
+      <a href="https://blog.karthickdk.com/posts/hcp-terraform-restored-re-enable-auto-apply-checklist/" target="_blank" rel="noopener">Fonte: blog.karthickdk.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#2563eb1a;color:#2563eb">Platform Engineering</span><span class="selo">Não confirmado</span></div>
+      <h2>Argo CD 3.6.6 corrige referências externas em charts Helm</h2>
+      <p>O Argo CD 3.6.6 corrige a resolução de referências externas em charts Helm — com o Helm embutido atualizado de 4.3.2 para 4.3.3 — e traz outras correções importantes.</p>
+      <a href="https://merge.news/post/qz24xx7ZCODplsg2igxx" target="_blank" rel="noopener">Fonte: merge.news ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span></div>
+      <h2>Falha no Compliance Operator do OpenShift permite escalonamento no cluster</h2>
+      <p>Falha no Compliance Operator do OpenShift permitia a um usuário com acesso limitado fazer o operador aplicar, com sua conta privilegiada, um recurso de escopo de cluster.</p>
+      <a href="https://mercadodeti.com.br/ciberseguranca/openshift-compliance-operator-escalada-cluster-atualizacao" target="_blank" rel="noopener">Fonte: mercadodeti.com.br ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">AAP</span></div>
+      <h2>AAP 2.6: atualização de segurança e correções (RHSA-2026:115962)</h2>
+      <p>A Red Hat publicou atualização de segurança e correções do Ansible Automation Platform 2.6 (RHSA-2026:115962), incluindo correção de negação de serviço no automation-controller ligada ao Twisted.</p>
+      <a href="https://access.redhat.com/errata/RHSA-2026:115962" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span></div>
+      <h2>CISA KEV: falhas críticas de autenticação em VMware e ONLYOFFICE</h2>
+      <p>Duas falhas críticas de autenticação, no VMware Directory Service do vCenter Server e no ONLYOFFICE Workspace on Mono, entraram no catálogo KEV da CISA com prazo de remediação até 18 de dezembro para agências federais.</p>
+      <a href="https://securecybervm.com/daily-threat-briefing-2026-12-16/" target="_blank" rel="noopener">Fonte: securecybervm.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span></div>
+      <h2>Red Hat Single Sign-On 7.6.15 corrige bypass de autenticação</h2>
+      <p>A atualização de segurança do Red Hat Single Sign-On 7.6.15 no RHEL 9 corrige um bypass de autenticação que pode levar à tomada de conta.</p>
+      <a href="https://access.redhat.com/errata/RHSA-2026:115637" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#0891b21a;color:#0891b2">Observabilidade</span></div>
+      <h2>OpenTelemetry Transform Processor atinge v1</h2>
+      <p>O Transform Processor do OpenTelemetry atingiu estabilidade v1 para traces, métricas e logs no collector-contrib v0.167.0, também chamado v1.6.0.</p>
+      <a href="https://www.ddtcorex.com/blog/devops-otel-transform-processor-v1" target="_blank" rel="noopener">Fonte: www.ddtcorex.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">Ansible</span></div>
+      <h2>NetEye publica atualização de segurança do ansible-core</h2>
+      <p>A NetEye publicou atualização de segurança de alto impacto para pacotes ansible-core a partir do NetEye 4.47, com ansible-core-2.16.3-5 e correção do CVE-2026-11332 no ansible-galaxy role install.</p>
+      <a href="https://www.neteye-blog.com/blog/2026/12/15/neteye-4-security-advisory-ansible/" target="_blank" rel="noopener">Fonte: www.neteye-blog.com ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#0d94881a;color:#0d9488">Brasil</span><span class="selo">Proposta</span></div>
+      <h2>Câmara aprova urgência para regulamentar a IA no Brasil</h2>
+      <p>A Câmara aprovou urgência para o projeto que regulamenta a inteligência artificial no Brasil, acelerando a tramitação da proposta.</p>
+      <a href="https://timesbrasil.com.br/brasil/camara-aprova-urgencia-para-projeto-que-regulamenta-a-inteligencia-artificial-no-brasil/" target="_blank" rel="noopener">Fonte: timesbrasil.com.br ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="chip" style="background:#ca8a041a;color:#ca8a04">Mercado</span><span class="selo">Não confirmado</span></div>
+      <h2>Nvidia teria suspendido fornecimento de chips à China</h2>
+      <p>A Nvidia teria suspendido o fornecimento de chips à China, o que aumenta as incertezas sobre a expansão mundial da inteligência artificial.</p>
+      <a href="https://www.oeconomico.com/nvidia-suspende-fornecimento-de-chips-a-china-e-acentua-incertezas-sobre-a-expansao-mundial-da-inteligencia-artificial/" target="_blank" rel="noopener">Fonte: www.oeconomico.com ↗</a>
+    </article>
+</main>
+<footer class="banner">ESPAÇO PUBLICITÁRIO</footer>
+<script>
+  const input = document.getElementById('busca');
+  const cards = document.querySelectorAll('.card');
+  const vazio = document.getElementById('vazio');
+  const normalizar = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  input.addEventListener('input', () => {
+    const termo = normalizar(input.value.trim());
+    let visiveis = 0;
+    cards.forEach(card => {
+      const mostra = !termo || normalizar(card.textContent).includes(termo);
+      card.style.display = mostra ? '' : 'none';
+      if (mostra) visiveis++;
+    });
+    vazio.style.display = visiveis ? 'none' : 'block';
+  });
+</script>
+</body>
+</html>
