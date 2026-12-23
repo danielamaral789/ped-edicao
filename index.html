@@ -129,7 +129,7 @@
       </button>
     </div>
   </div>
-  <div class="data">Terça-feira, 22 de dezembro</div>
+  <div class="data">Quarta-feira, 23 de dezembro</div>
   <div class="saudacao">Bom dia.</div>
   <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
 </header>
@@ -154,117 +154,130 @@
     <article class="card destaque" data-cats="devops cloud">
       <img src="img/seguranca.svg" alt="Ilustração de segurança">
       <div class="corpo">
-        <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span><span class="selo">Atualização</span></div>
-        <h2>RHSA-2026:120884 — kernel com 17 CVEs, quatro críticas</h2>
-        <p>CVSS máximo de 9.8, incluindo o CVE-2026-99153 em scsi: libiscsi. Atualização urgente pra quem roda RHEL.</p>
+        <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span></div>
+        <h2>RHSA-2026:121396 — kernel-rt corrige CVE-2026-139120</h2>
+        <p>Advisory Important da Red Hat: uma condição de corrida na inicialização da fila blk-mq pode permitir execução arbitrária de código. Quem roda kernel-rt no RHEL deve priorizar a atualização.</p>
         <div class="rodape">
-          <a href="https://notcve.org/advisory/RHSA-2026%3A120884/" target="_blank" rel="noopener">Fonte: notcve.org ↗</a>
+          <a href="https://access.redhat.com/errata/RHSA-2026:121396" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
         </div>
-      </div>
-    </article>
-    <article class="card" data-cats="kubernetes devops arquitetura">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip" style="background:#2563eb1a;color:#2563eb">Platform Engineering</span></div>
-      <h2>kubectl kuberc estável no Kubernetes 1.38</h2>
-      <p>Aliases, padrões mais seguros e política para plugins de credencial, segundo anúncio do projeto.</p>
-      <div class="rodape">
-          <a href="https://audiotale.net/articles/kubectl-kuberc-is-stable-in-kubernetes-1-38-aliases-safer-defaults-and-a-credential-plugin-policy" target="_blank" rel="noopener">Fonte: audiotale.net ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/plataforma.svg" alt="Ilustração de camadas de plataforma" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="devops">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">AAP</span><span class="selo">Atualização</span></div>
-      <h2>Ansible Automation Platform 2.7: novo setup bundle</h2>
-      <p>RHBA-2026:120962 traz o containerized setup bundle 2.7-13.2.</p>
-      <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHBA-2026:120962" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/aap.svg" alt="Ilustração de automação com engrenagens" loading="lazy">
       </div>
     </article>
     <article class="card" data-cats="kubernetes devops cloud">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span><span class="selo">Atualização</span></div>
-      <h2>OpenShift 5.0: advisory Important no CNF vRAN</h2>
-      <p>RHSA-2026:120864 atualiza o Topology Aware Lifecycle Manager dos extras CNF vRAN.</p>
+      <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span></div>
+      <h2>OpenShift GitOps v1.23.1: RHSA-2026:121691</h2>
+      <p>Advisory Important de segurança para o operador que sincroniza as aplicações do cluster com o Git. Vale entrar na janela de atualização de quem usa GitOps em produção.</p>
       <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHSA-2026:120864" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://access.redhat.com/errata/RHSA-2026:121691" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/openshift.svg" alt="Ilustração de contêineres e nuvem" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="arquitetura devops">
+    <article class="card" data-cats="kubernetes devops cloud">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#0891b21a;color:#0891b2">Observabilidade</span><span class="selo">Não confirmado</span></div>
-      <h2>OpenTelemetry Transform processor chega à v1</h2>
-      <p>Estável para traces, métricas e logs no collector-contrib 1.6.0, com configuração congelada na série 1.x.</p>
+      <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span></div>
+      <h2>OpenShift Pipelines 1.23.6: RHSA-2026:121455</h2>
+      <p>Release Important do operador de Pipelines, a camada de CI/CD nativa do OpenShift. Quem roda pipelines no cluster deve planejar a subida de versão.</p>
       <div class="rodape">
-          <a href="https://bsky.app/profile/frpboy.bsky.social/post/3n56lrxk3tc26" target="_blank" rel="noopener">Fonte: bsky.app ↗</a>
+          <a href="https://access.redhat.com/errata/RHSA-2026:121455" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/observabilidade.svg" alt="Ilustração de gráficos de telemetria" loading="lazy">
+        <img class="thumb" src="img/openshift.svg" alt="Ilustração de contêineres e nuvem" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="arquitetura carreira">
+    <article class="card" data-cats="devops cloud">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span><span class="selo">Atualização</span></div>
+      <h2>RHSA-2026:121391 — kernel corrige CVE-2026-143466</h2>
+      <p>Novo advisory Important do kernel, distinto do RHSA-2026:120884 da manchete da <a href="2026-12-22/" style="color:#2563eb">edição de 22/12/2026</a>: corrige negação de serviço no tratamento da opção IPV6_ADDRFORM.</p>
+      <div class="rodape">
+          <a href="https://access.redhat.com/errata/RHSA-2026:121391" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/seguranca.svg" alt="Ilustração de segurança" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="devops arquitetura">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">AAP</span></div>
+      <h2>Ansible: Execution Environments 2.22.1-1 disponíveis</h2>
+      <p>A comunidade lançou as imagens Minimal e Base 2.22.1-1, ambientes padronizados e isolados para executar automação Ansible com consistência entre estações e servidores.</p>
+      <div class="rodape">
+          <a href="https://merge.news/post/N7R1hcO1CQwuuD97bpas" target="_blank" rel="noopener">Fonte: merge.news ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/aap.svg" alt="Ilustração de automação com engrenagens" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="arquitetura cloud carreira">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip" style="background:#16a34a1a;color:#16a34a">IA</span></div>
-      <h2>Meta lança Muse Network para agentes pessoais</h2>
-      <p>Agentes comparam calendários, trocam informações e cuidam de lembretes após convite aceito.</p>
+      <h2>Red Hat AI 3.6 foca agentes autônomos isolados</h2>
+      <p>A Red Hat anunciou a versão 3.6 com execução de agentes em ambientes isolados, acesso unificado a modelos de diferentes fornecedores e inferência otimizada em nuvem híbrida distribuída.</p>
       <div class="rodape">
-          <a href="https://freekonomist.com/pt/news/meta-muse-network-agents-2026-12-22/" target="_blank" rel="noopener">Fonte: freekonomist.com ↗</a>
+          <a href="https://technpeople.co.il/security-cyber/red-hat-ai-3-6-autonomous-agents-security-performance/" target="_blank" rel="noopener">Fonte: technpeople.co.il ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/ia.svg" alt="Ilustração de robô e rede neural" loading="lazy">
       </div>
     </article>
+    <article class="card" data-cats="arquitetura cloud devops">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip" style="background:#0891b21a;color:#0891b2">Observabilidade</span></div>
+      <h2>Honeycomb migra compute de consultas para Lambda Managed Instances</h2>
+      <p>A Honeycomb relatou mover grande parte do compute de consultas do Lambda Functions para o Lambda Managed Instances, que roda ambientes de execução Lambda em capacidade EC2.</p>
+      <div class="rodape">
+          <a href="https://www.maderosolutions.com/en/news/ffcd91831e73e636" target="_blank" rel="noopener">Fonte: maderosolutions.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/observabilidade.svg" alt="Ilustração de gráficos de telemetria" loading="lazy">
+      </div>
+    </article>
     <div class="secao" id="secao-recentes">
       <h3>Mais recentes</h3>
-      <a href="2026-12-21/">Ver tudo ›</a>
+      <a href="2026-12-22/">Ver tudo ›</a>
     </div>
     <article class="card recente" data-cats="cloud carreira">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#ca8a041a;color:#ca8a04">Mercado</span></div>
-      <h2>Congresso dos EUA aprova lei de exportação de chips</h2>
-      <p>Votação de 331 a 0, com impacto para ASML e Nvidia e para a cadeia de hardware de IA.</p>
+      <div class="meta"><span class="chip" style="background:#0d94881a;color:#0d9488">Brasil</span><span class="selo">Atualização</span></div>
+      <h2>EUA exigem licença para chips de IA no Brasil e travam empréstimo de US$ 1,2 bi no Ceará</h2>
+      <p>Atualização do tema da <a href="2026-12-22/" style="color:#2563eb">edição de 22/12/2026</a> ("Congresso dos EUA aprova lei de exportação de chips"): a exigência, por risco de desvio, trava um empréstimo ligado a data center no Ceará.</p>
       <div class="rodape">
-          <a href="https://freekonomist.com/pt/news/us-congress-chip-export-bill-asml-nvidia-2026-12-21/" target="_blank" rel="noopener">Fonte: freekonomist.com ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/mercado.svg" alt="Ilustração de chip e circuito" loading="lazy">
-      </div>
-    </article>
-    <article class="card recente" data-cats="carreira">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip" style="background:#0d94881a;color:#0d9488">Brasil</span><span class="selo">Proposta</span></div>
-      <h2>Câmara adia regulamentação da IA para fevereiro de 2027</h2>
-      <p>A votação ficou para a primeira semana de fevereiro, abrindo espaço para novas negociações no texto.</p>
-      <div class="rodape">
-          <a href="https://mundoba.com.br/politica/camara-adia-votacao-de-projeto-que-regulamenta-ia-para-fevereiro-de-2027/" target="_blank" rel="noopener">Fonte: mundoba.com.br ↗</a>
+          <a href="https://zazazine.verdindex.com/artigo/eua-restringem-chips-ia-brasil-data-center-bytedance-pecem-gpu" target="_blank" rel="noopener">Fonte: zazazine.verdindex.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/brasil.svg" alt="Ilustração de prédio governamental e balança" loading="lazy">
+      </div>
+    </article>
+    <article class="card recente" data-cats="carreira cloud">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip" style="background:#ca8a041a;color:#ca8a04">Mercado</span></div>
+      <h2>Focus eleva inflação de 2027 a 5,38% e vê Selic em 12,75%</h2>
+      <p>O mercado projeta preços subindo mais e juros altos por mais tempo no fim de 2027, cenário que encarece crédito e pressiona orçamentos de tecnologia e nuvem.</p>
+      <div class="rodape">
+          <a href="https://infonews.today/noticia/focus-eleva-inflacao-de-2027-a-5-38-e-ve-selic-em-12-75-no-fim-do-ano" target="_blank" rel="noopener">Fonte: infonews.today ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/mercado.svg" alt="Ilustração de chip e circuito" loading="lazy">
       </div>
     </article>
     <article class="card recente" data-cats="devops arquitetura">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip" style="background:#db27771a;color:#db2777">Repos de IA</span></div>
-      <h2>Leonxlnx/cinetic — +6.203 estrelas na semana</h2>
-      <p>Cria filmes de lançamento cinematográficos e motion design a partir de código, dirigido pelo agente de codificação.</p>
+      <h2>fastrepl/anarlog — +2.823 estrelas na semana</h2>
+      <p>Bloco de notas com IA, código aberto e local-first, para reuniões privadas, com SQLite local e uso da própria chave de API.</p>
       <div class="rodape">
-          <a href="https://github.com/Leonxlnx/cinetic" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+          <a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/repos.svg" alt="Ilustração de código e estrela" loading="lazy">
@@ -272,7 +285,7 @@
     </article>
 </main>
 
-<nav class="navdata"><a class="navbtn" href="2026-12-21/">‹ 21 dez</a><span class="navhoje">22 dez 2026</span><span class="navbtn off">›</span></nav>
+<nav class="navdata"><a class="navbtn" href="2026-12-22/">‹ 22 dez</a><span class="navhoje">23 dez 2026</span><span class="navbtn off">›</span></nav>
 </div>
 
 <footer class="banner"><img src="img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
