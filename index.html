@@ -129,7 +129,7 @@
       </button>
     </div>
   </div>
-  <div class="data">Quarta-feira, 23 de dezembro</div>
+  <div class="data">Quinta-feira, 24 de dezembro</div>
   <div class="saudacao">Bom dia.</div>
   <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
 </header>
@@ -151,38 +151,38 @@
 <div class="vazio" id="vazio">Nada nesta edição com esse filtro.</div>
 
 <main>
-    <article class="card destaque" data-cats="devops cloud">
+    <article class="card destaque" data-cats="kubernetes devops cloud">
       <img src="img/seguranca.svg" alt="Ilustração de segurança">
       <div class="corpo">
         <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span></div>
-        <h2>RHSA-2026:121396 — kernel-rt corrige CVE-2026-139120</h2>
-        <p>Advisory Important da Red Hat: uma condição de corrida na inicialização da fila blk-mq pode permitir execução arbitrária de código. Quem roda kernel-rt no RHEL deve priorizar a atualização.</p>
+        <h2>CVE-2026-128884 (CVSS 9.9): cert-manager 1.17.4 mitiga escalonamento via IstioCSR</h2>
+        <p>O RHSA-2026:122500, advisory Important da Red Hat, restringe a criação inicial de um IstioCSR ao namespace definido em ISTIOCSR_ALLOWED_NAMESPACE. O IstioCSR vem desligado por padrão e é Technology Preview, mas quem o avalia no OpenShift deve atualizar e conferir instâncias existentes.</p>
         <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHSA-2026:121396" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://access.redhat.com/errata/RHSA-2026:122500" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
         </div>
+      </div>
+    </article>
+    <article class="card" data-cats="devops cloud arquitetura">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">Terraform</span><span class="selo">Atualização</span></div>
+      <h2>HashiCorp: segure upgrades e fixe versões após roubo de credenciais de CI</h2>
+      <p>Atualização do caso da <a href="2026-12-19/" style="color:#2563eb">edição de 19/12/2026</a> ("HCP Terraform: investigação concluída sem acesso a dados de clientes"): o InfoQ detalhou que credenciais de assinatura e distribuição de Terraform, Vault, Packer e Consul foram expostas. Sem código malicioso achado nos releases publicados, a recomendação é fixar versões exatas, commitar lock files e segurar upgrades automáticos até a rotação ser confirmada.</p>
+      <div class="rodape">
+          <a href="https://www.infoq.com/news/2026/12/hashicorp-ci-credential-theft/" target="_blank" rel="noopener">Fonte: infoq.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/plataforma.svg" alt="Ilustração de plataforma" loading="lazy">
       </div>
     </article>
     <article class="card" data-cats="kubernetes devops cloud">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span></div>
-      <h2>OpenShift GitOps v1.23.1: RHSA-2026:121691</h2>
-      <p>Advisory Important de segurança para o operador que sincroniza as aplicações do cluster com o Git. Vale entrar na janela de atualização de quem usa GitOps em produção.</p>
+      <h2>OpenShift Serverless Logic 1.38.1 e 1.37.3: RHSA-2026:122505 e RHSA-2026:122503</h2>
+      <p>Dois advisories Important de segurança, com correções de bugs e aprimoramentos, para as linhas 1.38 e 1.37 do Serverless Logic. Quem roda workflows serverless no OpenShift deve planejar a atualização do operador.</p>
       <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHSA-2026:121691" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/openshift.svg" alt="Ilustração de contêineres e nuvem" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="kubernetes devops cloud">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span></div>
-      <h2>OpenShift Pipelines 1.23.6: RHSA-2026:121455</h2>
-      <p>Release Important do operador de Pipelines, a camada de CI/CD nativa do OpenShift. Quem roda pipelines no cluster deve planejar a subida de versão.</p>
-      <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHSA-2026:121455" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://access.redhat.com/errata/RHSA-2026:122505" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/openshift.svg" alt="Ilustração de contêineres e nuvem" loading="lazy">
@@ -191,50 +191,50 @@
     <article class="card" data-cats="devops cloud">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span><span class="selo">Atualização</span></div>
-      <h2>RHSA-2026:121391 — kernel corrige CVE-2026-143466</h2>
-      <p>Novo advisory Important do kernel, distinto do RHSA-2026:120884 da manchete da <a href="2026-12-22/" style="color:#2563eb">edição de 22/12/2026</a>: corrige negação de serviço no tratamento da opção IPV6_ADDRFORM.</p>
+      <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span></div>
+      <h2>kpatch Important: RHSA-2026:122207, RHSA-2026:122208 e RHSA-2026:122201</h2>
+      <p>A Red Hat publicou live patches de kernel para as séries 5.14.0-741, 6.12.0-211 e 5.14.0-427, incluindo correção para modificação não autorizada no kernel. Live patch corrige sem reboot, mas vale conferir se o seu kernel está entre os afetados.</p>
       <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHSA-2026:121391" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://access.redhat.com/errata/RHSA-2026:122207" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/seguranca.svg" alt="Ilustração de segurança" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="devops arquitetura">
+    <article class="card" data-cats="kubernetes arquitetura">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">AAP</span></div>
-      <h2>Ansible: Execution Environments 2.22.1-1 disponíveis</h2>
-      <p>A comunidade lançou as imagens Minimal e Base 2.22.1-1, ambientes padronizados e isolados para executar automação Ansible com consistência entre estações e servidores.</p>
+      <div class="meta"><span class="chip" style="background:#2563eb1a;color:#2563eb">Kubernetes</span></div>
+      <h2>Kubernetes 1.38 testa limite de PIDs por Pod em alpha</h2>
+      <p>O campo spec.resources.limits.pids, atrás da feature gate PerPodPIDLimit, deixa cada Pod apertar o próprio orçamento de processos sem passar do teto do nó. Exige Linux com cgroup v2, valores de 128 a 16384, e ainda é alpha: para cluster de teste, não produção.</p>
       <div class="rodape">
-          <a href="https://merge.news/post/N7R1hcO1CQwuuD97bpas" target="_blank" rel="noopener">Fonte: merge.news ↗</a>
+          <a href="https://certdirectory.io/blog/kubernetes-pod-pid-limit-per-pod-limits-arrive-in-1-38" target="_blank" rel="noopener">Fonte: certdirectory.io ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/aap.svg" alt="Ilustração de automação com engrenagens" loading="lazy">
+        <img class="thumb" src="img/plataforma.svg" alt="Ilustração de plataforma" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="arquitetura cloud carreira">
+    <article class="card" data-cats="kubernetes devops">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#16a34a1a;color:#16a34a">IA</span></div>
-      <h2>Red Hat AI 3.6 foca agentes autônomos isolados</h2>
-      <p>A Red Hat anunciou a versão 3.6 com execução de agentes em ambientes isolados, acesso unificado a modelos de diferentes fornecedores e inferência otimizada em nuvem híbrida distribuída.</p>
+      <div class="meta"><span class="chip" style="background:#0891b21a;color:#0891b2">DevOps</span><span class="selo">Atualização</span></div>
+      <h2>Argo CD 3.7 RC passa a rejeitar webhook Git sem segredo</h2>
+      <p>Atualização do <a href="2026-12-20/" style="color:#2563eb">item da edição de 20/12/2026</a> ("Argo CD v3.7.0-rc1 disponível"): no release candidate, webhooks Git configurados sem segredo deixam de ser aceitos por padrão pelo API server e pelo webhook do ApplicationSet. Quem usa webhook sem segredo precisa ajustar antes de subir de versão.</p>
       <div class="rodape">
-          <a href="https://technpeople.co.il/security-cyber/red-hat-ai-3-6-autonomous-agents-security-performance/" target="_blank" rel="noopener">Fonte: technpeople.co.il ↗</a>
+          <a href="http://faun.dev/news/argo-cd-37-release-candidate-rejects-git-webhooks-with-no-secret/" target="_blank" rel="noopener">Fonte: faun.dev ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/ia.svg" alt="Ilustração de robô e rede neural" loading="lazy">
+        <img class="thumb" src="img/plataforma.svg" alt="Ilustração de plataforma" loading="lazy">
       </div>
     </article>
     <article class="card" data-cats="arquitetura cloud devops">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip" style="background:#0891b21a;color:#0891b2">Observabilidade</span></div>
-      <h2>Honeycomb migra compute de consultas para Lambda Managed Instances</h2>
-      <p>A Honeycomb relatou mover grande parte do compute de consultas do Lambda Functions para o Lambda Managed Instances, que roda ambientes de execução Lambda em capacidade EC2.</p>
+      <h2>KubeCon 2026: OpenTelemetry ganha estabilidade e Prometheus testa Rust</h2>
+      <p>Relato da KubeCon + CloudNativeCon North America destaca a estabilidade de OTTL, OBI e da auto-instrumentação em tempo de compilação para Go no OpenTelemetry, além do avanço dos histogramas nativos no Prometheus — sinais de maturidade para quem padroniza telemetria na plataforma.</p>
       <div class="rodape">
-          <a href="https://www.maderosolutions.com/en/news/ffcd91831e73e636" target="_blank" rel="noopener">Fonte: maderosolutions.com ↗</a>
+          <a href="https://ceviu.com.br/newsletter/ceviu-devops/notas-de-observabilidade-da-kubecon-cloudnativecon-north-america-2026" target="_blank" rel="noopener">Fonte: ceviu.com.br ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/observabilidade.svg" alt="Ilustração de gráficos de telemetria" loading="lazy">
@@ -242,42 +242,42 @@
     </article>
     <div class="secao" id="secao-recentes">
       <h3>Mais recentes</h3>
-      <a href="2026-12-22/">Ver tudo ›</a>
+      <a href="2026-12-23/">Ver tudo ›</a>
     </div>
     <article class="card recente" data-cats="cloud carreira">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#0d94881a;color:#0d9488">Brasil</span><span class="selo">Atualização</span></div>
-      <h2>EUA exigem licença para chips de IA no Brasil e travam empréstimo de US$ 1,2 bi no Ceará</h2>
-      <p>Atualização do tema da <a href="2026-12-22/" style="color:#2563eb">edição de 22/12/2026</a> ("Congresso dos EUA aprova lei de exportação de chips"): a exigência, por risco de desvio, trava um empréstimo ligado a data center no Ceará.</p>
+      <div class="meta"><span class="chip" style="background:#ca8a041a;color:#ca8a04">Mercado</span><span class="selo">Atualização</span></div>
+      <h2>Receita de nuvem sobe 61% e capex das hyperscalers deve bater US$ 925 bilhões em 2027</h2>
+      <p>Atualização do tema da <a href="2026-12-19/" style="color:#2563eb">edição de 19/12/2026</a> ("Capex de hyperscalers em IA passa de US$ 907 bilhões no trimestre"): segundo a Bernstein, AWS, Azure, GCP e OCI somaram cerca de US$ 120 bilhões de receita trimestral, e o investimento das quatro deve chegar a US$ 925 bilhões em 2027 — pressão que segue chegando ao preço de nuvem e GPU.</p>
       <div class="rodape">
-          <a href="https://zazazine.verdindex.com/artigo/eua-restringem-chips-ia-brasil-data-center-bytedance-pecem-gpu" target="_blank" rel="noopener">Fonte: zazazine.verdindex.com ↗</a>
+          <a href="https://unhidea.com/pt/articles/topic-brief-tech-2026-12-23-pt" target="_blank" rel="noopener">Fonte: unhidea.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/brasil.svg" alt="Ilustração de prédio governamental e balança" loading="lazy">
+        <img class="thumb" src="img/mercado.svg" alt="Ilustração de chip e circuito" loading="lazy">
       </div>
     </article>
     <article class="card recente" data-cats="carreira cloud">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#ca8a041a;color:#ca8a04">Mercado</span></div>
-      <h2>Focus eleva inflação de 2027 a 5,38% e vê Selic em 12,75%</h2>
-      <p>O mercado projeta preços subindo mais e juros altos por mais tempo no fim de 2027, cenário que encarece crédito e pressiona orçamentos de tecnologia e nuvem.</p>
+      <div class="meta"><span class="chip" style="background:#0d94881a;color:#0d9488">Brasil</span></div>
+      <h2>IPCA-15 fecha 2026 em 5,08%, acima do teto da meta, com Selic em 13,75%</h2>
+      <p>A prévia da inflação subiu 0,67% em dezembro e acumulou 5,08% em 12 meses, acima do teto de 4,5% da meta. Com a Selic mantida em 13,75% ao ano, o crédito segue caro e orçamentos de tecnologia e nuvem continuam pressionados.</p>
       <div class="rodape">
-          <a href="https://infonews.today/noticia/focus-eleva-inflacao-de-2027-a-5-38-e-ve-selic-em-12-75-no-fim-do-ano" target="_blank" rel="noopener">Fonte: infonews.today ↗</a>
+          <a href="https://www.reuters.com/pt/economia/WESWHQURJNIXZJPGGHI6SZPV2M-2026-12-23/" target="_blank" rel="noopener">Fonte: reuters.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/mercado.svg" alt="Ilustração de chip e circuito" loading="lazy">
+        <img class="thumb" src="img/brasil.svg" alt="Ilustração de prédio governamental e balança" loading="lazy">
       </div>
     </article>
     <article class="card recente" data-cats="devops arquitetura">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip" style="background:#db27771a;color:#db2777">Repos de IA</span></div>
-      <h2>fastrepl/anarlog — +2.823 estrelas na semana</h2>
-      <p>Bloco de notas com IA, código aberto e local-first, para reuniões privadas, com SQLite local e uso da própria chave de API.</p>
+      <h2>NVIDIA/garak — +2.364 estrelas na semana</h2>
+      <p>Scanner de vulnerabilidades para modelos de linguagem (LLM), da NVIDIA, com crescimento sustentado de estrelas nos últimos 7 dias. Útil para quem coloca LLM em produção e precisa testar o modelo antes do usuário.</p>
       <div class="rodape">
-          <a href="https://github.com/fastrepl/anarlog" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+          <a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/repos.svg" alt="Ilustração de código e estrela" loading="lazy">
@@ -285,7 +285,7 @@
     </article>
 </main>
 
-<nav class="navdata"><a class="navbtn" href="2026-12-22/">‹ 22 dez</a><span class="navhoje">23 dez 2026</span><span class="navbtn off">›</span></nav>
+<nav class="navdata"><a class="navbtn" href="2026-12-23/">‹ 23 dez</a><span class="navhoje">24 dez 2026</span><span class="navbtn off">›</span></nav>
 </div>
 
 <footer class="banner"><img src="img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
