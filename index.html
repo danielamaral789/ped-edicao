@@ -3,100 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PED — Platform Engineering Daily</title>
+<title>PED — prévia visual v3 (não publicada)</title>
 <style>
+  /* PRÉVIA VISUAL V3 — correções da auditoria de 2026-12-25 (skill ped-design).
+     Arquivo local para aprovação do Dani; não é a página oficial. */
+  :root {
+    --fundo: #fbfbfc; --fora: #ececf0; --cartao: #ffffff; --texto: #111827;
+    --resumo: #4b5563; --apoio: #6b7280; --link: #2563eb; --identidade: #111827;
+    --borda: #e5e7eb; --borda-cartao: #f0f0f2; --divisor: #f3f4f6;
+    --selo-fundo: #fef3c7; --selo-texto: #b45309; --foco: #2563eb;
+    --cat-texto: #374151;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #ececf0; color: #111827; padding-bottom: 72px; }
-  .app { max-width: 480px; margin: 0 auto; background: #fbfbfc; min-height: 100vh; box-shadow: 0 0 24px rgba(0,0,0,.06); }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fora); color: var(--texto);
+         padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .app { max-width: 480px; margin: 0 auto; background: var(--fundo); min-height: 100vh; box-shadow: 0 0 24px rgba(0,0,0,.06); }
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
 
-  /* Cabeçalho */
   header { padding: 22px 20px 4px; }
   .topo { display: flex; align-items: center; gap: 12px; }
-  .logo { width: 44px; height: 44px; border-radius: 12px; background: #111827; color: #fff;
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--identidade); color: #fff;
           display: flex; align-items: center; justify-content: center;
           font-size: 15px; font-weight: 800; letter-spacing: .02em; flex: none; }
   .marca h1 { font-size: 19px; letter-spacing: -.02em; line-height: 1.1; }
-  .marca .sub { color: #6b7280; font-size: 11.5px; margin-top: 1px; }
-  .icones { margin-left: auto; display: flex; gap: 6px; }
-  .icone { width: 40px; height: 40px; border-radius: 999px; border: 1px solid #e5e7eb; background: #fff;
-           display: flex; align-items: center; justify-content: center; cursor: pointer; color: #111827; }
+  .marca .sub { color: var(--apoio); font-size: 12px; margin-top: 1px; }
+  .icones { margin-left: auto; display: flex; gap: 8px; }
+  .icone { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 999px;
+           border: 1px solid var(--borda); background: var(--cartao);
+           display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--texto); }
   .icone svg { width: 19px; height: 19px; }
-  .icone .ponto { position: relative; }
-  .data { color: #6b7280; font-size: 12.5px; margin-top: 22px; }
+  .data { color: var(--apoio); font-size: 12.5px; margin-top: 22px; }
   .saudacao { font-size: 27px; font-weight: 800; letter-spacing: -.03em; margin-top: 2px; }
-  .apoio { color: #4b5563; font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
+  .apoio { color: var(--resumo); font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
 
-  /* Busca (abre pelo ícone) */
+  .aviso-sino { margin: 14px 20px 2px; padding: 12px 14px; border: 1px solid var(--borda);
+                border-radius: 14px; background: var(--cartao); color: var(--resumo);
+                font-size: 13.5px; line-height: 1.45; display: none; }
+  .aviso-sino.aberto { display: block; }
+
   .busca { margin: 14px 20px 2px; position: relative; display: none; }
   .busca.aberta { display: block; }
-  .busca input { width: 100%; padding: 11px 14px 11px 40px; font-size: 14px; border: 1px solid #e5e7eb;
-                 border-radius: 999px; background: #fff; outline: none; }
-  .busca input:focus { border-color: #2563eb; }
-  .busca .lupa { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #9ca3af; font-size: 16px; }
-  .vazio { text-align: center; color: #6b7280; font-size: 13px; padding: 28px 20px; display: none; }
+  .busca input { width: 100%; min-height: 44px; padding: 11px 14px 11px 40px; font-size: 16px;
+                 border: 1px solid var(--borda); border-radius: 999px; background: var(--cartao);
+                 color: var(--texto); }
+  .busca input:focus { border-color: var(--link); }
+  .busca .lupa { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--apoio); font-size: 16px; }
+  .vazio { text-align: center; color: var(--apoio); font-size: 14px; padding: 28px 20px; display: none; }
 
-  /* Chips de categoria */
   .categorias { display: flex; gap: 8px; overflow-x: auto; padding: 16px 20px 6px; scrollbar-width: none; }
   .categorias::-webkit-scrollbar { display: none; }
-  .cat { flex: none; font-size: 12.5px; font-weight: 600; color: #374151; background: #fff;
-         border: 1px solid #e5e7eb; padding: 7px 13px; border-radius: 999px; cursor: pointer; }
-  .cat.ativo { background: #111827; color: #fff; border-color: #111827; }
+  .cat { flex: none; min-height: 44px; font-size: 12.5px; font-weight: 600; color: var(--cat-texto);
+         background: var(--cartao); border: 1px solid var(--borda); padding: 15px 16px;
+         border-radius: 999px; cursor: pointer; }
+  .cat.ativo { background: var(--identidade); color: #ffffff; border-color: var(--identidade); }
 
   main { padding: 10px 16px 4px; display: flex; flex-direction: column; gap: 10px; }
-  .card { background: #fff; border-radius: 18px; padding: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,.05);
-          border: 1px solid #f0f0f2; }
+  .card { background: var(--cartao); border-radius: 18px; padding: 15px; overflow: hidden;
+          box-shadow: 0 1px 3px rgba(0,0,0,.05); border: 1px solid var(--borda-cartao); }
   .meta { display: flex; gap: 8px; align-items: center; margin-bottom: 9px; flex-wrap: wrap; }
-  .chip { font-size: 9.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+  .chip { font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
           text-transform: uppercase; letter-spacing: .05em; }
-  .selo { font-size: 9.5px; font-weight: 700; color: #b45309; background: #fef3c7; padding: 3px 9px; border-radius: 999px; }
+  .chip-seguranca { background: #b91c1c1a; color: #b91c1c; }
+  .chip-aap { background: #1d4ed81a; color: #1d4ed8; }
+  .chip-openshift { background: #9a34121a; color: #9a3412; }
+  .chip-kubernetes { background: #0e74901a; color: #0e7490; }
+  .chip-devops { background: #0f766e1a; color: #0f766e; }
+  .chip-observabilidade { background: #0f766e1a; color: #0f766e; }
+  .chip-terraform { background: #6d28d91a; color: #6d28d9; }
+  .chip-mercado { background: #92400e1a; color: #92400e; }
+  .chip-brasil { background: #be185d1a; color: #be185d; }
+  .chip-repos { background: #6d28d91a; color: #6d28d9; }
+  .selo { font-size: 10px; font-weight: 700; color: var(--selo-texto); background: var(--selo-fundo);
+          padding: 3px 9px; border-radius: 999px; }
   .card h2 { font-size: 15px; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 6px; }
-  .card p { font-size: 13px; line-height: 1.5; color: #4b5563; margin-bottom: 12px; }
+  .card p { font-size: 14px; line-height: 1.5; color: var(--resumo); margin-bottom: 12px; }
+  .card p a { color: var(--link); }
   .rodape { display: flex; justify-content: space-between; align-items: center; gap: 10px;
-            border-top: 1px solid #f3f4f6; padding-top: 11px; }
-  .rodape a { font-size: 12px; color: #2563eb; text-decoration: none; font-weight: 600; }
-  .leitura { font-size: 11.5px; color: #9ca3af; white-space: nowrap; }
+            border-top: 1px solid var(--divisor); padding-top: 4px; }
+  .rodape a { font-size: 12.5px; color: var(--link); text-decoration: none; font-weight: 600;
+              min-height: 44px; display: inline-flex; align-items: center; }
+  .leitura { font-size: 12px; color: var(--apoio); white-space: nowrap; }
 
-  /* Cartões comuns: texto à esquerda, imagem quadrada encaixada à direita */
   .card .linha { display: flex; gap: 14px; align-items: flex-start; }
   .card .texto { flex: 1; min-width: 0; }
-  .card img.thumb { width: 32%; max-width: 120px; aspect-ratio: 1 / 1; object-fit: cover;
+  .card img.thumb { width: 96px; max-width: 96px; aspect-ratio: 1 / 1; object-fit: cover;
                     border-radius: 14px; display: block; flex: none; }
   .card .texto .rodape { flex-wrap: wrap; row-gap: 4px; }
-  /* Destaque */
   .destaque { padding: 0; overflow: hidden; }
   .destaque img { width: 100%; display: block; aspect-ratio: 16 / 8.2; object-fit: cover; }
   .destaque .corpo { padding: 15px; }
   .destaque h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
-  .destaque p { font-size: 13.5px; }
+  .destaque p { font-size: 14.5px; }
 
-  /* Mais recentes */
-  .secao { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 4px 0; }
+  .secao { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px 0; }
   .secao h3 { font-size: 16px; letter-spacing: -.01em; }
-  .secao a { font-size: 12.5px; color: #2563eb; text-decoration: none; font-weight: 600; }
+  .secao a { font-size: 12.5px; color: var(--link); text-decoration: none; font-weight: 600;
+             min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
 
-  /* Navegação por data, discreta */
   .navdata { display: flex; justify-content: space-between; align-items: center; margin: 18px 20px 20px; }
-  .navbtn { font-size: 12px; font-weight: 600; color: #2563eb; text-decoration: none; background: #fff;
-            border: 1px solid #e5e7eb; padding: 7px 13px; border-radius: 999px; }
-  .navbtn.off { color: #d1d5db; }
-  .navhoje { font-size: 11px; font-weight: 700; color: #9ca3af; text-transform: uppercase; letter-spacing: .06em; }
+  .navbtn { font-size: 12.5px; font-weight: 600; color: var(--link); text-decoration: none;
+            background: var(--cartao); border: 1px solid var(--borda); padding: 15px 16px;
+            border-radius: 999px; min-height: 44px; min-width: 44px;
+            display: inline-flex; align-items: center; justify-content: center; }
+  .navbtn.off { color: var(--apoio); }
+  .navhoje { font-size: 12px; font-weight: 700; color: var(--apoio); text-transform: uppercase; letter-spacing: .06em; }
 
-  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; background: #111827; color: #f9fafb;
-                  display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 12px; z-index: 10; }
+  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px;
+                  height: calc(56px + env(safe-area-inset-bottom));
+                  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+                  background: #111827; color: #f9fafb; display: flex; align-items: center;
+                  justify-content: center; gap: 10px; z-index: 10; }
   footer.banner img { height: 44px; width: 72px; object-fit: cover; border-radius: 8px; flex: none; }
   footer.banner .adtexto { line-height: 1.25; min-width: 0; }
   footer.banner .adtitulo { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  footer.banner .adapoio { font-size: 11px; color: #d1d5db; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer.banner .adapoio { font-size: 12px; color: #d1d5db; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   footer.banner .adselo { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
                           color: #111827; background: #fbbf24; border-radius: 4px; padding: 2px 5px; flex: none; }
 
-  /* Desktop: página responsiva no navegador; no celular/app nada muda */
   @media (min-width: 768px) {
     .app { max-width: 1080px; }
     header { padding: 34px 40px 4px; }
     .saudacao { font-size: 34px; }
     .apoio { font-size: 15px; }
-    .busca { margin: 16px 40px 2px; }
+    .busca, .aviso-sino { margin: 16px 40px 2px; }
     .categorias { flex-wrap: wrap; overflow-x: visible; padding: 18px 40px 6px; }
     main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 40px 4px; align-items: start; }
     .destaque { grid-column: 1 / -1; }
@@ -105,9 +134,37 @@
     .destaque h2 { font-size: 30px; }
     .destaque p { font-size: 15px; max-width: 72ch; }
     .card h2 { font-size: 16.5px; }
-    .card p { font-size: 13.5px; }
+    .card p { font-size: 14px; }
+    .card img.thumb { width: 120px; max-width: 120px; }
     .secao { grid-column: 1 / -1; }
     .navdata { margin: 22px 40px 24px; }
+    footer.banner { max-width: 1080px; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #0b1220; --fora: #030712; --cartao: #1f2937; --texto: #f3f4f6;
+      --resumo: #d1d5db; --apoio: #9ca3af; --link: #93c5fd; --identidade: #f3f4f6;
+      --borda: #374151; --borda-cartao: #374151; --divisor: #374151;
+      --selo-fundo: #451a03; --selo-texto: #fcd34d; --foco: #93c5fd;
+      --cat-texto: #e5e7eb;
+    }
+    .logo { background: #f3f4f6; color: #111827; }
+    .cat.ativo { background: #f3f4f6; color: #111827; border-color: #f3f4f6; }
+    .chip-seguranca { background: #473f4b; color: #fca5a5; }
+    .chip-aap { background: #34455b; color: #93c5fd; }
+    .chip-openshift { background: #473c38; color: #fb923c; }
+    .chip-kubernetes { background: #204858; color: #22d3ee; }
+    .chip-devops { background: #22484f; color: #2dd4bf; }
+    .chip-observabilidade { background: #22484f; color: #2dd4bf; }
+    .chip-terraform { background: #3d425b; color: #c4b5fd; }
+    .chip-mercado { background: #474434; color: #fbbf24; }
+    .chip-brasil { background: #464053; color: #f9a8d4; }
+    .chip-repos { background: #3d425b; color: #c4b5fd; }
+    footer.banner { border-top: 1px solid #374151; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
   }
 </style>
 </head>
@@ -121,10 +178,10 @@
       <div class="sub">Platform Engineering Daily</div>
     </div>
     <div class="icones">
-      <button class="icone" id="btn-busca" aria-label="Pesquisar na edição">
+      <button class="icone" id="btn-busca" aria-label="Pesquisar na edição" aria-expanded="false" aria-controls="busca-caixa">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <button class="icone" aria-label="Notificações">
+      <button class="icone" id="btn-sino" aria-label="Notificações" aria-expanded="false" aria-controls="aviso-sino">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
       </button>
     </div>
@@ -134,27 +191,34 @@
   <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
 </header>
 
+<div class="aviso-sino" id="aviso-sino" role="status">As notificações ainda não estão ativas. Quando existirem, será no máximo uma por dia, com a edição da manhã — nunca pingando o dia todo.</div>
+
 <div class="busca" id="busca-caixa">
   <span class="lupa">⌕</span>
-  <input id="busca" type="search" placeholder="Pesquisar na edição, ex.: aap, kernel, kubernetes" autocomplete="off">
+  <input id="busca" type="search" aria-label="Pesquisar na edição" placeholder="Pesquisar na edição, ex.: aap, kernel, kubernetes" autocomplete="off">
 </div>
 
-<nav class="categorias" id="categorias">
-  <button class="cat ativo" data-cat="">Para você</button>
-  <button class="cat" data-cat="kubernetes">Kubernetes</button>
-  <button class="cat" data-cat="devops">DevOps</button>
-  <button class="cat" data-cat="cloud">Cloud</button>
-  <button class="cat" data-cat="arquitetura">Arquitetura</button>
-  <button class="cat" data-cat="carreira">Carreira</button>
+<nav class="categorias" id="categorias" aria-label="Filtrar por categoria">
+  <button class="cat ativo" data-cat="" aria-pressed="true">Para você</button>
+  <button class="cat" data-cat="seguranca" aria-pressed="false">Segurança</button>
+  <button class="cat" data-cat="aap" aria-pressed="false">AAP</button>
+  <button class="cat" data-cat="openshift" aria-pressed="false">OpenShift</button>
+  <button class="cat" data-cat="kubernetes" aria-pressed="false">Kubernetes</button>
+  <button class="cat" data-cat="devops" aria-pressed="false">DevOps</button>
+  <button class="cat" data-cat="terraform" aria-pressed="false">Terraform</button>
+  <button class="cat" data-cat="observabilidade" aria-pressed="false">Observabilidade</button>
+  <button class="cat" data-cat="mercado" aria-pressed="false">Mercado</button>
+  <button class="cat" data-cat="brasil" aria-pressed="false">Brasil</button>
+  <button class="cat" data-cat="repos-ia" aria-pressed="false">Repos de IA</button>
 </nav>
 
-<div class="vazio" id="vazio">Nada nesta edição com esse filtro.</div>
+<div class="vazio" id="vazio">Nada na edição de hoje com esse termo.</div>
 
 <main>
-    <article class="card destaque" data-cats="kubernetes devops cloud">
-      <img src="img/seguranca.svg" alt="Ilustração de segurança">
+    <article class="card destaque" data-cats="seguranca">
+      <img src="img/seguranca.svg" alt="">
       <div class="corpo">
-        <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span></div>
+        <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
         <h2>CVE-2026-128884 (CVSS 9.9): cert-manager 1.17.4 mitiga escalonamento via IstioCSR</h2>
         <p>O RHSA-2026:122500, advisory Important da Red Hat, restringe a criação inicial de um IstioCSR ao namespace definido em ISTIOCSR_ALLOWED_NAMESPACE. O IstioCSR vem desligado por padrão e é Technology Preview, mas quem o avalia no OpenShift deve atualizar e conferir instâncias existentes.</p>
         <div class="rodape">
@@ -162,130 +226,130 @@
         </div>
       </div>
     </article>
-    <article class="card" data-cats="devops cloud arquitetura">
+    <article class="card" data-cats="terraform">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#7c3aed1a;color:#7c3aed">Terraform</span><span class="selo">Atualização</span></div>
+      <div class="meta"><span class="chip chip-terraform">Terraform</span><span class="selo">Atualização</span></div>
       <h2>HashiCorp: segure upgrades e fixe versões após roubo de credenciais de CI</h2>
-      <p>Atualização do caso da <a href="2026-12-19/" style="color:#2563eb">edição de 19/12/2026</a> ("HCP Terraform: investigação concluída sem acesso a dados de clientes"): o InfoQ detalhou que credenciais de assinatura e distribuição de Terraform, Vault, Packer e Consul foram expostas. Sem código malicioso achado nos releases publicados, a recomendação é fixar versões exatas, commitar lock files e segurar upgrades automáticos até a rotação ser confirmada.</p>
+      <p>Atualização do caso da <a href="2026-12-19/">edição de 19/12/2026</a> ("HCP Terraform: investigação concluída sem acesso a dados de clientes"): o InfoQ detalhou que credenciais de assinatura e distribuição de Terraform, Vault, Packer e Consul foram expostas. Sem código malicioso achado nos releases publicados, a recomendação é fixar versões exatas, commitar lock files e segurar upgrades automáticos até a rotação ser confirmada.</p>
       <div class="rodape">
           <a href="https://www.infoq.com/news/2026/12/hashicorp-ci-credential-theft/" target="_blank" rel="noopener">Fonte: infoq.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/plataforma.svg" alt="Ilustração de plataforma" loading="lazy">
+        <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="kubernetes devops cloud">
+    <article class="card" data-cats="openshift">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#ea580c1a;color:#ea580c">OpenShift</span></div>
+      <div class="meta"><span class="chip chip-openshift">OpenShift</span></div>
       <h2>OpenShift Serverless Logic 1.38.1 e 1.37.3: RHSA-2026:122505 e RHSA-2026:122503</h2>
       <p>Dois advisories Important de segurança, com correções de bugs e aprimoramentos, para as linhas 1.38 e 1.37 do Serverless Logic. Quem roda workflows serverless no OpenShift deve planejar a atualização do operador.</p>
       <div class="rodape">
           <a href="https://access.redhat.com/errata/RHSA-2026:122505" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/openshift.svg" alt="Ilustração de contêineres e nuvem" loading="lazy">
+        <img class="thumb" src="img/openshift.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="devops cloud">
+    <article class="card" data-cats="seguranca">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#dc26261a;color:#dc2626">Segurança</span></div>
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
       <h2>kpatch Important: RHSA-2026:122207, RHSA-2026:122208 e RHSA-2026:122201</h2>
       <p>A Red Hat publicou live patches de kernel para as séries 5.14.0-741, 6.12.0-211 e 5.14.0-427, incluindo correção para modificação não autorizada no kernel. Live patch corrige sem reboot, mas vale conferir se o seu kernel está entre os afetados.</p>
       <div class="rodape">
           <a href="https://access.redhat.com/errata/RHSA-2026:122207" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/seguranca.svg" alt="Ilustração de segurança" loading="lazy">
+        <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="kubernetes arquitetura">
+    <article class="card" data-cats="kubernetes">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#2563eb1a;color:#2563eb">Kubernetes</span></div>
+      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
       <h2>Kubernetes 1.38 testa limite de PIDs por Pod em alpha</h2>
       <p>O campo spec.resources.limits.pids, atrás da feature gate PerPodPIDLimit, deixa cada Pod apertar o próprio orçamento de processos sem passar do teto do nó. Exige Linux com cgroup v2, valores de 128 a 16384, e ainda é alpha: para cluster de teste, não produção.</p>
       <div class="rodape">
           <a href="https://certdirectory.io/blog/kubernetes-pod-pid-limit-per-pod-limits-arrive-in-1-38" target="_blank" rel="noopener">Fonte: certdirectory.io ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/plataforma.svg" alt="Ilustração de plataforma" loading="lazy">
+        <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="kubernetes devops">
+    <article class="card" data-cats="devops">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#0891b21a;color:#0891b2">DevOps</span><span class="selo">Atualização</span></div>
+      <div class="meta"><span class="chip chip-devops">DevOps</span><span class="selo">Atualização</span></div>
       <h2>Argo CD 3.7 RC passa a rejeitar webhook Git sem segredo</h2>
-      <p>Atualização do <a href="2026-12-20/" style="color:#2563eb">item da edição de 20/12/2026</a> ("Argo CD v3.7.0-rc1 disponível"): no release candidate, webhooks Git configurados sem segredo deixam de ser aceitos por padrão pelo API server e pelo webhook do ApplicationSet. Quem usa webhook sem segredo precisa ajustar antes de subir de versão.</p>
+      <p>Atualização do <a href="2026-12-20/">item da edição de 20/12/2026</a> ("Argo CD v3.7.0-rc1 disponível"): no release candidate, webhooks Git configurados sem segredo deixam de ser aceitos por padrão pelo API server e pelo webhook do ApplicationSet. Quem usa webhook sem segredo precisa ajustar antes de subir de versão.</p>
       <div class="rodape">
           <a href="http://faun.dev/news/argo-cd-37-release-candidate-rejects-git-webhooks-with-no-secret/" target="_blank" rel="noopener">Fonte: faun.dev ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/plataforma.svg" alt="Ilustração de plataforma" loading="lazy">
+        <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="arquitetura cloud devops">
+    <article class="card" data-cats="observabilidade">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#0891b21a;color:#0891b2">Observabilidade</span></div>
+      <div class="meta"><span class="chip chip-observabilidade">Observabilidade</span></div>
       <h2>KubeCon 2026: OpenTelemetry ganha estabilidade e Prometheus testa Rust</h2>
       <p>Relato da KubeCon + CloudNativeCon North America destaca a estabilidade de OTTL, OBI e da auto-instrumentação em tempo de compilação para Go no OpenTelemetry, além do avanço dos histogramas nativos no Prometheus — sinais de maturidade para quem padroniza telemetria na plataforma.</p>
       <div class="rodape">
           <a href="https://ceviu.com.br/newsletter/ceviu-devops/notas-de-observabilidade-da-kubecon-cloudnativecon-north-america-2026" target="_blank" rel="noopener">Fonte: ceviu.com.br ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/observabilidade.svg" alt="Ilustração de gráficos de telemetria" loading="lazy">
+        <img class="thumb" src="img/observabilidade.svg" alt="" loading="lazy">
       </div>
     </article>
     <div class="secao" id="secao-recentes">
       <h3>Mais recentes</h3>
       <a href="2026-12-23/">Ver tudo ›</a>
     </div>
-    <article class="card recente" data-cats="cloud carreira">
+    <article class="card recente" data-cats="mercado">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#ca8a041a;color:#ca8a04">Mercado</span><span class="selo">Atualização</span></div>
+      <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Atualização</span></div>
       <h2>Receita de nuvem sobe 61% e capex das hyperscalers deve bater US$ 925 bilhões em 2027</h2>
-      <p>Atualização do tema da <a href="2026-12-19/" style="color:#2563eb">edição de 19/12/2026</a> ("Capex de hyperscalers em IA passa de US$ 907 bilhões no trimestre"): segundo a Bernstein, AWS, Azure, GCP e OCI somaram cerca de US$ 120 bilhões de receita trimestral, e o investimento das quatro deve chegar a US$ 925 bilhões em 2027 — pressão que segue chegando ao preço de nuvem e GPU.</p>
+      <p>Atualização do tema da <a href="2026-12-19/">edição de 19/12/2026</a> ("Capex de hyperscalers em IA passa de US$ 907 bilhões no trimestre"): segundo a Bernstein, AWS, Azure, GCP e OCI somaram cerca de US$ 120 bilhões de receita trimestral, e o investimento das quatro deve chegar a US$ 925 bilhões em 2027 — pressão que segue chegando ao preço de nuvem e GPU.</p>
       <div class="rodape">
           <a href="https://unhidea.com/pt/articles/topic-brief-tech-2026-12-23-pt" target="_blank" rel="noopener">Fonte: unhidea.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/mercado.svg" alt="Ilustração de chip e circuito" loading="lazy">
+        <img class="thumb" src="img/mercado.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card recente" data-cats="carreira cloud">
+    <article class="card recente" data-cats="brasil">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#0d94881a;color:#0d9488">Brasil</span></div>
+      <div class="meta"><span class="chip chip-brasil">Brasil</span></div>
       <h2>IPCA-15 fecha 2026 em 5,08%, acima do teto da meta, com Selic em 13,75%</h2>
       <p>A prévia da inflação subiu 0,67% em dezembro e acumulou 5,08% em 12 meses, acima do teto de 4,5% da meta. Com a Selic mantida em 13,75% ao ano, o crédito segue caro e orçamentos de tecnologia e nuvem continuam pressionados.</p>
       <div class="rodape">
           <a href="https://www.reuters.com/pt/economia/WESWHQURJNIXZJPGGHI6SZPV2M-2026-12-23/" target="_blank" rel="noopener">Fonte: reuters.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/brasil.svg" alt="Ilustração de prédio governamental e balança" loading="lazy">
+        <img class="thumb" src="img/brasil.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card recente" data-cats="devops arquitetura">
+    <article class="card recente" data-cats="repos-ia">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip" style="background:#db27771a;color:#db2777">Repos de IA</span></div>
+      <div class="meta"><span class="chip chip-repos">Repos de IA</span></div>
       <h2>NVIDIA/garak — +2.364 estrelas na semana</h2>
       <p>Scanner de vulnerabilidades para modelos de linguagem (LLM), da NVIDIA, com crescimento sustentado de estrelas nos últimos 7 dias. Útil para quem coloca LLM em produção e precisa testar o modelo antes do usuário.</p>
       <div class="rodape">
           <a href="https://github.com/NVIDIA/garak" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/repos.svg" alt="Ilustração de código e estrela" loading="lazy">
+        <img class="thumb" src="img/repos.svg" alt="" loading="lazy">
       </div>
     </article>
 </main>
 
-<nav class="navdata"><a class="navbtn" href="2026-12-23/">‹ 23 dez</a><span class="navhoje">24 dez 2026</span><span class="navbtn off">›</span></nav>
+<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2026-12-23/">‹ 23 dez</a><span class="navhoje">24 dez 2026</span><span class="navbtn off">›</span></nav>
 </div>
 
 <footer class="banner"><img src="img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
@@ -314,18 +378,27 @@
     secao.style.display = recentesVisiveis ? '' : 'none';
   }
 
-  document.getElementById('btn-busca').addEventListener('click', () => {
+  const btnBusca = document.getElementById('btn-busca');
+  btnBusca.addEventListener('click', () => {
     caixa.classList.toggle('aberta');
+    btnBusca.setAttribute('aria-expanded', caixa.classList.contains('aberta'));
     if (caixa.classList.contains('aberta')) input.focus();
     else { input.value = ''; filtrar(); }
   });
   input.addEventListener('input', filtrar);
   botoes.forEach(btn => btn.addEventListener('click', () => {
-    botoes.forEach(b => b.classList.remove('ativo'));
+    botoes.forEach(b => { b.classList.remove('ativo'); b.setAttribute('aria-pressed', 'false'); });
     btn.classList.add('ativo');
+    btn.setAttribute('aria-pressed', 'true');
     categoria = btn.dataset.cat;
     filtrar();
   }));
+  const btnSino = document.getElementById('btn-sino');
+  const avisoSino = document.getElementById('aviso-sino');
+  btnSino.addEventListener('click', () => {
+    avisoSino.classList.toggle('aberto');
+    btnSino.setAttribute('aria-expanded', avisoSino.classList.contains('aberto'));
+  });
 </script>
 </body>
 </html>

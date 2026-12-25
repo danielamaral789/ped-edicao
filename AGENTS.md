@@ -7,6 +7,7 @@ O PED é um app de notícias de verdade. A promessa: **em 5 minutos, você sabe 
 ## Padrão editorial
 
 - **Platform Engineering é o carro-chefe.** Kubernetes, OpenShift, automação (Ansible/AAP), observabilidade, arquitetura de plataforma, segurança da cadeia e ferramentas do ecossistema vêm primeiro.
+- **AAP é subtema permanente** (regra do Dani, 2026-12-25, a partir de uma notícia do feed dele sobre o portal do AAP): Ansible Automation Platform entra sempre que houver fato novo relevante — portal do AAP (instalação, sincronização, catálogo, operador), upgrades e migrações, roles e acessos, execution environments, erratas e CVEs. É o tipo de notícia prática, de quem opera a plataforma no dia a dia, que o PED não pode deixar passar; na dúvida entre um item genérico de mercado e um fato novo de AAP, o AAP ganha o cartão.
 - **As outras categorias entram junto**, pelo ângulo do setor: IA e agentes, mercado de tecnologia, e Brasil/economia **com foco nesse mercado** — não notícia geral, e sim o que afeta tecnologia, nuvem, plataformas e o trabalho de quem é da área. E vale para o mundo, não só para o Brasil.
 - **Português primeiro.** Fontes internacionais são traduzidas e resumidas em português claro, mantendo o link para a fonte original. Esse é o diferencial do PED.
 - **Tom técnico sem ser excludente.** O leitor é o engenheiro de plataforma experiente e também o profissional de infra/DevOps migrando para plataforma. Assuma o vocabulário da área, mas cada item tem uma linha de contexto que explica o que aconteceu e o que muda na prática, para quem está chegando acompanhar.
@@ -31,18 +32,22 @@ A notícia mais importante do dia vira o destaque, com cartão grande. O critér
 
 ## Padrão visual
 
-A referência é a página atual publicada; replique a estrutura dela em vez de inventar uma nova.
+Visual **v3**, aprovado pelo Dani em 2026-12-25 depois de prévia (auditoria de acessibilidade/toque/leitura). A referência é a página atual publicada; replique a estrutura dela em vez de inventar uma nova. Os tokens de cor/tipografia/espaçamento e o checklist pré-publicação vivem na skill **ped_design** (`~/workspace/custom-skills/ped_design/SKILL.md`); antes de publicar qualquer mudança visual, rode o checador dela (`scripts/checar.py`) na página e só publique com zero achados ou resto justificado.
 
 - **Cabeçalho:** ícone quadrado escuro "PED" ao lado do nome e do subtítulo "Platform Engineering Daily"; ícones de busca e sino no topo direito; data por extenso; saudação ("Bom dia."); linha de apoio "As principais novidades de Platform Engineering, direto ao ponto."
-- **Chips de categoria** em fileira rolável (Para você, Kubernetes, DevOps, Cloud, Arquitetura, Carreira). Tocar numa categoria filtra a edição na hora; "Para você" mostra tudo.
+- **Sino com aviso honesto:** enquanto as notificações não existirem, tocar no sino abre o aviso de que ainda não estão ativas e de que, quando existirem, será no máximo uma por dia, com a edição da manhã. Botão sem função não fica na página.
+- **Chips de categoria pelas categorias reais** em fileira rolável: Para você, Segurança, AAP, OpenShift, Kubernetes, DevOps, Terraform, Observabilidade, Mercado, Brasil, Repos de IA. Tocar numa categoria filtra a edição na hora; "Para você" mostra tudo. Chip de categoria sem cartão na edição pode ficar, mostrando a mensagem de vazio ("Nada na edição de hoje com esse termo.") — foi assim na prévia aprovada. Chips com `aria-pressed` atualizado no clique.
 - **Destaque do dia:** cartão grande, imagem ocupando o topo, chip de categoria, título maior, resumo e rodapé com a fonte.
-- **Cartões seguintes:** enxutos, com **miniatura quadrada à direita, encaixada dentro do cartão**, texto à esquerda (chip, título, resumo, rodapé).
-- **Tipografia enxuta**, um degrau menor que o padrão de página comum, ainda legível no celular.
+- **Cartões seguintes:** enxutos, com **miniatura quadrada à direita, encaixada dentro do cartão**, texto à esquerda (chip, título, resumo, rodapé). Miniatura com largura fixa: 96px no celular, 120px no desktop, para não apertar o texto em tela estreita.
+- **Tipografia de leitura:** resumo a 14px (destaque 14,5px), nenhum texto importante abaixo de 12px, input de busca a 16px (sem zoom automático no iOS).
+- **Toque e teclado:** todo alvo clicável (chips, setas de data, ícones, links de fonte, "Ver tudo") com no mínimo 44px de altura; foco visível de teclado (`:focus-visible`, contorno de 2px) em tudo que é clicável; `aria-label` nas navegações e nos ícones, `aria-expanded` em busca e sino, ilustrações decorativas com `alt=""`.
+- **Contraste:** todo texto com no mínimo 4,5:1 sobre o fundo, inclusive textos miúdos, rodapés e chips coloridos de categoria — cores conforme os tokens da skill ped_design. Cinza claro ilegível não entra.
+- **Dark mode** via `prefers-color-scheme`, seguindo o tema do aparelho, sem botão novo; tokens escuros e chips recalculados para manter o contraste mínimo sobre o cartão escuro.
 - **Rodapé do cartão só com o site** (a fonte, com link). Sem nome de pessoa, sem autor.
 - **Sem tempo de leitura** nos cartões. Foi removido a pedido do Dani; não volte com ele.
 - **Busca pelo ícone** no topo: abre a caixa de pesquisa, que filtra os cartões da edição enquanto digita, sem precisar de botão e funcionando sem acento.
 - **Seção "Mais recentes"** com "Ver tudo" levando ao histórico, e **navegação por data** (setas anterior/próxima) entre as edições.
-- **Banner pequeno fixo embaixo** para propaganda. É o único espaço de anúncio do PED.
+- **Banner pequeno fixo embaixo** para propaganda, com `safe-area-inset-bottom` e largura contida (480px no celular, 1080px no desktop, alinhado ao conteúdo). É o único espaço de anúncio do PED e nunca cobre o conteúdo.
 - **Página responsiva:** no celular e no app, coluna única como hoje; em tela larga (navegador de desktop, a partir de 768px), o contêiner alarga, a manchete ocupa a largura toda e os cartões comuns vão para grade de 2 colunas. Media queries só para tela larga, para o app nunca mudar.
 
 ## Regras que nunca mudam
