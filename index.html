@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PED — Platform Engineering Daily · 25 de dezembro de 2026</title>
+<title>PED — Platform Engineering Daily · 26 de dezembro de 2026</title>
 <style>
   /* Visual v3 aprovado pelo Dani em 2026-12-25 (skill ped-design). */
   :root {
@@ -185,7 +185,7 @@
       </button>
     </div>
   </div>
-  <div class="data">Sexta-feira, 25 de dezembro</div>
+  <div class="data">Sábado, 26 de dezembro</div>
   <div class="saudacao">Bom dia.</div>
   <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
 </header>
@@ -218,73 +218,60 @@
       <img src="img/seguranca.svg" alt="">
       <div class="corpo">
         <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
-        <h2>CVE-2026-133354 (CVSS 9.9): Serverless Logic 1.39.1 corrige escalonamento no OpenShift</h2>
-        <p>Atualização do item da <a href="2026-12-24/">edição de 24/12/2026</a> ("OpenShift Serverless Logic 1.38.1 e 1.37.3"): saiu também a linha 1.39.1, no RHSA-2026:122538 (Important), cobrindo a CVE-2026-133354, escalonamento de privilégio ligado à agregação de roles do OLMv0, e a CVE-2026-152213 (CVSS 8.5), em que um usuário com acesso de edição num namespace pode referenciar um Knative Broker de outro namespace. Quem roda Serverless Logic deve atualizar o operador.</p>
+        <h2>CVE-2026-158191 (CVSS 9.9): RHSB-2026-022 ganha mais quatro CVEs de operadores</h2>
+        <p>Atualização do item da <a href="2026-12-25/">edição de 25/12/2026</a> ("CVE-2026-133354 (CVSS 9.9): Serverless Logic 1.39.1 corrige escalonamento no OpenShift"): a Red Hat publicou em 23 e 24 de dezembro mais quatro CVEs da mesma classe de agregação de roles do OLMv0, sob o RHSB-2026-022. A mais grave é a CVE-2026-158191 (CVSS 9.9), nos PeerPods do sandboxed containers: um usuário com edit só no próprio namespace pode fazer o operador encerrar uma VM de nuvem de outro dono, usando as credenciais do cluster, ainda sem errata. Completam a lista CVE-2026-158196 (OpenPERouter, 8.8), CVE-2026-159548 (PTP Operator, 8.8, OpenShift 4.12 a 4.15) e CVE-2026-158195 (OADP VM File Restore, 8.1). Quem roda esses operadores deve aplicar as mitigações do boletim e desativar a agregação do OLMv0 onde possível.</p>
         <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHSA-2026:122538" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://www.rescana.com/post/red-hat-openshift-rhsb-2026-022-olmv0-rbac-privilege-escalation-patch-now" target="_blank" rel="noopener">Fonte: rescana.com ↗</a>
         </div>
       </div>
     </article>
-    <article class="card" data-cats="aap seguranca">
+    <article class="card" data-cats="seguranca devops">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-aap">AAP</span></div>
-      <h2>Ansible: collection CloudStack 3.3.2 fecha falha que executava comandos no nó de controle</h2>
-      <p>A collection ngine_io.cloudstack lançou a 3.3.2, completando a correção da 3.3.1: o plugin de inventário instance permitia que um usuário do CloudStack capaz de criar ou modificar uma instância executasse comandos no nó de controle do Ansible. Versões de 2.1.0 a 3.3.0 são afetadas; os módulos não são. Quem usa o plugin deve atualizar e revisar nomes de instância duplicados ou iguais a grupos.</p>
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
+      <h2>CVE-2026-159562 e CVE-2026-159564 (CVSS 9.9): Argo CD ganha os IDs das falhas do repo-server</h2>
+      <p>Atualização do item da <a href="2026-12-17/">edição de 17/12/2026</a> ("Argo CD: patches urgentes para falhas críticas no repo-server"): os registros de CVE saíram em 24 de dezembro, nove dias depois das correções. A CVE-2026-159562 usa links simbólicos no repositório apontando para o .git do repo-server; a CVE-2026-159564, injeção de argumento no nome de release do Helm. Ambas têm CVSS 9.9 e correção em 3.4.19, 3.5.13 e 3.6.7 — sem patch para a linha 2.x, que precisa migrar para a 3.x.</p>
       <div class="rodape">
-          <a href="https://newreleases.io/project/github/ngine-io/ansible-collection-cloudstack/release/v3.3.2" target="_blank" rel="noopener">Fonte: newreleases.io ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/aap.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="openshift">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-openshift">OpenShift</span></div>
-      <h2>OpenShift Data Foundation 4.20.26: RHSA-2026:122858</h2>
-      <p>A Red Hat publicou em 24 de dezembro o RHSA-2026:122858, atualização Important de segurança, melhorias e correções do OpenShift Data Foundation 4.20.26. Quem opera storage no OpenShift deve planejar a atualização do operador na janela de manutenção.</p>
-      <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHSA-2026:122858" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/openshift.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="seguranca openshift">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>Operadores de remediação de nós: RHSA-2026:122884 e RHSA-2026:122888</h2>
-      <p>Dois advisories Important de 24 de dezembro: Fence Agents Remediation Operator v0.6.3 (RHSA-2026:122884, incluindo a CVE-2026-134923) e Machine Deletion Remediation Operator v0.5.2 (RHSA-2026:122888), além das linhas v0.7.2 e v0.6.2. São os operadores que isolam e reprovisionam nós não saudáveis; vale conferir a versão instalada no cluster.</p>
-      <div class="rodape">
-          <a href="https://access.redhat.com/errata/RHSA-2026:122884" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://mdrealofficial.com/blog/argocd-repo-server-cve-2026-159564-159562-read-only-rce" target="_blank" rel="noopener">Fonte: mdrealofficial.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="terraform">
+    <article class="card" data-cats="seguranca devops">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-terraform">Terraform</span><span class="selo">Proposta</span></div>
-      <h2>HashiCorp e IBM propõem ligar o Terraform ao IBM Concert Protect</h2>
-      <p>A integração proposta conecta a priorização de vulnerabilidades do IBM Concert Protect — que avalia explorabilidade real, não só o score do scanner — à configuração e ao state do Terraform, para a correção sair como mudança revisada e governada por política. A entrada do Claude Mythos no Concert Protect é plano anunciado, ainda não disponível.</p>
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
+      <h2>CVE-2026-157950 (CVSS 8.8): MCP do Quarkus permite sequestrar streams de outros usuários</h2>
+      <p>Publicada em 24 de dezembro, a falha está na extensão MCP do Quarkus, componente do Red Hat build of Apicurio Registry 3: conexões transitórias de notificação usam IDs sequenciais previsíveis e sem validação de dono, então um usuário autenticado pode interceptar, modificar ou encerrar streams de outros. A Red Hat classifica como Important e ainda não há errata; até sair a correção, restrinja quem alcança e autentica nesses servidores MCP.</p>
       <div class="rodape">
-          <a href="https://www.infoq.com/news/2026/12/hashicorp-terraform-ibm-concert/" target="_blank" rel="noopener">Fonte: infoq.com ↗</a>
+          <a href="https://access.redhat.com/security/cve/cve-2026-157950" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="kubernetes">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
+      <h2>Karpenter 1.16.0 para AWS abandona Kubernetes 1.26 a 1.31 e muda budgets de disrupção</h2>
+      <p>Lançado em 24 de dezembro, o provider AWS do Karpenter 1.16.0 exige Kubernetes 1.32 ou mais novo. Budgets de disrupção sem reasons passam a valer só para Empty, Drifted e Underutilized — não limitam mais o Node Auto Repair —, o EC2NodeClass passa a exigir iops em volumes io1/io2 e o upgrade pede helm upgrade --reset-then-reuse-values, porque --reuse-values mantém a imagem antiga. Em troca, entram troca do volume raiz no lugar (drift de AMI sem substituir o nó) e migração para capacity reservation sem downtime.</p>
+      <div class="rodape">
+          <a href="https://newreleases.io/project/github/aws/karpenter-provider-aws/release/v1.16.0" target="_blank" rel="noopener">Fonte: newreleases.io ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="kubernetes devops">
+    <article class="card" data-cats="devops seguranca">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
-      <h2>Upbound Crossplane v2.5.0-up.2 traz exclusão controlada por função (alpha)</h2>
-      <p>A Upbound publicou em 23 de dezembro a v2.5.0-up.2, sobre o Crossplane v2.5.0: em alpha, as Compositions ganham spec.deletionPolicy (Background, Foreground ou Pipeline), deixando a função decidir ordem e momento da remoção dos recursos. Também entram referências a funções por digest OCI e coleta de CompositionRevisions não usadas — para testar fora de produção primeiro.</p>
+      <div class="meta"><span class="chip chip-devops">DevOps</span></div>
+      <h2>SPIRE 1.17.0 assina com P-384 por padrão: quem só aceita ES256 quebra na rotação da chave</h2>
+      <p>Post da CNCF de 25 de dezembro alerta para a mudança do SPIRE 1.17.0 (21 de dezembro): a curva padrão de assinatura das credenciais de workload sai de P-256 para P-384. Como a troca só aparece quando a chave rotaciona, um serviço que só verifica ES256 parece saudável após o upgrade e falha no primeiro token ES384. Antes de subir, confira se todos os verificadores aceitam ES384 — ou fixe ec-p256 explicitamente.</p>
       <div class="rodape">
-          <a href="https://docs.upbound.io/reference/release-notes/uxp/" target="_blank" rel="noopener">Fonte: docs.upbound.io ↗</a>
+          <a href="https://fosswire.org/news/spire-1170-switches-default-workload-credential-signing-from" target="_blank" rel="noopener">Fonte: fosswire.org ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
@@ -294,27 +281,40 @@
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-observabilidade">Observabilidade</span></div>
-      <h2>OpenTelemetry JavaScript SDK 3.0 estabiliza logs ao lado de traces e métricas</h2>
-      <p>Com o SDK 3.0, a API de logs entra no pacote principal @opentelemetry/api e os três sinais ficam estáveis em JavaScript. A migração exige Node.js 22.15 ou mais novo (18 e 20 saem do suporte) e troca de imports; a linha 2.x segue suportada por um ano. Para quem padroniza telemetria, é o momento de planejar a subida.</p>
+      <h2>OpenTelemetry: em 5 de 9 setups, o contexto de trace se perde ao consumir de Kafka ou RabbitMQ</h2>
+      <p>Teste da Signadot publicado no blog da CNCF em 25 de dezembro, com nove configurações de OpenTelemetry em oito linguagens contra Kafka 3.9.1 e RabbitMQ 3.13: publicar o contexto funciona em oito delas, mas consumir falha em cinco — o trace vira um novo ou a baggage some, sem erro no log. Só Java e Node.js passaram em tudo sem código extra. Quem usa baggage para roteamento por tenant deve validar a propagação no seu client e versão exatos.</p>
       <div class="rodape">
-          <a href="https://merge.news/post/8GhWrACGeY3KSfbIxKqS" target="_blank" rel="noopener">Fonte: merge.news ↗</a>
+          <a href="https://proomt.com/item/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesn-t-5e8ad200-3bf0-47bd-a260-2209e3628fb2" target="_blank" rel="noopener">Fonte: proomt.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/observabilidade.svg" alt="" loading="lazy">
       </div>
     </article>
+    <article class="card" data-cats="devops mercado">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-devops">DevOps</span></div>
+      <h2>vLLM 0.36.0 sai com Qwen4 MoE e endpoint /v1/messages no frontend Rust</h2>
+      <p>O motor de inferência vLLM publicou a 0.36.0 em 25 de dezembro, com 1.055 commits de 427 contribuidores: Qwen4 MoE em NVIDIA, AMD ROCm e Intel XPU, atenção FP8-KV nativa em Hopper via FlashAttention 4 e endpoints compatíveis com a API de mensagens da Anthropic no frontend Rust. Há remoções que quebram upgrade sem teste — o serviço gRPC Render e os pacotes nixl-cu12 saem —, então valide em staging antes de trocar a imagem.</p>
+      <div class="rodape">
+          <a href="https://tsnmedia.org/vllm-v0-36-0-holiday-release/" target="_blank" rel="noopener">Fonte: tsnmedia.org ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/ia.svg" alt="" loading="lazy">
+      </div>
+    </article>
     <div class="secao" id="secao-recentes">
       <h3>Mais recentes</h3>
-      <a href="2026-12-24/">Ver tudo ›</a>
+      <a href="2026-12-25/">Ver tudo ›</a>
     </div>
     <article class="card recente" data-cats="mercado">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Atualização</span></div>
-      <h2>TrendForce corta de novo a previsão de servidores de IA para 2027: 28–29%</h2>
-      <p>Atualização do tema da <a href="2026-12-24/">edição de 24/12/2026</a> (capex das hyperscalers): a TrendForce reduziu pela segunda vez em três semanas o crescimento esperado de embarques de servidores de IA em 2027, de 36% para 28–29%, citando controles de exportação dos EUA e falta de HBM, CPUs e substratos. A Oracle aparece como a nuvem mais exposta ao corte.</p>
+      <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Proposta</span></div>
+      <h2>ByteDance, Alibaba e Tencent miram 2 milhões de chips de IA da Intel</h2>
+      <p>As três gigantes chinesas teriam como alvo comprar 2 milhões de chips de IA da Intel, num movimento que, se confirmado, desloca demanda de aceleradores para fora do eixo NVIDIA e pressiona preço e disponibilidade de hardware de inferência. É meta noticiada, ainda sem anúncio oficial das empresas.</p>
       <div class="rodape">
-          <a href="https://chipdispatch.com/articles/trendforce-trims-ai-server-growth-to-28-29-as-us-export-curbs-bite" target="_blank" rel="noopener">Fonte: chipdispatch.com ↗</a>
+          <a href="https://conexaotc.com.br/post/9478/bytedance-alibaba-e-tencent-miram-2-milhoes-de-chips-de-ia-da-intel" target="_blank" rel="noopener">Fonte: conexaotc.com.br ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/mercado.svg" alt="" loading="lazy">
@@ -324,10 +324,10 @@
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-brasil">Brasil</span></div>
-      <h2>Mais da metade dos grandes data centers do Brasil fica em área urbana densa</h2>
-      <p>Levantamento da Folha a partir de dados do IBGE e do mercado livre de energia: 53% dos 113 principais data centers do país, em operação ou em projeto, estão em áreas de urbanização densa, e a vizinhança começa a protestar contra barulho, calor e consumo de energia e água. Para quem planeja capacidade no Brasil, licenciamento e entorno viram parte do projeto.</p>
+      <h2>Ao menos 30 órgãos federais usam nuvem de Amazon, Google ou Microsoft</h2>
+      <p>Levantamento do Poder360 com respostas via Lei de Acesso à Informação: de 44 instituições que responderam, 68% usam serviços de ao menos uma das três big techs americanas, incluindo 21 ministérios, mesmo com o decreto que limita guardar informações oficiais em infraestrutura externa e a Nuvem de Governo do Serpro e da Dataprev. Para quem vende ou opera plataforma no setor público, soberania digital segue sendo o tema de 2027.</p>
       <div class="rodape">
-          <a href="https://aconteceparana.com.br/data-centers-geram-protestos-de-vizinhanca-em-area-urbana-24-12-2026-ia/" target="_blank" rel="noopener">Fonte: aconteceparana.com.br ↗</a>
+          <a href="http://nossapraca.com/belem/news/30-orgaos-do-governo-lula-usam-nuvens-de-amazon-google-ou-2972555" target="_blank" rel="noopener">Fonte: nossapraca.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/brasil.svg" alt="" loading="lazy">
@@ -337,10 +337,10 @@
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-repos">Repos de IA</span></div>
-      <h2>earendil-works/pi — +1.825 estrelas na semana</h2>
-      <p>Kit de ferramentas para agentes de IA em TypeScript, com API unificada de LLM, loop de agente, TUI e CLI de agente de código, com crescimento sustentado de estrelas nos últimos 7 dias.</p>
+      <h2>nextlevelbuilder/ui-ux-pro-max-skill — +6.250 estrelas na semana</h2>
+      <p>Skill de IA com inteligência de design para gerar UI/UX profissional em várias plataformas, com crescimento sustentado de estrelas nos últimos 7 dias.</p>
       <div class="rodape">
-          <a href="https://github.com/earendil-works/pi" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+          <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/repos.svg" alt="" loading="lazy">
@@ -348,7 +348,7 @@
     </article>
 </main>
 
-<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2026-12-24/">‹ 24 dez</a><span class="navhoje">25 dez 2026</span><span class="navbtn off">›</span></nav>
+<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2026-12-25/">‹ 25 dez</a><span class="navhoje">26 dez 2026</span><span class="navbtn off">›</span></nav>
 </div>
 
 <footer class="banner"><img src="img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
