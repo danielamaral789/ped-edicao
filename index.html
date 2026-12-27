@@ -165,6 +165,18 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
+
+  .rodape { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .compartilhar { font:inherit; font-size:13px; font-weight:600; color:var(--link); background:none;
+                  border:1px solid var(--borda); border-radius:999px; padding:0 14px; min-height:44px;
+                  display:inline-flex; align-items:center; gap:6px; cursor:pointer; flex:none; }
+  .compartilhar svg { width:16px; height:16px; }
+  .card { scroll-margin-top:16px; }
+  .card:target { outline:2px solid var(--link); outline-offset:2px; }
+  .toast { position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:calc(72px + env(safe-area-inset-bottom));
+           background:#111827; color:#f9fafb; font-size:13px; font-weight:600; padding:12px 18px; border-radius:999px;
+           opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:20; }
+  .toast.mostra { opacity:1; transform:translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -398,6 +410,43 @@
     avisoSino.classList.toggle('aberto');
     btnSino.setAttribute('aria-expanded', avisoSino.classList.contains('aberto'));
   });
+
+  // Compartilhar notícia: botão em cada cartão, link direto para o cartão (#slug)
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  let toastTimer;
+  function avisar(msg) {
+    toast.textContent = msg; toast.classList.add('mostra');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('mostra'), 2500);
+  }
+  const slug = s => normalizar(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  cards.forEach(card => {
+    const titulo = card.querySelector('h2')?.textContent.trim() || 'PED';
+    if (!card.id) card.id = slug(titulo);
+    const rodape = card.querySelector('.rodape');
+    if (!rodape || rodape.querySelector('.compartilhar')) return;
+    const btn = document.createElement('button');
+    btn.className = 'compartilhar'; btn.type = 'button';
+    btn.setAttribute('aria-label', 'Compartilhar esta notícia');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar';
+    btn.addEventListener('click', async () => {
+      const url = location.origin + location.pathname + '#' + card.id;
+      const dados = { title: titulo + ' — PED', text: titulo, url };
+      if (navigator.share) {
+        try { await navigator.share(dados); return; }
+        catch (e) { if (e.name === 'AbortError') return; }
+      }
+      try { await navigator.clipboard.writeText(url); avisar('Link copiado'); }
+      catch (e) { avisar(url); }
+    });
+    rodape.appendChild(btn);
+  });
+  if (location.hash) {
+    const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (alvo) setTimeout(() => alvo.scrollIntoView({ block: 'start' }), 50);
+  }
 </script>
 </body>
 </html>
