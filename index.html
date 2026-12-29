@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PED — Platform Engineering Daily · 28 de dezembro de 2026</title>
+<title>PED — Platform Engineering Daily · 29 de dezembro de 2026</title>
 <style>
   /* Visual v3 aprovado pelo Dani em 2026-12-25 (skill ped-design). */
   :root {
@@ -72,6 +72,7 @@
   .chip-mercado { background: #92400e1a; color: #92400e; }
   .chip-brasil { background: #be185d1a; color: #be185d; }
   .chip-repos { background: #6d28d91a; color: #6d28d9; }
+  .chip-privacidade { background: #0e74901a; color: #155e75; }
   .selo { font-size: 10px; font-weight: 700; color: var(--selo-texto); background: var(--selo-fundo);
           padding: 3px 9px; border-radius: 999px; }
   .card h2 { font-size: 15px; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 6px; }
@@ -160,6 +161,7 @@
     .chip-mercado { background: #474434; color: #fbbf24; }
     .chip-brasil { background: #464053; color: #f9a8d4; }
     .chip-repos { background: #3d425b; color: #c4b5fd; }
+    .chip-privacidade { background: #204858; color: #67e8f9; }
     footer.banner { border-top: 1px solid #374151; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -197,7 +199,7 @@
       </button>
     </div>
   </div>
-  <div class="data">Segunda-feira, 28 de dezembro</div>
+  <div class="data">Terça-feira, 29 de dezembro</div>
   <div class="saudacao">Bom dia.</div>
   <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
 </header>
@@ -220,139 +222,142 @@
   <button class="cat" data-cat="observabilidade" aria-pressed="false">Observabilidade</button>
   <button class="cat" data-cat="mercado" aria-pressed="false">Mercado</button>
   <button class="cat" data-cat="brasil" aria-pressed="false">Brasil</button>
+  <button class="cat" data-cat="privacidade-ia" aria-pressed="false">Privacidade &amp; IA</button>
   <button class="cat" data-cat="repos-ia" aria-pressed="false">Repos de IA</button>
 </nav>
 
 <div class="vazio" id="vazio">Nada na edição de hoje com esse termo.</div>
 
 <main>
-    <article class="card destaque" data-cats="aap devops">
+    <article class="card destaque" data-cats="aap seguranca devops">
       <img src="img/aap.svg" alt="">
       <div class="corpo">
         <div class="meta"><span class="chip chip-aap">AAP</span><span class="selo">Atualização</span></div>
-        <h2>Ansible Galaxy segue fora do ar há mais de 37 horas, sem prazo: pipeline de segunda quebra sem desvio</h2>
-        <p>Atualização do item da <a href="2026-12-27/">edição de 27/12/2026</a> ("Ansible Galaxy fora do ar para manutenção desde 26 de dezembro, sem prazo de retorno"): o galaxy.ansible.com continuava respondendo HTTP 503 na manhã desta segunda-feira, 28 de dezembro, mais de 37 horas depois do primeiro aviso, em 26 de dezembro. O último recado no fórum, em 27 de dezembro, dizia apenas que o trabalho continuava, sem ETA, e nenhuma causa foi divulgada. Quem precisa rodar hoje tem dois desvios testados: apontar o requirements.yml para os repositórios Git das collections, fixando tags de release e instalando com --no-deps, ou usar o pacote completo ansible do PyPI, que já traz mais de 90 collections. Pipeline que baixa do Galaxy a cada execução, sem cache, segue quebrando no passo de instalação.</p>
+        <h2>Atualização — Ansible Galaxy: relatório da Lava detalha a invasão, com tokens de admin e do GitHub vazados nos logs</h2>
+        <p>Atualização dos itens da <a href="2026-12-27/">edição de 27/12/2026</a> ("Ansible Galaxy fora do ar para manutenção desde 26 de dezembro, sem prazo de retorno") e da <a href="2026-12-28/">edição de 28/12/2026</a> ("Ansible Galaxy segue fora do ar há mais de 37 horas, sem prazo"). O fato novo é o relatório técnico completo da Lava Security, publicado na madrugada de 29 de dezembro. Separando as fontes: o fato oficial, confirmado pela Ansible Community em 28 de dezembro, é que houve um incidente de segurança, as credenciais foram rotacionadas, todas as sessões foram invalidadas e o site segue offline, sem ETA — a API ainda respondia HTTP 503 na manhã de 29 de dezembro, e não há CVE, lista de afetados nem IOCs publicados. O mecanismo e os números abaixo são do relato da Lava, ainda sem confirmação oficial da Red Hat.</p>
+        <p>Segundo a Lava, o ataque foi em 7 de dezembro: em cerca de 16 minutos (09:02–09:18 UTC), foram enviadas 6 collections (exfilpoc e exfilprobe a exfilprobe5), em 14 versões, com código malicioso num doc fragment em Python. O ansible-doc do import worker executava esse código ao processar o upload — execução remota de código no servidor — e a saída vazava pelo import log público. Três falhas se somaram: o ansible-doc executando código do upload, o worker rodando com credenciais de produção sem isolamento e o erro sendo copiado para o log público. Nos logs vazaram, ainda segundo a Lava, 31 tokens de API do Galaxy (12 de administradores, que podem publicar em qualquer namespace), 62 tokens do GitHub de usuários, a senha do banco de produção, um par de chaves AWS, o client secret do OAuth do GitHub, a Django secret key, a senha do Redis e hashes de senha de 4 admins; tentativas do atacante de criar nova chave AWS e assumir roles teriam sido negadas. A base exposta soma 38.215 contas, 6.686 tokens de API e 20.432 contas do GitHub vinculadas — tokens que podem dar acesso a e-mail e a membership de organizações. A velocidade do ataque sugere uso de IA, mas isso é hipótese da Lava, não fato confirmado.</p>
+        <p>O que fazer: trate como suspeitos os downloads do Galaxy entre 7 e 26 de dezembro e audite o que pipelines e execution environments baixaram nessa janela; revogue o app "Ansible Galaxy" nas suas configurações do GitHub se você já fez login no Galaxy com a conta do GitHub, e rotacione seu token de API do Galaxy. Quem roda Private Automation Hub ou Galaxy NG próprio usa o mesmo importer e, segundo a Lava, provavelmente está exposto do mesmo jeito: a recomendação é definir run_ansible_doc = False na configuração do importer e rotacionar as credenciais do import worker. A StepSecurity checou 1.026 versões de collections do período e não encontrou alteração maliciosa no que seria instalável, mas isso não é um all-clear. Quando o Galaxy voltar, não volte a instalar dele até sair um relatório de integridade; o Hub privado, com conteúdo curado, segue sendo o escudo.</p>
         <div class="rodape">
-          <a href="https://rubankarthick.com/blog/ansible-galaxy-has-been-down-for-over-37-hours-with-no-eta-what-s-confirmed-and" target="_blank" rel="noopener">Fonte: rubankarthick.com ↗</a>
+          <a href="https://lava.security/blog/ansible-galaxy-zero-day-breach" target="_blank" rel="noopener">Fonte: lava.security ↗</a>
         </div>
       </div>
     </article>
-    <article class="card" data-cats="seguranca openshift">
+    <article class="card" data-cats="privacidade-ia seguranca">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-privacidade">Privacidade &amp; IA</span></div>
+      <h2>Claude Desktop tinha módulo oculto que fazia varredura no PC: Anthropic confirma teste e diz que desativou</h2>
+      <p>O módulo oculto Umber Finch, um arquivo criptografado (umber-finch.bin) dentro do Claude Desktop, podia consultar hardware, rede e segurança da máquina sem aviso ao usuário. Numa análise offline da versão para Windows, pesquisadores contaram 153 consultas ao sistema e um relatório com 136 campos: processador, memória, IPs locais, se Microsoft Defender e BitLocker estavam ativos, se rodava em máquina virtual e a contagem de interações de teclado e mouse em intervalos de 5 segundos — sem registrar teclas nem conversas, segundo os pesquisadores e a Anthropic. Em 27 de dezembro, a Anthropic confirmou: era um teste em algumas contas para detectar "fazendas de contas" e revenda de acesso, e o teste foi desativado; em 28 de dezembro o arquivo sumiu das builds novas (20.3155.2 e 19.39161.8), enquanto a 20.3155.1, de 24 de dezembro, ainda contém o módulo. O cuidado com as palavras importa: os 136 campos mostram o que o módulo podia consultar, não o que foi de fato transmitido — a Anthropic não divulgou quantas contas entraram no teste nem a retenção dos dados. Para quem instala agente de IA na máquina de trabalho, a lição é tratar essas ferramentas como software com telemetria: confira a versão instalada e atualize.</p>
+      <div class="rodape">
+          <a href="https://tecnoblog.net/noticias/claude-fazia-varreduras-secretas-no-pc-dos-usuarios/" target="_blank" rel="noopener">Fonte: tecnoblog.net ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/ia.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="seguranca">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>CVE-2026-11599 (CVSS 9.9): editor de namespace no OpenShift AI pode virar cluster-admin</h2>
-      <p>Análise publicada em 27 de dezembro detalha a falha divulgada pela Red Hat em 22 de dezembro no odh-model-controller do Red Hat OpenShift AI: quem tem permissão de edição num namespace aponta uma anotação de URL do InferenceService para um servidor próprio e recebe o token da service account do controller, com escalonamento para cluster-admin. O componente Model Registry precisa estar habilitado. A correção está no RHOAI 2.25.15, errata RHSA-2026:121471; para a linha 3.x, a análise não encontrou correção listada — quem roda 3.x com Model Registry deve confirmar com a Red Hat ou desabilitar o componente até o patch.</p>
+      <h2>CISA põe três falhas exploradas no KEV com prazo até 31 de dezembro: CVE-2026-152654, CVE-2026-139968 e CVE-2026-155261</h2>
+      <p>Em 28 de dezembro, a CISA adicionou ao catálogo Known Exploited Vulnerabilities três falhas sem login, com evidência de exploração ativa, e deu às agências federais até 31 de dezembro para corrigir. São a CVE-2026-152654 (CVSS 9.8), bypass de autenticação nos appliances SonicWall SMA1000 com firmware 12.4.x, corrigida no hotfix 12.4.3-04052; a CVE-2026-139968 (CVSS 9.8), injeção de código no Six Apart Movable Type, corrigida nas versões 9.3.3, 9.0.13 e 8.8.9; e a CVE-2026-155261 (CVSS 7.2), falta de autenticação no Rocket Terminal Emulator Web Edition, corrigida na 10.3.1.5. O prazo é para agência federal americana, mas o recado vale para qualquer operação: appliance de acesso remoto e emulador de terminal web expostos são porta de entrada para a rede interna, e exploração ativa encurta a fila de patches para agora.</p>
       <div class="rodape">
-          <a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-11599/" target="_blank" rel="noopener">Fonte: brandefense.io ↗</a>
+          <a href="https://securityaffairs.com/206828/security/u-s-cisa-adds-sonicwall-sma1000-six-apart-movable-type-and-rocket-flaws-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">Fonte: securityaffairs.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="devops seguranca">
+    <article class="card" data-cats="seguranca">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-devops">DevOps</span></div>
-      <h2>Conta de mantenedor expõe 32 segredos de CI do Open Mercato em logs públicos do GitHub Actions</h2>
-      <p>Investigação da StepSecurity relatada em 27 de dezembro: em 26 de dezembro, uma conta de mantenedor com escrita abriu pull requests em seis repositórios do Open Mercato com workflows que imprimiam os segredos de CI nos logs públicos, codificados para escapar do mascaramento do GitHub. Foram 32 segredos não vazios em quatro repositórios — tokens de publicação do npm, chave privada do GitHub App de release e material de assinatura — e os logs continuaram acessíveis mesmo depois de os PRs serem fechados e as branches apagadas. Em 27 de dezembro, um GitHub App do projeto empurrou workflows parecidos para o repositório pessoal de um contribuidor, onde ambientes sem regras de proteção rodaram sem aprovação. A lição prática: branch dentro do próprio repositório não tem a proteção que fork tem, e log de job com segredo é material de credencial até a rotação ser confirmada.</p>
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
+      <h2>CVE-2026-161184: OpenSSH pode permitir acesso não autorizado por substituição de ticket Kerberos</h2>
+      <p>A Red Hat publicou em 28 de dezembro o registro da CVE-2026-161184, classificada como Importante (High): uma falha no OpenSSH permite acesso não autorizado por substituição de ticket Kerberos. O escopo cobre os pacotes openssh, openssh-server, openssh-clients, openssh-askpass, openssh-keycat, openssh-keysign e openssh-sk-dummy. Quem opera frota RHEL com autenticação Kerberos no SSH deve conferir na página oficial da CVE quais produtos e versões têm correção disponível e priorizar os hosts de borda e jump hosts, onde um acesso indevido vira ponte para o resto da rede.</p>
       <div class="rodape">
-          <a href="https://nulltap.com/ee/p/open-mercato-ci-secret-exposure/" target="_blank" rel="noopener">Fonte: nulltap.com ↗</a>
+          <a href="https://www.sechot.net/advisories/redhat/CVE-2026-161184" target="_blank" rel="noopener">Fonte: sechot.net ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="seguranca devops">
+    <article class="card" data-cats="seguranca">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>CVE-2024-37152 do Argo CD: falha antiga entra no KEV e EPSS bate 80% em 27 de dezembro</h2>
-      <p>Continuação do tema das edições de <a href="2026-12-26/">26/12/2026</a> e <a href="2026-12-27/">27/12/2026</a> sobre o Argo CD, agora com fato novo: a CVE-2024-37152, falha de autenticação em que o GET /api/v1/settings respondia sem login, entrou no catálogo KEV da CISA em 16 de dezembro e o EPSS chegou a 80,11% em 27 de dezembro. As faixas afetadas são 2.9.3 a antes de 2.9.17, 2.10.0 a antes de 2.10.12 e 2.11.0 a antes de 2.11.3 — linhas já fora de suporte. Quem ainda roda 2.x não resolve só com o patch da linha: o caminho é migrar para 3.4.19, 3.5.13 ou 3.6.7, conferindo a tag da imagem do argocd-server, não só a versão do CLI ou do chart.</p>
+      <h2>RHSA-2026:123141: ruby no RHEL 7 tem correção crítica, incluindo a CVE-2026-89078</h2>
+      <p>A errata RHSA-2026:123141, de 28 de dezembro, traz atualizações de segurança para o pacote ruby em hosts Red Hat Enterprise Linux 7, com severidade crítica. Entre as correções está a CVE-2026-89078, um double free no parser de expressões regulares do Ruby. RHEL 7 é sistema legado que muita empresa ainda mantém em produção por dependência antiga: se existe host assim na sua frota, ele já deveria estar isolado e com plano de saída — e, enquanto não sai, errata crítica entra na janela de manutenção mais próxima, não na fila esquecida.</p>
       <div class="rodape">
-          <a href="https://dev.to/cvefixplaybook/remediating-argo-cd-cve-2024-37152-after-cisa-kev-same-line-floors-eol-paths-and-openvex-evidence-2l88" target="_blank" rel="noopener">Fonte: dev.to ↗</a>
+          <a href="https://www.tenable.com/plugins/nessus/614835" target="_blank" rel="noopener">Fonte: tenable.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="kubernetes seguranca">
+    <article class="card" data-cats="kubernetes">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
-      <h2>Kubernetes 1.37.4 na SUSE corrige HTTP/2: CVE-2026-78660 e CVE-2026-78669 (SUSE-SU-2026:6264-1)</h2>
-      <p>A SUSE publicou em 27 de dezembro a atualização importante SUSE-SU-2026:6264-1, que leva o cliente Kubernetes dos seus produtos para 1.37.4. As correções são duas falhas do golang.org/x/net/http2: a CVE-2026-78660, de headers de framing malformados aceitos pelo transporte HTTP/2, e a CVE-2026-78669, de consumo excessivo de CPU com mudanças repetidas de janela inicial. Vale para openSUSE Leap 15.6, Containers Module 15-SP7 e SLES 15 SP7, instalável via YaST online_update ou zypper patch. Quem opera frota mista deve conferir se o mesmo binário 1.37 anterior roda fora da SUSE.</p>
+      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span><span class="selo">Atualização</span></div>
+      <h2>Kubernetes 1.35 entrou em manutenção em 28 de dezembro, com fim de vida em 28 de fevereiro de 2027</h2>
+      <p>Atualização do item da <a href="2026-12-27/">edição de 27/12/2026</a> ("Kubernetes 1.35 entra em modo de manutenção em 28 de dezembro"): a data chegou e a branch 1.35 está oficialmente em manutenção desde 28 de dezembro, recebendo apenas patches limitados até o fim de vida, em 28 de fevereiro de 2027 — depois disso, sem correções de segurança para a branch. O patch mais recente citado é o 1.35.12, de 8 de dezembro. Na prática, são dois meses para tirar clusters 1.35 do caminho: quem ainda roda essa versão deve colocar o upgrade para uma branch suportada no plano de janeiro, antes que uma CVE nova transforme o prazo em emergência.</p>
       <div class="rodape">
-          <a href="https://linuxsecurity.com/advisories/opensuse/opensuse-2026-6264-1-kubernetes" target="_blank" rel="noopener">Fonte: linuxsecurity.com ↗</a>
+          <a href="https://danar.id/en/news/kubernetes-135-enters-maintenance-mode-eol-february-28-2027" target="_blank" rel="noopener">Fonte: danar.id ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="observabilidade kubernetes">
+    <article class="card" data-cats="brasil seguranca privacidade-ia">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-observabilidade">Observabilidade</span></div>
-      <h2>Kubeshark v53.7.0 mascara segredos no tráfego dissecado e fecha o proxy local</h2>
-      <p>Lançada em 27 de dezembro, a v53.7.0 do Kubeshark — ferramenta de captura e dissecação de tráfego em Kubernetes — adiciona redação opt-in de dados sensíveis: credenciais e segredos são mascarados antes de o tráfego ser guardado, transmitido ou exportado. A mesma versão endurece a CLI: o proxy local passa a responder só em localhost e no host configurado, recusando requisições cross-origin que antes podiam ler a API do Hub a partir de uma página aberta na mesma máquina, e os downloads do servidor MCP ficam confinados a uma pasta própria, sem sobrescrever arquivos. Atenção ao upgrade: abrir o dashboard por outro nome DNS agora retorna 403 até esse nome ser configurado como tap.proxy.host.</p>
+      <div class="meta"><span class="chip chip-brasil">Brasil</span></div>
+      <h2>ANPD publica Radar Tecnológico sobre ransomware após alta de 235% nos comunicados de incidentes</h2>
+      <p>A Agência Nacional de Proteção de Dados publicou em 28 de dezembro a sétima edição do Radar Tecnológico, dedicada a ransomware, com análise técnica e jurídica dos ataques à luz da LGPD, incluindo o papel da IA e medidas de prevenção e resposta. O número que acompanha a publicação: os comunicados de incidentes de segurança recebidos pela ANPD saltaram de 395 em 2025 para 1.236 em 2026, alta de 235%. Para quem opera plataforma no Brasil, o documento é referência prática do que o regulador espera ver depois de um incidente — comunicação dentro do regulamento, MFA, backups testados e segmentação de rede entram na conta da responsabilização, não só na da recuperação técnica.</p>
       <div class="rodape">
-          <a href="https://newreleases.io/project/github/kubeshark/kubeshark/release/v53.7.0" target="_blank" rel="noopener">Fonte: newreleases.io ↗</a>
+          <a href="https://www.gov.br/anpd/pt-br/assuntos/noticias/em-meio-ao-aumento-de-incidentes-de-seguranca-anpd-publica-radar-tecnologico-sobre-ataques-ciberneticos" target="_blank" rel="noopener">Fonte: gov.br ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/observabilidade.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="openshift seguranca">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-openshift">OpenShift</span><span class="selo">Atualização</span></div>
-      <h2>RHSA-2026:123094: RPMs do Red Hat Hardened Images ganham correções e melhorias</h2>
-      <p>Atualização do item da <a href="2026-12-21/">edição de 21/12/2026</a> ("Red Hat Hardened Images: RPMs atualizados (RHSA-2026:119774)"): a Red Hat publicou em 27 de dezembro a errata RHSA-2026:123094, nova rodada de correções de bugs e melhorias nos RPMs do Red Hat Hardened Images, com severidade relatada como baixa. É item de fila de patches, não de urgência: quem constrói sobre as imagens hardened deve conferir na errata oficial quais pacotes mudaram e absorver na próxima reconstrução das imagens base, em vez de abrir janela emergencial.</p>
-      <div class="rodape">
-          <a href="https://hlukh.ch/security-warnings-en/id/RHSA-2026%3A123094" target="_blank" rel="noopener">Fonte: hlukh.ch ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/openshift.svg" alt="" loading="lazy">
+        <img class="thumb" src="img/brasil.svg" alt="" loading="lazy">
       </div>
     </article>
     <div class="secao" id="secao-recentes">
       <h3>Mais recentes</h3>
-      <a href="2026-12-27/">Ver tudo ›</a>
+      <a href="2026-12-28/">Ver tudo ›</a>
     </div>
-    <article class="card recente" data-cats="mercado">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Não confirmado</span></div>
-      <h2>SpaceX planeja comprar US$ 250 bilhões em chips da Nvidia em 2027, segundo o NYT</h2>
-      <p>Reportagem de 27 de dezembro, citando o The New York Times, diz que a SpaceX planeja destinar cerca de US$ 250 bilhões à compra de chips da Nvidia em 2027 para ampliar sua infraestrutura de IA — mais de um terço das vendas projetadas da Nvidia para o ano, estimadas em US$ 700 bilhões, com acesso prioritário e preços preferenciais relatados. É plano relatado, não contrato confirmado pelas empresas. Para quem opera plataforma, o sinal é de fila: demanda desse tamanho disputa a mesma capacidade de GPU que data centers e nuvens alugam para todo o resto do mercado.</p>
-      <div class="rodape">
-          <a href="https://www.forbesuruguay.com/innovacion/spacex-planea-comprarle-chips-nvidia-us-250000-millones-2027-tendria-acceso-prioritario-n105265" target="_blank" rel="noopener">Fonte: forbesuruguay.com ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/mercado.svg" alt="" loading="lazy">
-      </div>
-    </article>
     <article class="card recente" data-cats="brasil mercado">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-brasil">Brasil</span></div>
-      <h2>Data center da Voltalia no Pecém: R$ 181,7 bilhões autorizados, operação só em 2030</h2>
-      <p>A reunião de dezembro do Conselho Nacional das Zonas de Processamento de Exportação autorizou a instalação do data center da francesa Voltalia na ZPE do Pecém, no Ceará: investimento previsto de R$ 181,7 bilhões, 322,5 MW contratados de conexão e 400 empregos previstos na operação. O calendário é o ponto para quem é de infraestrutura: o projeto ainda está em avaliação ambiental, com aprovação estimada para março de 2027, obras a partir de setembro de 2027 e operação só em dezembro de 2030. Autorização em zona de exportação não vira capacidade de nuvem nem vaga de operação no ano seguinte.</p>
+      <h2>Brasil fecha 2026 com 660 MW de data centers em construção e o ReData ainda esperando decreto</h2>
+      <p>Retrospectiva publicada em 28 de dezembro pelo Data Center Dynamics: segundo a consultoria JLL, o Brasil tem 660 MW de data centers em construção, cerca de US$ 17,4 bilhões (R$ 98,8 bilhões) em investimentos, com vacância de apenas 4%, e outros 4.621 MW em diferentes estágios de planejamento. O Regime Especial de Tributação para Serviços de Datacenter (ReData) foi sancionado em setembro, como Lei 15.504/2026, mas o decreto que permite às empresas usá-lo ainda não saiu — e parte dos benefícios, a suspensão de PIS/Cofins e IPI, vence em 31 de dezembro. Para quem é de infraestrutura, o recado é duplo: capacidade física está sendo construída em ritmo forte, mas o incentivo que barateia equipamento depende de regulamentação que não veio; projeto anunciado continua não sendo capacidade entregue.</p>
       <div class="rodape">
-          <a href="https://mercadodeti.com.br/tecnologia/voltalia-data-center-pecem-zpe-investimento-empregos" target="_blank" rel="noopener">Fonte: mercadodeti.com.br ↗</a>
+          <a href="https://www.datacenterdynamics.com/br/notícias/retrospectiva-2026-brasil-sanciona-o-redata-soma-660-mw-em-data-centers-em-construção-e-entra-em-2027-à-espera-do-decreto/" target="_blank" rel="noopener">Fonte: datacenterdynamics.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/brasil.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card recente" data-cats="mercado">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Não confirmado</span></div>
+      <h2>Amazon negociaria com Meta e OpenAI conectar sua loja a agentes de IA, segundo relato do FT</h2>
+      <p>Relato do Financial Times, sem confirmação das empresas, diz que a Amazon negocia acordos com Meta e OpenAI para conectar sua loja a agentes de IA, depois de já ter fechado acordo com a Instinct em 22 de dezembro. É rumor rotulado: não há anúncio oficial nem termos divulgados. Se sair do papel, o movimento interessa a quem constrói plataforma porque transforma agente em canal de compra — e cada integração dessas vira API, autenticação e superfície de fraude nova para operar e monitorar.</p>
+      <div class="rodape">
+          <a href="https://ceviu.com.br/newsletter/ceviu/amazon-discute-acordos-de-compras-com-agentes-de-ia-da-meta-e-da-openai" target="_blank" rel="noopener">Fonte: ceviu.com.br ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/mercado.svg" alt="" loading="lazy">
       </div>
     </article>
     <article class="card recente" data-cats="repos-ia">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-repos">Repos de IA</span></div>
-      <h2>openhackai/OpenHack — +3.707 estrelas na semana</h2>
-      <p>Harness open source para testes de penetração (pentest), em TypeScript, com crescimento sustentado de estrelas nos últimos 7 dias e 6.345 estrelas no total.</p>
+      <h2>stablyai/orca — +18.464 estrelas na semana</h2>
+      <p>Permite rodar uma frota de bots com a sua própria assinatura — Claude Code, Grok, Agy e Codex — no desktop, no celular e em runtime remoto. Em TypeScript, com crescimento sustentado de estrelas nos últimos 7 dias e 221.630 estrelas no total.</p>
       <div class="rodape">
-          <a href="https://github.com/openhackai/OpenHack" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+          <a href="https://github.com/stablyai/orca" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/repos.svg" alt="" loading="lazy">
@@ -360,7 +365,7 @@
     </article>
 </main>
 
-<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2026-12-27/">‹ 27 dez</a><span class="navhoje">28 dez 2026</span><span class="navbtn off">›</span></nav>
+<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2026-12-28/">‹ 28 dez</a><span class="navhoje">29 dez 2026</span><span class="navbtn off">›</span></nav>
 </div>
 
 <footer class="banner"><img src="img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
