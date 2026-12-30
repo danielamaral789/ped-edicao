@@ -241,6 +241,20 @@
         </div>
       </div>
     </article>
+    <article class="card" data-cats="aap seguranca">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — Ansible Galaxy volta em modo limitado: downloads liberados, uploads desligados, sem evidência de adulteração</h2>
+      <p>Atualização do item da <a href="../2026-12-29/">edição de 29/12/2026</a> ("Atualização — Ansible Galaxy: relatório da Lava detalha a invasão, com tokens de admin e do GitHub vazados nos logs"): o Galaxy voltou. Detectado nesta verificação das 13:07 (horário de Brasília) de 30 de dezembro, galaxy.ansible.com e a API respondem HTTP 200 — às 11:07 ainda era HTTP 503. O aviso oficial no fórum da Ansible Community, atualizado às 15:30 UTC (12:30 em Brasília), confirma o retorno em funcionalidade limitada: downloads de collections e roles estão habilitados e uploads continuam desabilitados, enquanto a revisão é concluída e o serviço completo é restaurado. Segundo o aviso oficial, a equipe concluiu a inspeção de todos os artefatos do banco de produção do Galaxy, incluindo collections e roles, comparando-os com cópias em disco e checksums, e não observou evidência de corrupção ou adulteração de dados — foi com base nessa revisão que o serviço foi retomado.</p>
+      <p>As ações de segurança durante a indisponibilidade, ainda segundo o aviso oficial: todas as sessões da interface web foram invalidadas, todas as sessões do app do GalaxyNG no GitHub foram invalidadas (quem for logar precisa reautorizar o app) e todos os GALAXY_TOKENS foram invalidados, com orientação de regenerar o token. Na prática: pipeline que baixa collection do Galaxy volta a funcionar, mas token antigo não vale mais — regenere antes de culpar o CI. E o retorno não é all-clear total: o aviso não publica CVE, causa raiz nem lista de afetados, e a revisão segue em andamento; para conteúdo crítico, mantenha versão pinada e confira checksum, em vez de voltar a baixar "latest" no automático.</p>
+      <div class="rodape">
+          <a href="https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041" target="_blank" rel="noopener">Fonte: forum.ansible.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/aap.svg" alt="" loading="lazy">
+      </div>
+    </article>
     <article class="card" data-cats="seguranca openshift">
       <div class="linha">
         <div class="texto">
