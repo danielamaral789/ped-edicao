@@ -241,6 +241,20 @@
         </div>
       </div>
     </article>
+    <article class="card" data-cats="seguranca aap">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — CVE-2026-146619 (CVSS 8.8): Red Hat publica a CVE do importador do Automation Hub e manda desligar documentação e lint</h2>
+      <p>Atualização do caso Galaxy coberto nas edições de <a href="2026-12-29/">29/12/2026</a> e <a href="2026-12-30/">30/12/2026</a> ("Atualização — Ansible Galaxy volta em modo limitado"): em 31 de dezembro, a Red Hat publicou a CVE-2026-146619, classificada como Importante, CVSS 8.8, para a falha do importador do Automation Hub do Ansible Automation Platform 2 — a mesma classe de falha relatada pela Lava Security no incidente do Galaxy, com crédito a Shaul Rachmani, da Lava, e a Pedro Paniago. Segundo a Red Hat, ao importar ou sincronizar uma collection, a etapa de geração de documentação carrega os arquivos de plugin como módulos Python, e o código de nível de módulo executa dentro do import worker do Hub antes de qualquer revisão ou aprovação do conteúdo. Um usuário autenticado de baixo privilégio, com permissão de enviar ou importar collection, executa código arbitrário no worker; usuário não autenticado não dispara a falha. O código roda com os privilégios do worker — se ele alcança credenciais, banco de dados ou recursos de nuvem, a exploração expõe esses segredos e pode abrir caminho para outros componentes.</p>
+      <p>O que muda na prática: desligar só a documentação não basta. A mitigação oficial é definir run_ansible_doc = False <strong>e</strong> run_ansible_lint = False em todos os nós do Automation Hub (ou as variáveis GALAXY_IMPORTER_RUN_ANSIBLE_DOC=False e GALAXY_IMPORTER_RUN_ANSIBLE_LINT=False), porque a etapa de lint também executa código da collection — quem seguiu a recomendação da semana passada e só desligou o doc precisa voltar e desligar o lint. O jeito de aplicar depende da instalação: no Operator (OpenShift), pelos campos galaxy_importer do recurso AutomationHub, o que exige versão do Operator com suporte ao campo — atualize o Operator antes, pois em versão antiga o ajuste não tem efeito; na instalação conteinerizada, hub_galaxy_importer no inventário e rodar o instalador de novo; na RPM, automationhub_importer_settings, instalador de novo e reinício dos serviços worker do Pulp. As primeiras atualizações da Red Hat entregam esse padrão seguro pelo instalador e pelo Operator, marcados como corrigidos; os componentes galaxy-importer e Automation Hub seguem afetados, aguardando correção no código, e a proteção vale só enquanto os padrões forem mantidos. Restrinja envio e importação de collections a usuários confiáveis e rotacione as credenciais ao alcance do import worker se collections não confiáveis podem ter sido processadas. O Galaxy público segue em modo limitado, com uploads desligados, sem atualização nova no aviso oficial desde 30 de dezembro.</p>
+      <div class="rodape">
+          <a href="https://access.redhat.com/security/cve/CVE-2026-146619" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/aap.svg" alt="" loading="lazy">
+      </div>
+    </article>
     <article class="card" data-cats="devops seguranca">
       <div class="linha">
         <div class="texto">
