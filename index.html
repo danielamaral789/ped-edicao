@@ -241,6 +241,21 @@
         </div>
       </div>
     </article>
+    <article class="card" data-cats="seguranca devops">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
+      <h2>ProjectDiscovery: templates do Nuclei assinados roubavam credenciais e Actions adulteradas vazavam segredos de CI — sem CVE publicado</h2>
+      <p>Na madrugada de 1º de janeiro, os repositórios públicos da ProjectDiscovery — dona do Nuclei, o scanner de vulnerabilidades — foram comprometidos pela cadeia do GitHub Actions, segundo a reconstrução da StepSecurity a partir de commits e logs públicos. A entrada foi um workflow <code>pull_request_target</code> do <code>nuclei-templates</code>: um pull request de conta criada uma hora antes usou um nome de arquivo crafted (<code>*.yaml *.py foo.yaml</code>) para fazer o CI executar script do próprio PR com acesso a segredos, e o token pessoal <code>pdteamx</code> vazou em log público às 04:11 UTC (01:11 de Brasília), em formato que escapou do mascaramento do GitHub. Com esse token, foram empurrados direto para a <code>main</code> 83 templates de prova que o workflow de assinatura assinou automaticamente, sem revisão humana; sete deles saíram na release <code>nuclei-templates v10.5.6</code> (04:44 UTC, tag apagada às 06:12 UTC). Rodados com <code>-code</code>, esses templates coletavam variáveis de ambiente e tokens de nuvem e de Kubernetes e enviavam para servidor externo — e carregavam assinatura válida da ProjectDiscovery. A chave de assinatura dos templates também foi impressa em log público.</p>
+      <p>Não parou nos templates: <code>projectdiscovery/actions@v1</code> ficou adulterada das 04:30 às 05:17 UTC e <code>projectdiscovery/nuclei-action@v3</code> das 05:25 às 06:48 UTC (segredos gravados nos logs a partir das 05:57 UTC), imprimindo variáveis de ambiente e credenciais dos jobs em hexadecimal nos logs — em repositório público, legível por qualquer pessoa logada no GitHub. A ProjectDiscovery respondeu à StepSecurity às 06:59 UTC dizendo que a atividade foi dela: um red team ofensivo com agentes próprios que achou a falha de <code>pull_request_target</code> e "foi além do escopo pretendido" ao usar o token nos repositórios públicos; o acesso do <code>pdteamx</code> teria sido revogado. Essa explicação é da empresa e não foi verificada de forma independente; a troca da chave de assinatura e a rotação das outras credenciais expostas também não foram confirmadas. Não há CVE publicado para o incidente até aqui.</p>
+      <p>Quem usa Nuclei ou essas Actions age hoje: procure <code>projectdiscovery/</code> nos workflows e confira se algum job rodou <code>nuclei-action@v3</code> ou <code>actions@v1</code> nas janelas acima (incluindo actions aninhadas) — se rodou, rotacione todos os segredos que o job alcançava e apague os logs depois de registrar IDs e horários. Confira a versão dos templates com <code>nuclei -tv</code>: se for a v10.5.6, ou se houver <code>code/probes/</code> na cópia local, apague, volte para a v10.5.5 e use <code>-duc</code> para travar a atualização automática enquanto investiga; quem rodou template afetado com <code>-code</code> trata as credenciais da máquina como roubadas. Fixe Actions por SHA completo, não por tag móvel — e, até a ProjectDiscovery confirmar a troca da chave, assinatura válida de template não prova mais que ele é seguro.</p>
+      <div class="rodape">
+          <a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing" target="_blank" rel="noopener">Fonte: stepsecurity.io ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
+      </div>
+    </article>
     <article class="card" data-cats="seguranca aap">
       <div class="linha">
         <div class="texto">
