@@ -256,6 +256,20 @@
         <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
       </div>
     </article>
+    <article class="card" data-cats="seguranca devops">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — Nuclei v3.12.0 troca a chave de assinatura vazada; v3.11.1 e anteriores ainda confiam nela</h2>
+      <p>Atualização do item da ProjectDiscovery nesta edição: a empresa publicou hoje, às 16:01 UTC (13:01 de Brasília), o Nuclei <code>v3.12.0</code> como release de segurança. Segundo as notas oficiais, a chave privada que assina os templates oficiais foi exposta em 1º de janeiro — quem a tem pode fazer um template malicioso parecer oficial — e o Nuclei <code>v3.11.1</code> e versões anteriores ainda confiam nela. A <code>v3.12.0</code> para de confiar na chave antiga e os templates oficiais passam a ser assinados com uma chave nova. Templates lançados até a <code>v10.5.5</code> continuam funcionando, conferidos contra uma lista embutida de templates oficiais conhecidos, não contra a chave vazada; versões antigas de templates que mudaram desde então podem aparecer como não assinadas até serem atualizadas. Templates assinados pelo próprio usuário não são afetados.</p>
+      <p>A ação é atualizar onde o Nuclei roda: <code>nuclei -update</code> e <code>nuclei -update-templates</code>, conferindo com <code>nuclei -version</code> — e o mesmo vale para pin em CI, imagem de container ou biblioteca Go. Quem não puder atualizar ainda deve rodar só templates do repositório oficial e não usar a assinatura como prova de que um template é oficial; em versões antigas, templates oficiais assinados com a chave nova aparecem como não assinados e os de código/JavaScript não executam. Atualizar não desfaz o que já vazou: a rotação de segredos dos jobs que rodaram as Actions adulteradas nas janelas do item acima, e das credenciais de máquinas que executaram template afetado com <code>-code</code>, continua valendo. A explicação de red team próprio segue sem verificação independente e não há CVE publicado para o incidente.</p>
+      <div class="rodape">
+          <a href="https://github.com/projectdiscovery/nuclei/releases/tag/v3.12.0" target="_blank" rel="noopener">Fonte: github.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
+      </div>
+    </article>
     <article class="card" data-cats="seguranca aap">
       <div class="linha">
         <div class="texto">
