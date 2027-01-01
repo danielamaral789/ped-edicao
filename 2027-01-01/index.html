@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PED — Platform Engineering Daily · 1º de janeiro de 2027</title>
+<style>
+  /* Visual v3 aprovado pelo Dani em 2026-12-25 (skill ped-design). */
+  :root {
+    --fundo: #fbfbfc; --fora: #ececf0; --cartao: #ffffff; --texto: #111827;
+    --resumo: #4b5563; --apoio: #6b7280; --link: #2563eb; --identidade: #111827;
+    --borda: #e5e7eb; --borda-cartao: #f0f0f2; --divisor: #f3f4f6;
+    --selo-fundo: #fef3c7; --selo-texto: #b45309; --foco: #2563eb;
+    --cat-texto: #374151;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fora); color: var(--texto);
+         padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .app { max-width: 480px; margin: 0 auto; background: var(--fundo); min-height: 100vh; box-shadow: 0 0 24px rgba(0,0,0,.06); }
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+  header { padding: 22px 20px 4px; }
+  .topo { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--identidade); color: #fff;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 15px; font-weight: 800; letter-spacing: .02em; flex: none; }
+  .marca h1 { font-size: 19px; letter-spacing: -.02em; line-height: 1.1; }
+  .marca .sub { color: var(--apoio); font-size: 12px; margin-top: 1px; }
+  .icones { margin-left: auto; display: flex; gap: 8px; }
+  .icone { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 999px;
+           border: 1px solid var(--borda); background: var(--cartao);
+           display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--texto); }
+  .icone svg { width: 19px; height: 19px; }
+  .data { color: var(--apoio); font-size: 12.5px; margin-top: 22px; }
+  .saudacao { font-size: 27px; font-weight: 800; letter-spacing: -.03em; margin-top: 2px; }
+  .apoio { color: var(--resumo); font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
+
+  .aviso-sino { margin: 14px 20px 2px; padding: 12px 14px; border: 1px solid var(--borda);
+                border-radius: 14px; background: var(--cartao); color: var(--resumo);
+                font-size: 13.5px; line-height: 1.45; display: none; }
+  .aviso-sino.aberto { display: block; }
+
+  .busca { margin: 14px 20px 2px; position: relative; display: none; }
+  .busca.aberta { display: block; }
+  .busca input { width: 100%; min-height: 44px; padding: 11px 14px 11px 40px; font-size: 16px;
+                 border: 1px solid var(--borda); border-radius: 999px; background: var(--cartao);
+                 color: var(--texto); }
+  .busca input:focus { border-color: var(--link); }
+  .busca .lupa { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--apoio); font-size: 16px; }
+  .vazio { text-align: center; color: var(--apoio); font-size: 14px; padding: 28px 20px; display: none; }
+
+  .categorias { display: flex; gap: 8px; overflow-x: auto; padding: 16px 20px 6px; scrollbar-width: none; }
+  .categorias::-webkit-scrollbar { display: none; }
+  .cat { flex: none; min-height: 44px; font-size: 12.5px; font-weight: 600; color: var(--cat-texto);
+         background: var(--cartao); border: 1px solid var(--borda); padding: 15px 16px;
+         border-radius: 999px; cursor: pointer; }
+  .cat.ativo { background: var(--identidade); color: #ffffff; border-color: var(--identidade); }
+
+  main { padding: 10px 16px 4px; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--cartao); border-radius: 18px; padding: 15px; overflow: hidden;
+          box-shadow: 0 1px 3px rgba(0,0,0,.05); border: 1px solid var(--borda-cartao); }
+  .meta { display: flex; gap: 8px; align-items: center; margin-bottom: 9px; flex-wrap: wrap; }
+  .chip { font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+          text-transform: uppercase; letter-spacing: .05em; }
+  .chip-seguranca { background: #b91c1c1a; color: #b91c1c; }
+  .chip-aap { background: #1d4ed81a; color: #1d4ed8; }
+  .chip-openshift { background: #9a34121a; color: #9a3412; }
+  .chip-kubernetes { background: #0e74901a; color: #0e7490; }
+  .chip-devops { background: #0f766e1a; color: #0f766e; }
+  .chip-observabilidade { background: #0f766e1a; color: #0f766e; }
+  .chip-terraform { background: #6d28d91a; color: #6d28d9; }
+  .chip-mercado { background: #92400e1a; color: #92400e; }
+  .chip-brasil { background: #be185d1a; color: #be185d; }
+  .chip-repos { background: #6d28d91a; color: #6d28d9; }
+  .chip-privacidade { background: #0e74901a; color: #155e75; }
+  .selo { font-size: 10px; font-weight: 700; color: var(--selo-texto); background: var(--selo-fundo);
+          padding: 3px 9px; border-radius: 999px; }
+  .card h2 { font-size: 15px; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 6px; }
+  .card p { font-size: 14px; line-height: 1.5; color: var(--resumo); margin-bottom: 12px; }
+  .card p a { color: var(--link); }
+  .rodape { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            border-top: 1px solid var(--divisor); padding-top: 4px; }
+  .rodape a { font-size: 12.5px; color: var(--link); text-decoration: none; font-weight: 600;
+              min-height: 44px; display: inline-flex; align-items: center; }
+  .leitura { font-size: 12px; color: var(--apoio); white-space: nowrap; }
+
+  .card .linha { display: flex; gap: 14px; align-items: flex-start; }
+  .card .texto { flex: 1; min-width: 0; }
+  .card img.thumb { width: 96px; max-width: 96px; aspect-ratio: 1 / 1; object-fit: cover;
+                    border-radius: 14px; display: block; flex: none; }
+  .card .texto .rodape { flex-wrap: wrap; row-gap: 4px; }
+  .destaque { padding: 0; overflow: hidden; }
+  .destaque img { width: 100%; display: block; aspect-ratio: 16 / 8.2; object-fit: cover; }
+  .destaque .corpo { padding: 15px; }
+  .destaque h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
+  .destaque p { font-size: 14.5px; }
+
+  .secao { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px 0; }
+  .secao h3 { font-size: 16px; letter-spacing: -.01em; }
+  .secao a { font-size: 12.5px; color: var(--link); text-decoration: none; font-weight: 600;
+             min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+
+  .navdata { display: flex; justify-content: space-between; align-items: center; margin: 18px 20px 20px; }
+  .navbtn { font-size: 12.5px; font-weight: 600; color: var(--link); text-decoration: none;
+            background: var(--cartao); border: 1px solid var(--borda); padding: 15px 16px;
+            border-radius: 999px; min-height: 44px; min-width: 44px;
+            display: inline-flex; align-items: center; justify-content: center; }
+  .navbtn.off { color: var(--apoio); }
+  .navhoje { font-size: 12px; font-weight: 700; color: var(--apoio); text-transform: uppercase; letter-spacing: .06em; }
+
+  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px;
+                  height: calc(56px + env(safe-area-inset-bottom));
+                  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+                  background: #111827; color: #f9fafb; display: flex; align-items: center;
+                  justify-content: center; gap: 10px; z-index: 10; }
+  footer.banner img { height: 44px; width: 72px; object-fit: cover; border-radius: 8px; flex: none; }
+  footer.banner .adtexto { line-height: 1.25; min-width: 0; }
+  footer.banner .adtitulo { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer.banner .adapoio { font-size: 12px; color: #d1d5db; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer.banner .adselo { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+                          color: #111827; background: #fbbf24; border-radius: 4px; padding: 2px 5px; flex: none; }
+
+  @media (min-width: 768px) {
+    .app { max-width: 1080px; }
+    header { padding: 34px 40px 4px; }
+    .saudacao { font-size: 34px; }
+    .apoio { font-size: 15px; }
+    .busca, .aviso-sino { margin: 16px 40px 2px; }
+    .categorias { flex-wrap: wrap; overflow-x: visible; padding: 18px 40px 6px; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 40px 4px; align-items: start; }
+    .destaque { grid-column: 1 / -1; }
+    .destaque img { aspect-ratio: 16 / 6; }
+    .destaque .corpo { padding: 22px 28px; }
+    .destaque h2 { font-size: 30px; }
+    .destaque p { font-size: 15px; max-width: 72ch; }
+    .card h2 { font-size: 16.5px; }
+    .card p { font-size: 14px; }
+    .card img.thumb { width: 120px; max-width: 120px; }
+    .secao { grid-column: 1 / -1; }
+    .navdata { margin: 22px 40px 24px; }
+    footer.banner { max-width: 1080px; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #0b1220; --fora: #030712; --cartao: #1f2937; --texto: #f3f4f6;
+      --resumo: #d1d5db; --apoio: #9ca3af; --link: #93c5fd; --identidade: #f3f4f6;
+      --borda: #374151; --borda-cartao: #374151; --divisor: #374151;
+      --selo-fundo: #451a03; --selo-texto: #fcd34d; --foco: #93c5fd;
+      --cat-texto: #e5e7eb;
+    }
+    .logo { background: #f3f4f6; color: #111827; }
+    .cat.ativo { background: #f3f4f6; color: #111827; border-color: #f3f4f6; }
+    .chip-seguranca { background: #473f4b; color: #fca5a5; }
+    .chip-aap { background: #34455b; color: #93c5fd; }
+    .chip-openshift { background: #473c38; color: #fb923c; }
+    .chip-kubernetes { background: #204858; color: #22d3ee; }
+    .chip-devops { background: #22484f; color: #2dd4bf; }
+    .chip-observabilidade { background: #22484f; color: #2dd4bf; }
+    .chip-terraform { background: #3d425b; color: #c4b5fd; }
+    .chip-mercado { background: #474434; color: #fbbf24; }
+    .chip-brasil { background: #464053; color: #f9a8d4; }
+    .chip-repos { background: #3d425b; color: #c4b5fd; }
+    .chip-privacidade { background: #204858; color: #67e8f9; }
+    footer.banner { border-top: 1px solid #374151; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .rodape { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .compartilhar { font:inherit; font-size:13px; font-weight:600; color:var(--link); background:none;
+                  border:1px solid var(--borda); border-radius:999px; padding:0 14px; min-height:44px;
+                  display:inline-flex; align-items:center; gap:6px; cursor:pointer; flex:none; }
+  .compartilhar svg { width:16px; height:16px; }
+  .card { scroll-margin-top:16px; }
+  .card:target { outline:2px solid var(--link); outline-offset:2px; }
+  .toast { position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:calc(72px + env(safe-area-inset-bottom));
+           background:#111827; color:#f9fafb; font-size:13px; font-weight:600; padding:12px 18px; border-radius:999px;
+           opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:20; }
+  .toast.mostra { opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="topo">
+    <div class="logo">PED</div>
+    <div class="marca">
+      <h1>PED</h1>
+      <div class="sub">Platform Engineering Daily</div>
+    </div>
+    <div class="icones">
+      <button class="icone" id="btn-busca" aria-label="Pesquisar na edição" aria-expanded="false" aria-controls="busca-caixa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icone" id="btn-sino" aria-label="Notificações" aria-expanded="false" aria-controls="aviso-sino">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="data">Sexta-feira, 1º de janeiro</div>
+  <div class="saudacao">Bom dia.</div>
+  <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
+</header>
+
+<div class="aviso-sino" id="aviso-sino" role="status">As notificações ainda não estão ativas. Quando existirem, será no máximo uma por dia, com a edição da manhã — nunca pingando o dia todo.</div>
+
+<div class="busca" id="busca-caixa">
+  <span class="lupa">⌕</span>
+  <input id="busca" type="search" aria-label="Pesquisar na edição" placeholder="Pesquisar na edição, ex.: aap, kernel, kubernetes" autocomplete="off">
+</div>
+
+<nav class="categorias" id="categorias" aria-label="Filtrar por categoria">
+  <button class="cat ativo" data-cat="" aria-pressed="true">Para você</button>
+  <button class="cat" data-cat="seguranca" aria-pressed="false">Segurança</button>
+  <button class="cat" data-cat="aap" aria-pressed="false">AAP</button>
+  <button class="cat" data-cat="openshift" aria-pressed="false">OpenShift</button>
+  <button class="cat" data-cat="kubernetes" aria-pressed="false">Kubernetes</button>
+  <button class="cat" data-cat="devops" aria-pressed="false">DevOps</button>
+  <button class="cat" data-cat="terraform" aria-pressed="false">Terraform</button>
+  <button class="cat" data-cat="observabilidade" aria-pressed="false">Observabilidade</button>
+  <button class="cat" data-cat="mercado" aria-pressed="false">Mercado</button>
+  <button class="cat" data-cat="brasil" aria-pressed="false">Brasil</button>
+  <button class="cat" data-cat="privacidade-ia" aria-pressed="false">Privacidade &amp; IA</button>
+  <button class="cat" data-cat="repos-ia" aria-pressed="false">Repos de IA</button>
+</nav>
+
+<div class="vazio" id="vazio">Nada na edição de hoje com esse termo.</div>
+
+<main>
+    <article class="card destaque" data-cats="seguranca privacidade-ia">
+      <img src="../img/seguranca.svg" alt="">
+      <div class="corpo">
+        <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
+        <h2>CVE-2026-19295 (CVSS 9.9): Langflow explorado na prática — desligar componentes customizados não protege</h2>
+        <p>Sensores da VulnCheck registraram exploração da CVE-2026-19295 em 29 de dezembro, e a falha entrou na lista de exploradas da VulnCheck; ela ainda não consta no catálogo KEV da CISA. É uma execução remota de comandos no Langflow OSS, a ferramenta visual de construir agentes e fluxos de IA da IBM: nas versões 1.0.0 a 1.11.1, um usuário autenticado salva um fluxo com o campo <code>type</code> adulterado e, ao montar um fluxo que referencia esse, executa comandos do sistema operacional com a identidade do processo do servidor — alcançando as credenciais e os dados que esse processo alcança. O detalhe que quebra a mitigação óbvia: a exploração contorna <code>LANGFLOW_ALLOW_CUSTOM_COMPONENTS=false</code>, então desligar componentes customizados não fecha a porta. A IBM pontua CVSS 9.9 e a correção saiu na 1.11.2; quem parou numa versão intermediária continua exposto.</p>
+        <p>Na prática, para quem roda Langflow próprio — inclusive como ferramenta interna de time de plataforma: atualize para a versão atual, não só para a 1.11.2, porque outras falhas exploradas do Langflow foram registradas na mesma semana de dezembro. Tire a interface administrativa da internet pública, desligue o login automático e trate as credenciais que o processo enxerga como potencialmente expostas se a instância estava acessível e desatualizada.</p>
+        <div class="rodape">
+          <a href="https://dugganusa.com/post/langflow-cve-2026-17633-code-injection-exploited" target="_blank" rel="noopener">Fonte: dugganusa.com ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-cats="seguranca aap">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — CVE-2026-146619 (CVSS 8.8): saem as erratas do AAP 2.4 a 2.7, mas a correção de código do importador ainda não veio</h2>
+      <p>Atualização do item da <a href="../2026-12-31/">edição de 31/12/2026</a> ("Atualização — CVE-2026-146619 (CVSS 8.8): Red Hat publica a CVE do importador do Automation Hub e manda desligar documentação e lint"): em 31 de dezembro a Red Hat publicou os números das erratas e os pacotes da primeira leva de atualizações. São oito erratas ligadas à CVE — entre elas RHSA-2026:123222, RHSA-2026:123225 e RHSA-2026:123229 — cobrindo o instalador do Ansible Automation Platform 2.4, 2.5 e 2.6 (pacotes 2.4-17.1, 2.5-24.1 e 2.6-10.1) e novas imagens do Operator para 2.4 a 2.7, incluindo a instalação conteinerizada do 2.7 (RHSA-2026:123232). Todas com severidade Importante.</p>
+      <p>O ponto que decide o que fazer: essa leva muda configuração, não código. Instalador e Operator passam a desligar por padrão as duas etapas que executam código da collection enviada — <code>run_ansible_doc</code> e <code>run_ansible_lint</code> —, mas as imagens do Hub e o pacote galaxy-importer seguem listados como afetados, sem versão corrigida: o reparo do código ainda vem. Aplique a atualização da sua versão e confira que as duas chaves continuam desligadas em todos os nós do Hub; no OpenShift, atualize o Operator antes de aplicar o ajuste no recurso AutomationHub, porque Operator antigo ignora o campo em silêncio. No Galaxy público, nada mudou desde a <a href="../2026-12-30/">edição de 30/12/2026</a>: downloads liberados, uploads desligados, tokens e sessões invalidados.</p>
+      <div class="rodape">
+          <a href="https://www.linuxcompatible.org/story/linux-security-roundup-kernel-srt-krb5-and-sox-fixes/" target="_blank" rel="noopener">Fonte: linuxcompatible.org ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/aap.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="seguranca">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
+      <h2>CVE-2026-160777 (CVSS 9.8): CISA põe o Halo2Shell no KEV com prazo até 3 de janeiro</h2>
+      <p>Em 31 de dezembro, a CISA adicionou ao catálogo KEV — o de falhas com exploração confirmada — a CVE-2026-160777, conhecida como Halo2Shell: um bypass de autenticação no endpoint <code>/api/Tickets</code> do HaloPSA, a plataforma de chamados e faturamento usada por prestadores de serviço de TI (MSPs) e times internos. Um pedido anônimo com as flags de importação do Slack ligadas é tratado como importação confiável, e as ações aninhadas executam SQL com o login do banco do HaloPSA, criam uma aplicação de API administradora e resetam senhas de administradores. CVSS 9.8 na escala 3.1 (9.3 na 4.0). A Halo corrigiu a nuvem hospedada em horas e diz não ter evidência de comprometimento nela; a exploração confirmada desde 28 de dezembro é nas instalações próprias (self-hosted) sem atualização. O prazo da CISA para agências federais é 3 de janeiro, com triagem forense exigida.</p>
+      <p>Quem roda HaloPSA próprio: atualize já para 2.250.115 (stable) ou 2.264.9 (beta), que também fecham a CVE-2026-160778, e não pare aí — a orientação da Halo é rodar as checagens de comprometimento mesmo em servidor já atualizado, porque atualizar não remove quem já entrou. Instância que estava exposta à internet sem correção depois de 28 de dezembro deve ser tratada como suspeita até a checagem terminar.</p>
+      <div class="rodape">
+          <a href="https://www.scyscan.com/news/cisa-orders-federal-agencies-to-patch-halopsa-by-january-3-amid-active-exploitation/" target="_blank" rel="noopener">Fonte: scyscan.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/seguranca.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="seguranca">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
+      <h2>CVE-2026-19490 (CVSS 9.3): campanha automatizada abriu sessões em 94 gateways NetScaler sem senha, segundo a SOCRadar</h2>
+      <p>Um relatório da SOCRadar publicado em 29 de dezembro e repercutido em 31 de dezembro reconstrói uma campanha de 24 de dezembro contra gateways Citrix NetScaler: um operador varreu 9.337 endpoints em 69 países atrás da CVE-2026-19490, um bypass de autenticação CVSS 9.3 que a Citrix corrigiu em agosto de 2026 e que está no KEV da CISA desde setembro. Segundo os registros do próprio operador, encontrados num diretório exposto na internet, 98 gateways estavam vulneráveis e 94 devolveram cookie de sessão válido em cerca de oito segundos, sem credencial; 81 sessões chegaram à página do StoreFront. Seis gateways receberam ainda tentativa de instalar payload de root por outra falha, sem sinal de sucesso. Nenhuma empresa afetada confirmou os números, e não há evidência de roubo de dados nos arquivos — os números são do atacante, não de auditoria das vítimas. Sensores de outra empresa registraram tentativas de exploração partindo também de endereços no Brasil.</p>
+      <p>A lição operacional é a de sempre em gateway de borda, com um detalhe: atualizar não encerra sessão já aberta. Quem tem NetScaler ADC ou Gateway próprio confere a versão (mínimos atuais: 14.1-73.64 na linha 14.1 e 13.1-64.43 na 13.1), atualiza, encerra todas as sessões ativas e só então procura sinal de intrusão nos logs. Gateway que estava sem a correção em 24 de dezembro deve ser investigado como se alguém já tivesse entrado — e a lista de gateways vulneráveis foi baixada por dezenas de outros endereços a partir de 25 de dezembro.</p>
+      <div class="rodape">
+          <a href="https://www.hitcommunications.com/en-us/blog/netscaler-cve-2026-19490-patch-end-sessions" target="_blank" rel="noopener">Fonte: hitcommunications.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/seguranca.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="privacidade-ia">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-privacidade">Privacidade &amp; IA</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — Umber Finch: Anthropic é alvo de ação coletiva pelo módulo oculto do Claude Desktop</h2>
+      <p>Atualização do item da <a href="../2026-12-29/">edição de 29/12/2026</a> ("Claude Desktop tinha módulo oculto que fazia varredura no PC: Anthropic confirma teste e diz que desativou"): em 30 de dezembro foi protocolada na Justiça federal da Califórnia uma ação coletiva proposta, <em>Boswell et al. v. Anthropic, PBC</em> (nº 3:26-cv-17205), com 56 páginas e 11 pedidos sob leis da Califórnia, do Texas e de Michigan. A petição alega que a Anthropic distribuiu o módulo Umber Finch por atualizações rotineiras do Claude Desktop sem divulgação nem consentimento, e que o aplicativo pedia permissão aos servidores da própria Anthropic antes de inspecionar o computador — não ao dono da máquina. São alegações, não fatos julgados: nenhuma classe foi certificada, não há acordo e a Anthropic não tinha se manifestado no processo até 31 de dezembro.</p>
+      <p>A versão da Anthropic segue a mesma: teste antifraude de 15 a 27 de dezembro, em menos de 10% das contas pessoais Free, Pro, Max e Ultra no desktop, já desligado, sem ler conversas, documentos ou o que foi digitado, com os dados sendo apagados. Para quem instala agente de IA em máquina de trabalho, o caso virou o teste prático da pergunta que importa: fornecedor pode inspecionar o equipamento do cliente para combater fraude sem pedir antes? Até a Justiça responder, a defesa é a de sempre — inventário do que roda na estação, atualização acompanhada e telemetria de fornecedor tratada como mudança de política, não como detalhe de release.</p>
+      <div class="rodape">
+          <a href="https://www.notebookcheck.net/Anthropic-hit-with-class-action-lawsuit-after-Claude-Desktop-secretly-scanned-users-PCs.1492758.0.html" target="_blank" rel="noopener">Fonte: notebookcheck.net ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/ia.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="kubernetes">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
+      <h2>Kubernetes 1.38: kubectl drain passa a publicar o progresso no próprio Node, em alpha e desligado por padrão</h2>
+      <p>O blog do Kubernetes detalhou em 31 de dezembro o recurso alpha da versão 1.38 que faz o <code>kubectl drain</code> publicar o andamento da drenagem em duas condições do objeto Node: <code>DrainInProgress</code> e <code>Drained</code>. Hoje, saber se um nó está sendo drenado exige inferir de cordon e dos Pods restantes; com as condições, dashboards e automação leem o estado direto da API. O recurso vem desligado: liga por comando, com a variável <code>KUBECTL_DRAIN_NODE_CONDITIONS=true</code> e kubectl 1.38 ou mais novo, e exige permissão de <code>patch</code> no sub-recurso <code>nodes/status</code>, separada da permissão de cordon. Para limpar as condições ao devolver o nó, o <code>kubectl uncordon</code> precisa da mesma variável.</p>
+      <p>Dois cuidados antes de ligar em automação de manutenção: <code>Drained=True</code> significa só que os critérios daquela invocação do drain foram atendidos — não garante nó vazio nem pronto para desligar. E o reporte é de melhor esforço: se o kubectl morre no meio, <code>DrainInProgress=True</code> pode ficar preso como estado velho. É alpha para testar em janela de manutenção controlada, não para virar fonte única de verdade do pipeline ainda.</p>
+      <div class="rodape">
+          <a href="https://kubernetes.io/docs/reference/node/node-lifecycle-conditions/" target="_blank" rel="noopener">Fonte: kubernetes.io ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/plataforma.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="mercado">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Não confirmado</span></div>
+      <h2>Não confirmado — Oracle teria até US$ 15,7 bilhões da Broadcom para comprar chips da OpenAI; documentos confirmam o empréstimo, não os nomes</h2>
+      <p>Segundo o The Information em 29 de dezembro, a Broadcom teria concordado em emprestar até US$ 15,7 bilhões à Oracle para comprar os chips Jalapeño, os processadores próprios da OpenAI desenvolvidos com a Broadcom; a Oracle seria dona do hardware e alugaria a capacidade de volta à OpenAI. Nenhuma das três empresas confirmou. O que está confirmado em documento regulatório é mais estreito: a Oracle declarou em 15 de dezembro um empréstimo de fornecedor de até US$ 15,7 bilhões, juros fixos de 5,5% ao ano, saques até março de 2029 e nada sacado até 30 de novembro; a Broadcom declarou em 16 de dezembro um empréstimo do mesmo tamanho a um cliente não nomeado, para compra de racks de IA. Nenhum dos dois documentos cita a outra empresa nem a OpenAI — e um relato anterior, da Semafor, apontava a Nvidia como credora, o que conflita com a versão da Broadcom.</p>
+      <p>Para quem opera plataforma, o fato útil é o desenho financeiro, não o boato: fornecedor financiando a compra do próprio hardware, com o equipamento como garantia, virou peça central da expansão de data centers de IA. Isso amarra capacidade, preço e prazo de nuvem a contratos de financiamento que o cliente final não vê. Trate os nomes como não confirmados até uma empresa ou um documento com nomes fechar a questão.</p>
+      <div class="rodape">
+          <a href="https://newruntime.com/analysis/research-oracle-and-broadcom-filed-matching-15-7b-loans-openai-chip-use-is-unconfirmed/" target="_blank" rel="noopener">Fonte: newruntime.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/mercado.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <div class="secao" id="secao-recentes">
+      <h3>Mais recentes</h3>
+      <a href="../2026-12-31/">Ver tudo ›</a>
+    </div>
+    <article class="card recente" data-cats="brasil mercado">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-brasil">Brasil</span><span class="selo">Projeção</span></div>
+      <h2>Focus projeta Selic de 12,75% no fim de 2027 e dólar a R$ 5,55: crédito segue caro para o setor</h2>
+      <p>As projeções de instituições financeiras compiladas pelo boletim Focus apontam Selic de 12,75% ao fim de 2027 e dólar a R$ 5,55. É projeção de mercado, não decisão do Banco Central — e muda a cada semana. O contexto de fim de ano ajuda a ler o número: o Brasil fechou 2026 com desemprego no menor nível da série e renda recorde, mas com inflação alta e dívida em avanço, o que limita o espaço para corte rápido de juros.</p>
+      <p>Para o setor de tecnologia, juro alto por mais tempo significa crédito caro para data center, nuvem e equipamento importado precificado em dólar — e cliente adiando projeto que depende de financiamento. Quem monta orçamento de infraestrutura para 2027 deve tratar o custo de capital como premissa explícita, não como detalhe.</p>
+      <div class="rodape">
+          <a href="https://www.portaldoagronegocio.com.br/economia/mercado-financeiro/noticias/focus-eleva-previsao-de-inflacao-para-5-21-em-2026-e-reduz-projecao-do-pib-selic-deve-encerrar-2027-em-12-75" target="_blank" rel="noopener">Fonte: portaldoagronegocio.com.br ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/brasil.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card recente" data-cats="brasil">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-brasil">Brasil</span></div>
+      <h2>São Paulo sanciona orçamento de R$ 411,2 bilhões para 2027, com R$ 44,7 bilhões previstos para investimentos</h2>
+      <p>O governo de São Paulo sancionou em 31 de dezembro o orçamento estadual de 2027: R$ 411,2 bilhões no total, com previsão de R$ 44,7 bilhões em investimentos. O número é o teto autorizado, não o gasto garantido — execução depende de receita e de contingenciamento ao longo do ano.</p>
+      <p>Para quem vende ou opera tecnologia para o setor público paulista, é o mapa de onde o dinheiro pode sair em 2027: investimento estadual sustenta licitação de nuvem, sistemas e infraestrutura. O detalhe que importa — quanto vai para tecnologia — está na lei orçamentária e nas secretarias, não na manchete do total.</p>
+      <div class="rodape">
+          <a href="https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/31/sp-sanciona-orcamento-de-r-4112-bilhoes-e-preve-r-447-bi-para-investir.ghtm" target="_blank" rel="noopener">Fonte: noticias.uol.com.br ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/brasil.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card recente" data-cats="repos-ia">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-repos">Repos de IA</span></div>
+      <h2>ccch1mneyyy/dsh-Go — +13.294 estrelas na semana</h2>
+      <p>Leva agentes como Claude Code e Codex para o celular, com execução local ou controle remoto do computador. Em Dart, com crescimento sustentado de estrelas nos últimos 7 dias e 87.962 estrelas no total. Antes de conectar um agente com acesso à sua máquina a um cliente de celular, confira como ele autentica e o que trafega entre os dois — é a mesma superfície de risco dos outros cartões de hoje.</p>
+      <div class="rodape">
+          <a href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/repos.svg" alt="" loading="lazy">
+      </div>
+    </article>
+</main>
+
+<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="../2026-12-31/">‹ 31 dez</a><span class="navhoje">1º jan 2027</span><span class="navbtn off">›</span></nav>
+</div>
+
+<footer class="banner"><img src="../img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
+
+<script>
+  const input = document.getElementById('busca');
+  const caixa = document.getElementById('busca-caixa');
+  const cards = document.querySelectorAll('.card');
+  const vazio = document.getElementById('vazio');
+  const secao = document.getElementById('secao-recentes');
+  const botoes = document.querySelectorAll('.cat');
+  let categoria = '';
+  const normalizar = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  function filtrar() {
+    const termo = normalizar(input.value.trim());
+    let visiveis = 0, recentesVisiveis = 0;
+    cards.forEach(card => {
+      const okCat = !categoria || (card.dataset.cats || '').split(' ').includes(categoria);
+      const okTermo = !termo || normalizar(card.textContent).includes(termo);
+      const mostra = okCat && okTermo;
+      card.style.display = mostra ? '' : 'none';
+      if (mostra) { visiveis++; if (card.classList.contains('recente')) recentesVisiveis++; }
+    });
+    vazio.style.display = visiveis ? 'none' : 'block';
+    secao.style.display = recentesVisiveis ? '' : 'none';
+  }
+
+  const btnBusca = document.getElementById('btn-busca');
+  btnBusca.addEventListener('click', () => {
+    caixa.classList.toggle('aberta');
+    btnBusca.setAttribute('aria-expanded', caixa.classList.contains('aberta'));
+    if (caixa.classList.contains('aberta')) input.focus();
+    else { input.value = ''; filtrar(); }
+  });
+  input.addEventListener('input', filtrar);
+  botoes.forEach(btn => btn.addEventListener('click', () => {
+    botoes.forEach(b => { b.classList.remove('ativo'); b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('ativo');
+    btn.setAttribute('aria-pressed', 'true');
+    categoria = btn.dataset.cat;
+    filtrar();
+  }));
+  const btnSino = document.getElementById('btn-sino');
+  const avisoSino = document.getElementById('aviso-sino');
+  btnSino.addEventListener('click', () => {
+    avisoSino.classList.toggle('aberto');
+    btnSino.setAttribute('aria-expanded', avisoSino.classList.contains('aberto'));
+  });
+
+  // Compartilhar notícia: botão em cada cartão, link direto para o cartão (#slug)
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  let toastTimer;
+  function avisar(msg) {
+    toast.textContent = msg; toast.classList.add('mostra');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('mostra'), 2500);
+  }
+  const slug = s => normalizar(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  cards.forEach(card => {
+    const titulo = card.querySelector('h2')?.textContent.trim() || 'PED';
+    if (!card.id) card.id = slug(titulo);
+    const rodape = card.querySelector('.rodape');
+    if (!rodape || rodape.querySelector('.compartilhar')) return;
+    const btn = document.createElement('button');
+    btn.className = 'compartilhar'; btn.type = 'button';
+    btn.setAttribute('aria-label', 'Compartilhar esta notícia');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar';
+    btn.addEventListener('click', async () => {
+      const url = location.origin + location.pathname + '#' + card.id;
+      const dados = { title: titulo + ' — PED', text: titulo, url };
+      if (navigator.share) {
+        try { await navigator.share(dados); return; }
+        catch (e) { if (e.name === 'AbortError') return; }
+      }
+      try { await navigator.clipboard.writeText(url); avisar('Link copiado'); }
+      catch (e) { avisar(url); }
+    });
+    rodape.appendChild(btn);
+  });
+  if (location.hash) {
+    const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (alvo) setTimeout(() => alvo.scrollIntoView({ block: 'start' }), 50);
+  }
+</script>
+</body>
+</html>

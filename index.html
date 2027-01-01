@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PED — Platform Engineering Daily · 31 de dezembro de 2026</title>
+<title>PED — Platform Engineering Daily · 1º de janeiro de 2027</title>
 <style>
   /* Visual v3 aprovado pelo Dani em 2026-12-25 (skill ped-design). */
   :root {
@@ -199,7 +199,7 @@
       </button>
     </div>
   </div>
-  <div class="data">Quinta-feira, 31 de dezembro</div>
+  <div class="data">Sexta-feira, 1º de janeiro</div>
   <div class="saudacao">Bom dia.</div>
   <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
 </header>
@@ -229,15 +229,15 @@
 <div class="vazio" id="vazio">Nada na edição de hoje com esse termo.</div>
 
 <main>
-    <article class="card destaque" data-cats="seguranca">
+    <article class="card destaque" data-cats="seguranca privacidade-ia">
       <img src="img/seguranca.svg" alt="">
       <div class="corpo">
         <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-        <h2>CVE-2026-162399 (CVSS 9.8): agente Redis do Pacemaker executa comandos como root a partir da resposta INFO</h2>
-        <p>Publicada em 30 de dezembro pela Red Hat, a CVE-2026-162399 é uma injeção de comando no agente de recurso Redis/Valkey do pacote resource-agents, usado pelo Pacemaker para gerenciar esses bancos em cluster de alta disponibilidade. O agente roda como root no nó e processa de forma insegura a resposta INFO do servidor gerenciado: um cliente com acesso ao banco e permissão para um conjunto pequeno de comandos consegue executar comandos arbitrários do sistema operacional como root no nó do cluster. Sem autenticação configurada no Redis/Valkey, qualquer cliente que alcance a porta pode explorar. A falha é do agente do Pacemaker, não do Redis ou do Valkey em si — instalação standalone, fora de cluster Pacemaker, não é afetada. A Red Hat lista RHEL 9 e 10 como afetados e classifica a falha como Importante; até 30 de dezembro não havia errata nem versão corrigida publicada, nem exploração conhecida.</p>
-        <p>O que fazer agora, sem esperar a errata: confira se algum cluster Pacemaker seu gerencia Redis ou Valkey com esse agente. Se gerencia, ligue autenticação no servidor (requirepass/masterauth ou ACL de menor privilégio) e restrinja a porta 6379 aos pares do cluster e a clientes autorizados — é a mitigação que a própria Red Hat indica. CVSS 9.8 sem correção disponível é o item para olhar antes de virar o ano, não na volta do feriado.</p>
+        <h2>CVE-2026-19295 (CVSS 9.9): Langflow explorado na prática — desligar componentes customizados não protege</h2>
+        <p>Sensores da VulnCheck registraram exploração da CVE-2026-19295 em 29 de dezembro, e a falha entrou na lista de exploradas da VulnCheck; ela ainda não consta no catálogo KEV da CISA. É uma execução remota de comandos no Langflow OSS, a ferramenta visual de construir agentes e fluxos de IA da IBM: nas versões 1.0.0 a 1.11.1, um usuário autenticado salva um fluxo com o campo <code>type</code> adulterado e, ao montar um fluxo que referencia esse, executa comandos do sistema operacional com a identidade do processo do servidor — alcançando as credenciais e os dados que esse processo alcança. O detalhe que quebra a mitigação óbvia: a exploração contorna <code>LANGFLOW_ALLOW_CUSTOM_COMPONENTS=false</code>, então desligar componentes customizados não fecha a porta. A IBM pontua CVSS 9.9 e a correção saiu na 1.11.2; quem parou numa versão intermediária continua exposto.</p>
+        <p>Na prática, para quem roda Langflow próprio — inclusive como ferramenta interna de time de plataforma: atualize para a versão atual, não só para a 1.11.2, porque outras falhas exploradas do Langflow foram registradas na mesma semana de dezembro. Tire a interface administrativa da internet pública, desligue o login automático e trate as credenciais que o processo enxerga como potencialmente expostas se a instância estava acessível e desatualizada.</p>
         <div class="rodape">
-          <a href="https://access.redhat.com/security/cve/CVE-2026-162399" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://dugganusa.com/post/langflow-cve-2026-17633-code-injection-exploited" target="_blank" rel="noopener">Fonte: dugganusa.com ↗</a>
         </div>
       </div>
     </article>
@@ -245,39 +245,25 @@
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
-      <h2>Atualização — CVE-2026-146619 (CVSS 8.8): Red Hat publica a CVE do importador do Automation Hub e manda desligar documentação e lint</h2>
-      <p>Atualização do caso Galaxy coberto nas edições de <a href="2026-12-29/">29/12/2026</a> e <a href="2026-12-30/">30/12/2026</a> ("Atualização — Ansible Galaxy volta em modo limitado"): em 31 de dezembro, a Red Hat publicou a CVE-2026-146619, classificada como Importante, CVSS 8.8, para a falha do importador do Automation Hub do Ansible Automation Platform 2 — a mesma classe de falha relatada pela Lava Security no incidente do Galaxy, com crédito a Shaul Rachmani, da Lava, e a Pedro Paniago. Segundo a Red Hat, ao importar ou sincronizar uma collection, a etapa de geração de documentação carrega os arquivos de plugin como módulos Python, e o código de nível de módulo executa dentro do import worker do Hub antes de qualquer revisão ou aprovação do conteúdo. Um usuário autenticado de baixo privilégio, com permissão de enviar ou importar collection, executa código arbitrário no worker; usuário não autenticado não dispara a falha. O código roda com os privilégios do worker — se ele alcança credenciais, banco de dados ou recursos de nuvem, a exploração expõe esses segredos e pode abrir caminho para outros componentes.</p>
-      <p>O que muda na prática: desligar só a documentação não basta. A mitigação oficial é definir run_ansible_doc = False <strong>e</strong> run_ansible_lint = False em todos os nós do Automation Hub (ou as variáveis GALAXY_IMPORTER_RUN_ANSIBLE_DOC=False e GALAXY_IMPORTER_RUN_ANSIBLE_LINT=False), porque a etapa de lint também executa código da collection — quem seguiu a recomendação da semana passada e só desligou o doc precisa voltar e desligar o lint. O jeito de aplicar depende da instalação: no Operator (OpenShift), pelos campos galaxy_importer do recurso AutomationHub, o que exige versão do Operator com suporte ao campo — atualize o Operator antes, pois em versão antiga o ajuste não tem efeito; na instalação conteinerizada, hub_galaxy_importer no inventário e rodar o instalador de novo; na RPM, automationhub_importer_settings, instalador de novo e reinício dos serviços worker do Pulp. As primeiras atualizações da Red Hat entregam esse padrão seguro pelo instalador e pelo Operator, marcados como corrigidos; os componentes galaxy-importer e Automation Hub seguem afetados, aguardando correção no código, e a proteção vale só enquanto os padrões forem mantidos. Restrinja envio e importação de collections a usuários confiáveis e rotacione as credenciais ao alcance do import worker se collections não confiáveis podem ter sido processadas. O Galaxy público segue em modo limitado, com uploads desligados, sem atualização nova no aviso oficial desde 30 de dezembro.</p>
+      <h2>Atualização — CVE-2026-146619 (CVSS 8.8): saem as erratas do AAP 2.4 a 2.7, mas a correção de código do importador ainda não veio</h2>
+      <p>Atualização do item da <a href="2026-12-31/">edição de 31/12/2026</a> ("Atualização — CVE-2026-146619 (CVSS 8.8): Red Hat publica a CVE do importador do Automation Hub e manda desligar documentação e lint"): em 31 de dezembro a Red Hat publicou os números das erratas e os pacotes da primeira leva de atualizações. São oito erratas ligadas à CVE — entre elas RHSA-2026:123222, RHSA-2026:123225 e RHSA-2026:123229 — cobrindo o instalador do Ansible Automation Platform 2.4, 2.5 e 2.6 (pacotes 2.4-17.1, 2.5-24.1 e 2.6-10.1) e novas imagens do Operator para 2.4 a 2.7, incluindo a instalação conteinerizada do 2.7 (RHSA-2026:123232). Todas com severidade Importante.</p>
+      <p>O ponto que decide o que fazer: essa leva muda configuração, não código. Instalador e Operator passam a desligar por padrão as duas etapas que executam código da collection enviada — <code>run_ansible_doc</code> e <code>run_ansible_lint</code> —, mas as imagens do Hub e o pacote galaxy-importer seguem listados como afetados, sem versão corrigida: o reparo do código ainda vem. Aplique a atualização da sua versão e confira que as duas chaves continuam desligadas em todos os nós do Hub; no OpenShift, atualize o Operator antes de aplicar o ajuste no recurso AutomationHub, porque Operator antigo ignora o campo em silêncio. No Galaxy público, nada mudou desde a <a href="2026-12-30/">edição de 30/12/2026</a>: downloads liberados, uploads desligados, tokens e sessões invalidados.</p>
       <div class="rodape">
-          <a href="https://access.redhat.com/security/cve/CVE-2026-146619" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://www.linuxcompatible.org/story/linux-security-roundup-kernel-srt-krb5-and-sox-fixes/" target="_blank" rel="noopener">Fonte: linuxcompatible.org ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/aap.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="devops seguranca">
+    <article class="card" data-cats="seguranca">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>GitHub corrige falha de segurança no control plane do Actions: workflows podiam ser comprometidos, sem ação para quem usa runner próprio</h2>
-      <p>Na noite de 30 para 31 de dezembro, o GitHub tomou conhecimento de um potencial problema de segurança que poderia permitir a um agente de ameaça comprometer certos workflows do GitHub Actions, segundo o CTO da empresa, Vlad F, em post de 31 de dezembro. A correção foi implantada no lado do GitHub e o Actions teve disponibilidade reduzida enquanto ela entrava; depois, o CTO confirmou o serviço operando normalmente e o patch concluído. Nas respostas dele: o problema era no control plane do Actions — a parte que o GitHub opera, inclusive para quem usa self-hosted runners —, então ninguém precisa corrigir ou patchar runner próprio, e nenhuma ação é necessária. Para conter, o GitHub restringiu como runners podiam ser atribuídos até a correção entrar, e quem mais sentiu foi quem usa self-hosted runners. Não é a falha do glibc.</p>
-      <p>O que não foi divulgado até aqui: qual era a falha, quais workflows estavam em risco, se alguém explorou e se o GitHub Enterprise Server é afetado. Trate como exposição potencial, não como comprometimento confirmado. Um relatório completo foi prometido, sem data. Na prática, quem opera CI confere runs de 30 e 31 de dezembro ainda enfileirados, falhos ou cancelados e jobs agendados — backup, nightly — que podem não ter rodado; não há orientação oficial de rotação de segredos até aqui.</p>
+      <h2>CVE-2026-160777 (CVSS 9.8): CISA põe o Halo2Shell no KEV com prazo até 3 de janeiro</h2>
+      <p>Em 31 de dezembro, a CISA adicionou ao catálogo KEV — o de falhas com exploração confirmada — a CVE-2026-160777, conhecida como Halo2Shell: um bypass de autenticação no endpoint <code>/api/Tickets</code> do HaloPSA, a plataforma de chamados e faturamento usada por prestadores de serviço de TI (MSPs) e times internos. Um pedido anônimo com as flags de importação do Slack ligadas é tratado como importação confiável, e as ações aninhadas executam SQL com o login do banco do HaloPSA, criam uma aplicação de API administradora e resetam senhas de administradores. CVSS 9.8 na escala 3.1 (9.3 na 4.0). A Halo corrigiu a nuvem hospedada em horas e diz não ter evidência de comprometimento nela; a exploração confirmada desde 28 de dezembro é nas instalações próprias (self-hosted) sem atualização. O prazo da CISA para agências federais é 3 de janeiro, com triagem forense exigida.</p>
+      <p>Quem roda HaloPSA próprio: atualize já para 2.250.115 (stable) ou 2.264.9 (beta), que também fecham a CVE-2026-160778, e não pare aí — a orientação da Halo é rodar as checagens de comprometimento mesmo em servidor já atualizado, porque atualizar não remove quem já entrou. Instância que estava exposta à internet sem correção depois de 28 de dezembro deve ser tratada como suspeita até a checagem terminar.</p>
       <div class="rodape">
-          <a href="https://news.sulat.com/2026/12/31/github-actions-security-issue/" target="_blank" rel="noopener">Fonte: news.sulat.com ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="seguranca openshift">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>CVE-2026-136270 (CVSS 7.8): detalhe público da falha local de root na glibc, com correção já disponível desde 8 de dezembro</h2>
-      <p>Não é falha nova da noite: a correção saiu em 8 de dezembro e o detalhe técnico completo foi publicado em 29 de dezembro pelos pesquisadores da Wakefield. A CVE-2026-136270, CVSS 7.8, é uma escalada local de privilégio na glibc: a variável de ambiente OUTPUT_CHARSET não era sanitizada e chegava a programas AT_SECURE — setuid como su e umount —, permitindo a usuário local sem privilégio obter root sem senha nas condições do exploit. O advisory upstream é o GLIBC-SA-2026-0033, de 8 de dezembro; a faixa afetada é glibc 2.2 a 2.44, e a técnica prática depende de mudanças de 2020 (glibc 2.32+ ou backports, presentes em RHEL 8 e 9) e de traduções instaladas. A Red Hat classifica como Importante e diz que não há mitigação que atenda aos critérios dela: a correção é o pacote atualizado — RHEL 8 glibc 2.28-251.el8_10.55 (RHSA-2026:110773), RHEL 9 2.34-290.el9_9.2 (RHSA-2026:110819) e RHEL 10 2.39-147.el10_3.2 (RHSA-2026:110775). Sem exploração conhecida relatada até 30 de dezembro e fora do CISA KEV; a prova de conceito segue privada.</p>
-      <p>O ângulo de plataforma: a glibc está na imagem base UBI dos execution environments, mas atualizar o host não atualiza container. O que importa é a imagem base de EE ter sido reconstruída com a glibc corrigida depois de 8 de dezembro e o EE customizado ser rebuildado sobre ela. Dentro do container, o risco prático depende de binários setuid e traduções presentes na imagem e de quem executa código nela. Confira a versão da glibc na imagem base em uso contra as versões corrigidas acima.</p>
-      <div class="rodape">
-          <a href="https://access.redhat.com/security/cve/cve-2026-136270" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+          <a href="https://www.scyscan.com/news/cisa-orders-federal-agencies-to-patch-halopsa-by-january-3-amid-active-exploitation/" target="_blank" rel="noopener">Fonte: scyscan.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
@@ -287,25 +273,25 @@
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>CISA põe oito falhas exploradas no KEV com prazo até 2 de janeiro: PaperCut, Trellix HX e VMware vCenter</h2>
-      <p>Em 30 de dezembro, a CISA adicionou oito vulnerabilidades com evidência de exploração ativa ao catálogo Known Exploited Vulnerabilities, com seis prazos vencendo em 2 de janeiro de 2027 para agências federais. São quatro no PaperCut NG/MF — CVE-2026-94182 (CVSS 9.3), CVE-2026-160619 (9.2), CVE-2026-160616 e CVE-2026-160618, estas duas com prazo até 13 de janeiro —, três no Trellix HX Console — CVE-2026-13403 (CVSS 10.0), CVE-2026-107101 e CVE-2026-107105, ambas 9.2 — e uma no VMware vCenter, a CVE-2026-149566 (CVSS 7.2), injeção de comando no fluxo de sendmail que exige privilégio administrativo. O PaperCut confirma ataques encadeando falhas contra servidores expostos à internet e corrigiu em 26.0.8 e 25.0.15; a linha 24.x não tem correção. O vCenter foi corrigido em 8.0 U3n, 9.0.2.0400 e 9.1.2.0100.</p>
-      <p>Para quem opera infraestrutura, o item que importa é o vCenter: é o plano de controle da virtualização, e a CISA não detalhou os ataques. Inventarie vCenter, PaperCut e Trellix HX na rede, aplique as versões corrigidas e tire servidor de impressão de frente para a internet. Prazo de 2 de janeiro em pleno feriado é o recado: exploração confirmada não espera a volta.</p>
+      <h2>CVE-2026-19490 (CVSS 9.3): campanha automatizada abriu sessões em 94 gateways NetScaler sem senha, segundo a SOCRadar</h2>
+      <p>Um relatório da SOCRadar publicado em 29 de dezembro e repercutido em 31 de dezembro reconstrói uma campanha de 24 de dezembro contra gateways Citrix NetScaler: um operador varreu 9.337 endpoints em 69 países atrás da CVE-2026-19490, um bypass de autenticação CVSS 9.3 que a Citrix corrigiu em agosto de 2026 e que está no KEV da CISA desde setembro. Segundo os registros do próprio operador, encontrados num diretório exposto na internet, 98 gateways estavam vulneráveis e 94 devolveram cookie de sessão válido em cerca de oito segundos, sem credencial; 81 sessões chegaram à página do StoreFront. Seis gateways receberam ainda tentativa de instalar payload de root por outra falha, sem sinal de sucesso. Nenhuma empresa afetada confirmou os números, e não há evidência de roubo de dados nos arquivos — os números são do atacante, não de auditoria das vítimas. Sensores de outra empresa registraram tentativas de exploração partindo também de endereços no Brasil.</p>
+      <p>A lição operacional é a de sempre em gateway de borda, com um detalhe: atualizar não encerra sessão já aberta. Quem tem NetScaler ADC ou Gateway próprio confere a versão (mínimos atuais: 14.1-73.64 na linha 14.1 e 13.1-64.43 na 13.1), atualiza, encerra todas as sessões ativas e só então procura sinal de intrusão nos logs. Gateway que estava sem a correção em 24 de dezembro deve ser investigado como se alguém já tivesse entrado — e a lista de gateways vulneráveis foi baixada por dezenas de outros endereços a partir de 25 de dezembro.</p>
       <div class="rodape">
-          <a href="https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html" target="_blank" rel="noopener">Fonte: thehackernews.com ↗</a>
+          <a href="https://www.hitcommunications.com/en-us/blog/netscaler-cve-2026-19490-patch-end-sessions" target="_blank" rel="noopener">Fonte: hitcommunications.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="privacidade-ia seguranca">
+    <article class="card" data-cats="privacidade-ia">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-privacidade">Privacidade &amp; IA</span></div>
-      <h2>CVE-2026-82515 (CVSS 9.8): servidor MCP do Pulumi sem login no HTTP permitia executar código com token e credenciais de nuvem do operador</h2>
-      <p>Publicada em 29 de dezembro pela VulnCheck, a CVE-2026-82515 afeta o servidor MCP local do Pulumi (@pulumi/mcp-server) das versões 0.1.6 a antes da 0.3.0, no modo de rede HTTP: ele escutava em todas as interfaces, sem pedir login, e entregava sessão MCP a qualquer um que alcançasse a porta. As ferramentas de registry recebiam o nome de um provider do chamador e mandavam o Pulumi baixar e executar esse provider para ler o schema. Juntando as duas coisas, quem alcançasse a porta executava código como o processo do servidor, com acesso ao token do Pulumi e às credenciais de nuvem de quem o iniciou. Uma segunda falha, a CVE-2026-82516, é injeção de argumento nas mesmas ferramentas e afeta todas as versões antes da 0.3.0. A correção saiu na 0.3.0, em 22 de dezembro, sem aviso de segurança na época; o pacote npm foi descontinuado em favor do servidor MCP hospedado do Pulumi. Sem exploração conhecida e fora do CISA KEV até aqui.</p>
-      <p>É o padrão que esta categoria acompanha: ferramenta de agente rodando na máquina de trabalho com credencial de produção e superfície de rede que ninguém revisou. Se alguém do time roda MCP local em modo HTTP, confira a versão, pare servidor antigo exposto e prefira o transporte stdio, que não abre porta. Servidor MCP é código com a sua credencial: trate como serviço, não como plugin.</p>
+      <div class="meta"><span class="chip chip-privacidade">Privacidade &amp; IA</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — Umber Finch: Anthropic é alvo de ação coletiva pelo módulo oculto do Claude Desktop</h2>
+      <p>Atualização do item da <a href="2026-12-29/">edição de 29/12/2026</a> ("Claude Desktop tinha módulo oculto que fazia varredura no PC: Anthropic confirma teste e diz que desativou"): em 30 de dezembro foi protocolada na Justiça federal da Califórnia uma ação coletiva proposta, <em>Boswell et al. v. Anthropic, PBC</em> (nº 3:26-cv-17205), com 56 páginas e 11 pedidos sob leis da Califórnia, do Texas e de Michigan. A petição alega que a Anthropic distribuiu o módulo Umber Finch por atualizações rotineiras do Claude Desktop sem divulgação nem consentimento, e que o aplicativo pedia permissão aos servidores da própria Anthropic antes de inspecionar o computador — não ao dono da máquina. São alegações, não fatos julgados: nenhuma classe foi certificada, não há acordo e a Anthropic não tinha se manifestado no processo até 31 de dezembro.</p>
+      <p>A versão da Anthropic segue a mesma: teste antifraude de 15 a 27 de dezembro, em menos de 10% das contas pessoais Free, Pro, Max e Ultra no desktop, já desligado, sem ler conversas, documentos ou o que foi digitado, com os dados sendo apagados. Para quem instala agente de IA em máquina de trabalho, o caso virou o teste prático da pergunta que importa: fornecedor pode inspecionar o equipamento do cliente para combater fraude sem pedir antes? Até a Justiça responder, a defesa é a de sempre — inventário do que roda na estação, atualização acompanhada e telemetria de fornecedor tratada como mudança de política, não como detalhe de release.</p>
       <div class="rodape">
-          <a href="https://corgea.com/research/pulumi-mcp-server-http-transport-unauthenticated-rce-cve-2026-82515-december-2026" target="_blank" rel="noopener">Fonte: corgea.com ↗</a>
+          <a href="https://www.notebookcheck.net/Anthropic-hit-with-class-action-lawsuit-after-Claude-Desktop-secretly-scanned-users-PCs.1492758.0.html" target="_blank" rel="noopener">Fonte: notebookcheck.net ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/ia.svg" alt="" loading="lazy">
@@ -315,55 +301,57 @@
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
-      <h2>Kubernetes 1.38 eleva o teto de escrita do kube-apiserver de 1.800 para 4.800 QPS cortando alocações, sem mexer no etcd</h2>
-      <p>Post de 29 de dezembro no blog oficial do Kubernetes, com números de benchmark: o v1.38 corta as alocações de memória do kube-apiserver — 30% menos bytes por requisição no geral, 40% em update e patch e 73% em watch — e o teto saudável de escrita de objetos Pod sobe 2,7 vezes, de 1.800 para 4.800 QPS, com 54% menos CPU do API server a 1.000 QPS. O gargalo, segundo os autores, não era o etcd: era o coletor de lixo do Go saturando com o volume de alocações de cada escrita, que decodifica, valida, serializa e redistribui o objeto inteiro. Sem mudança de configuração para o operador: o ganho vem no upgrade, e os testes de escala de 5.000 nós passam a carregar 4,5 GB de estado de Pods, o triplo do v1.37.</p>
-      <p>Para quem opera cluster grande, é o tipo de número que muda planejamento de capacidade do control plane: antes de culpar o etcd por escrita lenta, olhe alocação e CPU do apiserver. Benchmark é do upstream, numa máquina e num formato de carga específicos — o seu ganho depende do tamanho dos objetos e do número de watchers.</p>
+      <h2>Kubernetes 1.38: kubectl drain passa a publicar o progresso no próprio Node, em alpha e desligado por padrão</h2>
+      <p>O blog do Kubernetes detalhou em 31 de dezembro o recurso alpha da versão 1.38 que faz o <code>kubectl drain</code> publicar o andamento da drenagem em duas condições do objeto Node: <code>DrainInProgress</code> e <code>Drained</code>. Hoje, saber se um nó está sendo drenado exige inferir de cordon e dos Pods restantes; com as condições, dashboards e automação leem o estado direto da API. O recurso vem desligado: liga por comando, com a variável <code>KUBECTL_DRAIN_NODE_CONDITIONS=true</code> e kubectl 1.38 ou mais novo, e exige permissão de <code>patch</code> no sub-recurso <code>nodes/status</code>, separada da permissão de cordon. Para limpar as condições ao devolver o nó, o <code>kubectl uncordon</code> precisa da mesma variável.</p>
+      <p>Dois cuidados antes de ligar em automação de manutenção: <code>Drained=True</code> significa só que os critérios daquela invocação do drain foram atendidos — não garante nó vazio nem pronto para desligar. E o reporte é de melhor esforço: se o kubectl morre no meio, <code>DrainInProgress=True</code> pode ficar preso como estado velho. É alpha para testar em janela de manutenção controlada, não para virar fonte única de verdade do pipeline ainda.</p>
       <div class="rodape">
-          <a href="https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput/" target="_blank" rel="noopener">Fonte: kubernetes.io ↗</a>
+          <a href="https://kubernetes.io/docs/reference/node/node-lifecycle-conditions/" target="_blank" rel="noopener">Fonte: kubernetes.io ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="devops kubernetes">
+    <article class="card" data-cats="mercado">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-devops">DevOps</span></div>
-      <h2>Chart Helm do Argo CD 10.21.2 restringe o PodDisruptionBudget do Redis à própria release</h2>
-      <p>Atualizado em 30 de dezembro, o chart argo-cd 10.21.2 corrige o seletor do PodDisruptionBudget do Redis standalone para usar o mesmo helper de seletor do Service e da NetworkPolicy: o PDB passa a selecionar só os Pods Redis da própria release Helm. Antes, com duas releases do chart dividindo o mesmo namespace, o PDB de uma podia casar com os Pods da outra — e um drain de nó ficava refém do orçamento de disrupção do vizinho. É mudança de renderização do chart, não da versão da aplicação Argo CD, e não pede mudança de configuração: basta subir o chart. Quem roda mais de uma instância de Argo CD no mesmo namespace deve conferir o template renderizado das duas releases depois do upgrade.</p>
+      <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Não confirmado</span></div>
+      <h2>Não confirmado — Oracle teria até US$ 15,7 bilhões da Broadcom para comprar chips da OpenAI; documentos confirmam o empréstimo, não os nomes</h2>
+      <p>Segundo o The Information em 29 de dezembro, a Broadcom teria concordado em emprestar até US$ 15,7 bilhões à Oracle para comprar os chips Jalapeño, os processadores próprios da OpenAI desenvolvidos com a Broadcom; a Oracle seria dona do hardware e alugaria a capacidade de volta à OpenAI. Nenhuma das três empresas confirmou. O que está confirmado em documento regulatório é mais estreito: a Oracle declarou em 15 de dezembro um empréstimo de fornecedor de até US$ 15,7 bilhões, juros fixos de 5,5% ao ano, saques até março de 2029 e nada sacado até 30 de novembro; a Broadcom declarou em 16 de dezembro um empréstimo do mesmo tamanho a um cliente não nomeado, para compra de racks de IA. Nenhum dos dois documentos cita a outra empresa nem a OpenAI — e um relato anterior, da Semafor, apontava a Nvidia como credora, o que conflita com a versão da Broadcom.</p>
+      <p>Para quem opera plataforma, o fato útil é o desenho financeiro, não o boato: fornecedor financiando a compra do próprio hardware, com o equipamento como garantia, virou peça central da expansão de data centers de IA. Isso amarra capacidade, preço e prazo de nuvem a contratos de financiamento que o cliente final não vê. Trate os nomes como não confirmados até uma empresa ou um documento com nomes fechar a questão.</p>
       <div class="rodape">
-          <a href="https://www.relnx.io/releases/argocd-helm-10-21-2" target="_blank" rel="noopener">Fonte: relnx.io ↗</a>
+          <a href="https://newruntime.com/analysis/research-oracle-and-broadcom-filed-matching-15-7b-loans-openai-chip-use-is-unconfirmed/" target="_blank" rel="noopener">Fonte: newruntime.com ↗</a>
         </div>
         </div>
-        <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
+        <img class="thumb" src="img/mercado.svg" alt="" loading="lazy">
       </div>
     </article>
     <div class="secao" id="secao-recentes">
       <h3>Mais recentes</h3>
-      <a href="2026-12-30/">Ver tudo ›</a>
+      <a href="2026-12-31/">Ver tudo ›</a>
     </div>
-    <article class="card recente" data-cats="seguranca openshift">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
-      <h2>Atualização — RHSA-2026:123172: nova errata de correções e melhorias dos RPMs do Red Hat Hardened Images</h2>
-      <p>Atualização do item da <a href="2026-12-28/">edição de 28/12/2026</a> ("RHSA-2026:123094: RPMs do Red Hat Hardened Images ganham correções e melhorias"): a Red Hat publicou em 30 de dezembro uma nova errata da mesma família, a RHSA-2026:123172, atualização de correções e aprimoramentos para os RPMs do Red Hat Hardened Images, com severidade relatada como baixa. É o ciclo normal das imagens endurecidas: quem consome essas imagens como base deve acompanhar a errata nova no rebuild, em vez de fixar a imagem da semana passada e esquecer. Confira na errata oficial quais pacotes mudaram antes de promover a base nova para produção.</p>
-      <div class="rodape">
-          <a href="https://hlukh.ch/security-warnings-en/id/RHSA-2026%3A123172" target="_blank" rel="noopener">Fonte: hlukh.ch ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/openshift.svg" alt="" loading="lazy">
-      </div>
-    </article>
     <article class="card recente" data-cats="brasil mercado">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-brasil">Brasil</span><span class="selo">Não confirmado</span></div>
-      <h2>AWS e Accenture notificam o Cade sobre operação em consultoria de TI; formato do negócio não foi divulgado</h2>
-      <p>A AWS e a Accenture notificaram o Conselho Administrativo de Defesa Econômica (Cade) sobre uma aquisição de participação societária no setor de consultoria em tecnologia da informação, segundo apuração publicada em 30 de dezembro a partir do Edital nº 1003, no Diário Oficial da União de 29 de dezembro. O ato de concentração envolve Amazon Web Services, Accenture Venture Holdings e uma terceira empresa, Project NT, LLC, cujo papel não está esclarecido. O edital não informa valor, percentual negociado nem quem compra de quem, o processo estava com acesso restrito na consulta pública e não há anúncio público do negócio. Fontes de mercado apontam a possibilidade de uma joint venture nos moldes da Avanade — isso é especulação de mercado, não fato confirmado pelas empresas, que não comentaram a operação.</p>
-      <p>Para o setor no Brasil, o fato verificável é a notificação: operações acima dos limites de faturamento precisam de aval prévio do Cade antes de serem concluídas, mesmo fechadas no exterior. Se virar uma consultoria conjunta AWS–Accenture, muda o mapa de quem vende migração e operação de nuvem para empresa grande no país — mas isso só vira notícia quando as empresas anunciarem.</p>
+      <div class="meta"><span class="chip chip-brasil">Brasil</span><span class="selo">Projeção</span></div>
+      <h2>Focus projeta Selic de 12,75% no fim de 2027 e dólar a R$ 5,55: crédito segue caro para o setor</h2>
+      <p>As projeções de instituições financeiras compiladas pelo boletim Focus apontam Selic de 12,75% ao fim de 2027 e dólar a R$ 5,55. É projeção de mercado, não decisão do Banco Central — e muda a cada semana. O contexto de fim de ano ajuda a ler o número: o Brasil fechou 2026 com desemprego no menor nível da série e renda recorde, mas com inflação alta e dívida em avanço, o que limita o espaço para corte rápido de juros.</p>
+      <p>Para o setor de tecnologia, juro alto por mais tempo significa crédito caro para data center, nuvem e equipamento importado precificado em dólar — e cliente adiando projeto que depende de financiamento. Quem monta orçamento de infraestrutura para 2027 deve tratar o custo de capital como premissa explícita, não como detalhe.</p>
       <div class="rodape">
-          <a href="https://startups.com.br/negocios/estrategia/uma-nova-avanade-aws-e-accenture-levam-ao-cade-negocio-societario/" target="_blank" rel="noopener">Fonte: startups.com.br ↗</a>
+          <a href="https://www.portaldoagronegocio.com.br/economia/mercado-financeiro/noticias/focus-eleva-previsao-de-inflacao-para-5-21-em-2026-e-reduz-projecao-do-pib-selic-deve-encerrar-2027-em-12-75" target="_blank" rel="noopener">Fonte: portaldoagronegocio.com.br ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/brasil.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card recente" data-cats="brasil">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-brasil">Brasil</span></div>
+      <h2>São Paulo sanciona orçamento de R$ 411,2 bilhões para 2027, com R$ 44,7 bilhões previstos para investimentos</h2>
+      <p>O governo de São Paulo sancionou em 31 de dezembro o orçamento estadual de 2027: R$ 411,2 bilhões no total, com previsão de R$ 44,7 bilhões em investimentos. O número é o teto autorizado, não o gasto garantido — execução depende de receita e de contingenciamento ao longo do ano.</p>
+      <p>Para quem vende ou opera tecnologia para o setor público paulista, é o mapa de onde o dinheiro pode sair em 2027: investimento estadual sustenta licitação de nuvem, sistemas e infraestrutura. O detalhe que importa — quanto vai para tecnologia — está na lei orçamentária e nas secretarias, não na manchete do total.</p>
+      <div class="rodape">
+          <a href="https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/31/sp-sanciona-orcamento-de-r-4112-bilhoes-e-preve-r-447-bi-para-investir.ghtm" target="_blank" rel="noopener">Fonte: noticias.uol.com.br ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/brasil.svg" alt="" loading="lazy">
@@ -373,10 +361,10 @@
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-repos">Repos de IA</span></div>
-      <h2>heygen-com/hyperframes — +4.309 estrelas na semana</h2>
-      <p>Editor de vídeo open source com IA para editar, criar e refazer vídeos com Claude Code, Codex ou o app HyperFrames Studio, escrevendo HTML e renderizando MP4. Em TypeScript, com crescimento sustentado de estrelas nos últimos 7 dias e 117.326 estrelas no total.</p>
+      <h2>ccch1mneyyy/dsh-Go — +13.294 estrelas na semana</h2>
+      <p>Leva agentes como Claude Code e Codex para o celular, com execução local ou controle remoto do computador. Em Dart, com crescimento sustentado de estrelas nos últimos 7 dias e 87.962 estrelas no total. Antes de conectar um agente com acesso à sua máquina a um cliente de celular, confira como ele autentica e o que trafega entre os dois — é a mesma superfície de risco dos outros cartões de hoje.</p>
       <div class="rodape">
-          <a href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+          <a href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/repos.svg" alt="" loading="lazy">
@@ -384,7 +372,7 @@
     </article>
 </main>
 
-<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2026-12-30/">‹ 30 dez</a><span class="navhoje">31 dez 2026</span><span class="navbtn off">›</span></nav>
+<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2026-12-31/">‹ 31 dez</a><span class="navhoje">1º jan 2027</span><span class="navbtn off">›</span></nav>
 </div>
 
 <footer class="banner"><img src="img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
