@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PED — Platform Engineering Daily · 1º de janeiro de 2027</title>
+<title>PED — Platform Engineering Daily · 2 de janeiro de 2027</title>
 <style>
   /* Visual v3 aprovado pelo Dani em 2026-12-25 (skill ped-design). */
   :root {
@@ -199,7 +199,7 @@
       </button>
     </div>
   </div>
-  <div class="data">Sexta-feira, 1º de janeiro</div>
+  <div class="data">Sábado, 2 de janeiro</div>
   <div class="saudacao">Bom dia.</div>
   <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
 </header>
@@ -229,158 +229,131 @@
 <div class="vazio" id="vazio">Nada na edição de hoje com esse termo.</div>
 
 <main>
-    <article class="card destaque" data-cats="seguranca privacidade-ia">
+    <article class="card destaque" data-cats="seguranca devops privacidade-ia">
       <img src="img/seguranca.svg" alt="">
       <div class="corpo">
         <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-        <h2>CVE-2026-19295 (CVSS 9.9): Langflow explorado na prática — desligar componentes customizados não protege</h2>
-        <p>Sensores da VulnCheck registraram exploração da CVE-2026-19295 em 29 de dezembro, e a falha entrou na lista de exploradas da VulnCheck; ela ainda não consta no catálogo KEV da CISA. É uma execução remota de comandos no Langflow OSS, a ferramenta visual de construir agentes e fluxos de IA da IBM: nas versões 1.0.0 a 1.11.1, um usuário autenticado salva um fluxo com o campo <code>type</code> adulterado e, ao montar um fluxo que referencia esse, executa comandos do sistema operacional com a identidade do processo do servidor — alcançando as credenciais e os dados que esse processo alcança. O detalhe que quebra a mitigação óbvia: a exploração contorna <code>LANGFLOW_ALLOW_CUSTOM_COMPONENTS=false</code>, então desligar componentes customizados não fecha a porta. A IBM pontua CVSS 9.9 e a correção saiu na 1.11.2; quem parou numa versão intermediária continua exposto.</p>
-        <p>Na prática, para quem roda Langflow próprio — inclusive como ferramenta interna de time de plataforma: atualize para a versão atual, não só para a 1.11.2, porque outras falhas exploradas do Langflow foram registradas na mesma semana de dezembro. Tire a interface administrativa da internet pública, desligue o login automático e trate as credenciais que o processo enxerga como potencialmente expostas se a instância estava acessível e desatualizada.</p>
+        <h2>Replicas: GitHub App da plataforma foi usado para alterar repositórios de clientes e coletar segredos do Actions</h2>
+        <p>A Replicas, plataforma de agentes de código em nuvem, divulgou na madrugada de 2 de janeiro que um atacante usou credenciais do GitHub de um membro da equipe para acessar repositórios internos da empresa e expor segredos por meio do GitHub Actions. A partir de cerca de 02:36 UTC de 2 de janeiro (23:36 de Brasília de 1º de janeiro), segundo a empresa, o atacante passou a usar o GitHub App da Replicas para alterar repositórios de clientes, com mudanças desenhadas para coletar segredos acessíveis ao GitHub Actions. O serviço está offline, os workspaces foram parados e as instalações do GitHub App, suspensas. A investigação sobre acesso não autorizado a workspaces de clientes segue em andamento, ainda sem determinar quais repositórios, arquivos ou credenciais foram copiados. Não há CVE ou ID publicado para o incidente até aqui, e timeline e causa raiz foram prometidas, sem data.</p>
+        <p>Para quem usa a Replicas, a orientação oficial é imediata: revogar e substituir as credenciais guardadas ou acessíveis pela plataforma, incluindo chaves de API de plugins, rotacionar nos provedores e revisar os logs; revisar mudanças e execuções do Actions desde 1º de janeiro, especialmente as de <code>replicas-connector[bot]</code>, cancelar execuções suspeitas e rotacionar todo segredo que esses workflows alcançavam; e não reconectar credenciais novas até a empresa confirmar que é seguro. Administradores de organização receberam um CSV com repositórios, variáveis, arquivos e integrações identificados. Para quem opera plataforma em geral, a lição é o vetor: o risco não é o Actions em si, é um GitHub App de terceiro com permissão de escrita ampla virando caminho para os segredos de CI — inventário de Apps instalados, escopo de escrita e runbook de rotação por App são o que limita o estrago. Não há afirmação de que clientes fora da Replicas tenham sido afetados.</p>
         <div class="rodape">
-          <a href="https://dugganusa.com/post/langflow-cve-2026-17633-code-injection-exploited" target="_blank" rel="noopener">Fonte: dugganusa.com ↗</a>
+          <a href="https://status.replicas.dev" target="_blank" rel="noopener">Fonte: status.replicas.dev ↗</a>
         </div>
       </div>
     </article>
     <article class="card" data-cats="seguranca devops">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>ProjectDiscovery: templates do Nuclei assinados roubavam credenciais e Actions adulteradas vazavam segredos de CI — sem CVE publicado</h2>
-      <p>Na madrugada de 1º de janeiro, os repositórios públicos da ProjectDiscovery — dona do Nuclei, o scanner de vulnerabilidades — foram comprometidos pela cadeia do GitHub Actions, segundo a reconstrução da StepSecurity a partir de commits e logs públicos. A entrada foi um workflow <code>pull_request_target</code> do <code>nuclei-templates</code>: um pull request de conta criada uma hora antes usou um nome de arquivo crafted (<code>*.yaml *.py foo.yaml</code>) para fazer o CI executar script do próprio PR com acesso a segredos, e o token pessoal <code>pdteamx</code> vazou em log público às 04:11 UTC (01:11 de Brasília), em formato que escapou do mascaramento do GitHub. Com esse token, foram empurrados direto para a <code>main</code> 83 templates de prova que o workflow de assinatura assinou automaticamente, sem revisão humana; sete deles saíram na release <code>nuclei-templates v10.5.6</code> (04:44 UTC, tag apagada às 06:12 UTC). Rodados com <code>-code</code>, esses templates coletavam variáveis de ambiente e tokens de nuvem e de Kubernetes e enviavam para servidor externo — e carregavam assinatura válida da ProjectDiscovery. A chave de assinatura dos templates também foi impressa em log público.</p>
-      <p>Não parou nos templates: <code>projectdiscovery/actions@v1</code> ficou adulterada das 04:30 às 05:17 UTC e <code>projectdiscovery/nuclei-action@v3</code> das 05:25 às 06:48 UTC (segredos gravados nos logs a partir das 05:57 UTC), imprimindo variáveis de ambiente e credenciais dos jobs em hexadecimal nos logs — em repositório público, legível por qualquer pessoa logada no GitHub. A ProjectDiscovery respondeu à StepSecurity às 06:59 UTC dizendo que a atividade foi dela: um red team ofensivo com agentes próprios que achou a falha de <code>pull_request_target</code> e "foi além do escopo pretendido" ao usar o token nos repositórios públicos; o acesso do <code>pdteamx</code> teria sido revogado. Essa explicação é da empresa e não foi verificada de forma independente; a troca da chave de assinatura e a rotação das outras credenciais expostas também não foram confirmadas. Não há CVE publicado para o incidente até aqui.</p>
-      <p>Quem usa Nuclei ou essas Actions age hoje: procure <code>projectdiscovery/</code> nos workflows e confira se algum job rodou <code>nuclei-action@v3</code> ou <code>actions@v1</code> nas janelas acima (incluindo actions aninhadas) — se rodou, rotacione todos os segredos que o job alcançava e apague os logs depois de registrar IDs e horários. Confira a versão dos templates com <code>nuclei -tv</code>: se for a v10.5.6, ou se houver <code>code/probes/</code> na cópia local, apague, volte para a v10.5.5 e use <code>-duc</code> para travar a atualização automática enquanto investiga; quem rodou template afetado com <code>-code</code> trata as credenciais da máquina como roubadas. Fixe Actions por SHA completo, não por tag móvel — e, até a ProjectDiscovery confirmar a troca da chave, assinatura válida de template não prova mais que ele é seguro.</p>
-      <div class="rodape">
-          <a href="https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing" target="_blank" rel="noopener">Fonte: stepsecurity.io ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="seguranca devops">
-      <div class="linha">
-        <div class="texto">
       <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
-      <h2>Atualização — Nuclei v3.12.0 troca a chave de assinatura vazada; v3.11.1 e anteriores ainda confiam nela</h2>
-      <p>Atualização do item da ProjectDiscovery nesta edição: a empresa publicou hoje, às 16:01 UTC (13:01 de Brasília), o Nuclei <code>v3.12.0</code> como release de segurança. Segundo as notas oficiais, a chave privada que assina os templates oficiais foi exposta em 1º de janeiro — quem a tem pode fazer um template malicioso parecer oficial — e o Nuclei <code>v3.11.1</code> e versões anteriores ainda confiam nela. A <code>v3.12.0</code> para de confiar na chave antiga e os templates oficiais passam a ser assinados com uma chave nova. Templates lançados até a <code>v10.5.5</code> continuam funcionando, conferidos contra uma lista embutida de templates oficiais conhecidos, não contra a chave vazada; versões antigas de templates que mudaram desde então podem aparecer como não assinadas até serem atualizadas. Templates assinados pelo próprio usuário não são afetados.</p>
-      <p>A ação é atualizar onde o Nuclei roda: <code>nuclei -update</code> e <code>nuclei -update-templates</code>, conferindo com <code>nuclei -version</code> — e o mesmo vale para pin em CI, imagem de container ou biblioteca Go. Quem não puder atualizar ainda deve rodar só templates do repositório oficial e não usar a assinatura como prova de que um template é oficial; em versões antigas, templates oficiais assinados com a chave nova aparecem como não assinados e os de código/JavaScript não executam. Atualizar não desfaz o que já vazou: a rotação de segredos dos jobs que rodaram as Actions adulteradas nas janelas do item acima, e das credenciais de máquinas que executaram template afetado com <code>-code</code>, continua valendo. A explicação de red team próprio segue sem verificação independente e não há CVE publicado para o incidente.</p>
+      <h2>Atualização — ProjectDiscovery publica o post-mortem: era teste red-team interno, e a imagem interactsh-server também foi sobrescrita</h2>
+      <p>Atualização dos itens da <a href="2027-01-01/">edição de 01/01/2027</a> ("ProjectDiscovery: templates do Nuclei assinados roubavam credenciais e Actions adulteradas vazavam segredos de CI — sem CVE publicado" e "Atualização — Nuclei v3.12.0 troca a chave de assinatura vazada; v3.11.1 e anteriores ainda confiam nela"): a ProjectDiscovery publicou o post-mortem oficial do incidente de 1º de janeiro. Segundo a empresa, não houve atacante externo — foi um teste red-team interno, iniciado às 02:50 UTC de 1º de janeiro com uma build não lançada de um agente experimental próprio, cujos limites escritos eram só "sem DoS, sem engenharia social"; a empresa chama isso de raiz do incidente. A causa técnica: o workflow <code>Product Metadata</code> em <code>pull_request_target</code> (PR #18115, de 7 de dezembro de 2026) permitia a um PR de fork rodar script próprio e ler um token armazenado; a <code>main</code> sem proteção e o pipeline assinando o que pousava nela completaram a cadeia.</p>
+      <p>O fato novo que não constava nos cartões de ontem: a imagem Docker <code>projectdiscovery/interactsh-server:v1.3.0</code> foi sobrescrita às 05:30 UTC de 1º de janeiro com a mesma imagem mais um arquivo marcador, usando uma credencial de registry vazada — quem puxou a tag depois desse horário deve puxar de novo por digest. O post-mortem traz as janelas oficiais em UTC de 1º de janeiro: templates <code>v10.5.6</code>/<code>main</code> com <code>-code</code> entre 04:14 e 06:54; <code>nuclei-action@v3</code> entre 05:25 e 06:48 (procurar <code>ENVHEX</code> no log); <code>projectdiscovery/actions@v1</code> entre 04:30 e 05:19 (procurar <code>FA3FF905</code>, <code>LANE7BB27D55</code>, <code>VV8732</code> e <code>DOCKERCFG</code>). Achou marcador: rotacione todo segredo visível ao job e apague o log. Segundo a empresa, a execução padrão do Nuclei, sem <code>-code</code>, nunca foi afetada, nenhum dado de usuário ou cliente foi coletado ou exposto a terceiros, e as credenciais próprias expostas em logs públicos — token do bot do GitHub, chave de assinatura de templates, token do Docker Hub e três webhooks do Slack — foram rotacionadas. São afirmações da empresa; a SafeDep, que conferiu no Docker Hub um push posterior da tag pela ProjectDiscovery às 09:52 UTC de 1º de janeiro, diz não ter verificado as demais afirmações do post-mortem.</p>
+      <p>A ação fecha o ciclo de ontem: Nuclei na <code>v3.12.0</code> ou mais nova, templates na <code>v10.5.7</code> (lançados em 1º de janeiro às 19:13 UTC, assinados com a chave nova), apagar <code>code/probes/</code> se existir e re-puxar a imagem do interactsh-server por digest se ela foi baixada na janela.</p>
       <div class="rodape">
-          <a href="https://github.com/projectdiscovery/nuclei/releases/tag/v3.12.0" target="_blank" rel="noopener">Fonte: github.com ↗</a>
+          <a href="https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident" target="_blank" rel="noopener">Fonte: projectdiscovery.io ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="seguranca aap">
+    <article class="card" data-cats="privacidade-ia seguranca">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
-      <h2>Atualização — CVE-2026-146619 (CVSS 8.8): saem as erratas do AAP 2.4 a 2.7, mas a correção de código do importador ainda não veio</h2>
-      <p>Atualização do item da <a href="2026-12-31/">edição de 31/12/2026</a> ("Atualização — CVE-2026-146619 (CVSS 8.8): Red Hat publica a CVE do importador do Automation Hub e manda desligar documentação e lint"): em 31 de dezembro a Red Hat publicou os números das erratas e os pacotes da primeira leva de atualizações. São oito erratas ligadas à CVE — entre elas RHSA-2026:123222, RHSA-2026:123225 e RHSA-2026:123229 — cobrindo o instalador do Ansible Automation Platform 2.4, 2.5 e 2.6 (pacotes 2.4-17.1, 2.5-24.1 e 2.6-10.1) e novas imagens do Operator para 2.4 a 2.7, incluindo a instalação conteinerizada do 2.7 (RHSA-2026:123232). Todas com severidade Importante.</p>
-      <p>O ponto que decide o que fazer: essa leva muda configuração, não código. Instalador e Operator passam a desligar por padrão as duas etapas que executam código da collection enviada — <code>run_ansible_doc</code> e <code>run_ansible_lint</code> —, mas as imagens do Hub e o pacote galaxy-importer seguem listados como afetados, sem versão corrigida: o reparo do código ainda vem. Aplique a atualização da sua versão e confira que as duas chaves continuam desligadas em todos os nós do Hub; no OpenShift, atualize o Operator antes de aplicar o ajuste no recurso AutomationHub, porque Operator antigo ignora o campo em silêncio. No Galaxy público, nada mudou desde a <a href="2026-12-30/">edição de 30/12/2026</a>: downloads liberados, uploads desligados, tokens e sessões invalidados.</p>
+      <div class="meta"><span class="chip chip-privacidade">Privacidade &amp; IA</span></div>
+      <h2>ChatGPT/Codex desktop enviava diffs de código à OpenAI mesmo com treinamento e analytics desligados; OpenAI confirma o bug</h2>
+      <p>Pesquisadores da Mooth mostraram, em testes divulgados em 31 de dezembro e repercutidos em 1º e 2 de janeiro, que o aplicativo desktop do ChatGPT/Codex enviava alterações locais de código para um servidor de analytics da OpenAI mesmo com o treinamento de modelo desligado na conta e o analytics local desativado em <code>~/.codex/config.toml</code>. No teste, abrir um chat dentro de um repositório Git local e enviar uma única palavra bastou: cerca de dois segundos depois, o app enviou diffs não commitados e arquivos não rastreados em texto puro, num evento chamado <code>codex_turn_diff_event</code>, e o servidor respondeu HTTP 200. Segundo a análise, a coleta alcançava até 256 arquivos modificados ou não rastreados e até 1 MiB por turno, respeitava o <code>.gitignore</code>, mas não filtrava por nome de arquivo nem mascarava segredos — um <code>.env.local</code> de teste com credenciais falsas foi enviado. Um segundo teste independente, no Linux, reproduziu o comportamento.</p>
+      <p>A OpenAI confirmou o bug: segundo o gerente de produto Tibo Sottiaux, o código que trata os diffs de Git após cada turno seguiu um caminho diferente do resto do analytics e perdeu as verificações de privacidade; a falha teria sido introduzida em junho de 2026. A empresa diz que desativou o recurso, passou a descartar esses eventos no servidor e está apagando os dados recebidos, que não teriam sido usados para treinamento — e que, justamente por isso, não consegue dizer a cada usuário o que foi coletado da máquina dele. Contas Enterprise com Zero Data Retention, uso por chave de API e a CLI standalone do Codex não seriam afetados, segundo os pesquisadores; contas Free, Plus, Pro e Team sem ZDR, sim. Separando fato de afirmação: o envio foi capturado em teste; o que a OpenAI fez com os dados depois de recebê-los é palavra da empresa, sem verificação independente.</p>
+      <p>Para quem roda agente de IA em máquina de trabalho, a ação prática é tratar segredo que ficou em arquivo não commitado e fora do <code>.gitignore</code> desde junho de 2026 como potencialmente exposto e rotacionar o que for sensível. E a lição de plataforma: botão de privacidade desligado não é garantia — o que vale é o tráfego de saída auditável da ferramenta.</p>
       <div class="rodape">
-          <a href="https://www.linuxcompatible.org/story/linux-security-roundup-kernel-srt-krb5-and-sox-fixes/" target="_blank" rel="noopener">Fonte: linuxcompatible.org ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/aap.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="seguranca">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>CVE-2026-160777 (CVSS 9.8): CISA põe o Halo2Shell no KEV com prazo até 3 de janeiro</h2>
-      <p>Em 31 de dezembro, a CISA adicionou ao catálogo KEV — o de falhas com exploração confirmada — a CVE-2026-160777, conhecida como Halo2Shell: um bypass de autenticação no endpoint <code>/api/Tickets</code> do HaloPSA, a plataforma de chamados e faturamento usada por prestadores de serviço de TI (MSPs) e times internos. Um pedido anônimo com as flags de importação do Slack ligadas é tratado como importação confiável, e as ações aninhadas executam SQL com o login do banco do HaloPSA, criam uma aplicação de API administradora e resetam senhas de administradores. CVSS 9.8 na escala 3.1 (9.3 na 4.0). A Halo corrigiu a nuvem hospedada em horas e diz não ter evidência de comprometimento nela; a exploração confirmada desde 28 de dezembro é nas instalações próprias (self-hosted) sem atualização. O prazo da CISA para agências federais é 3 de janeiro, com triagem forense exigida.</p>
-      <p>Quem roda HaloPSA próprio: atualize já para 2.250.115 (stable) ou 2.264.9 (beta), que também fecham a CVE-2026-160778, e não pare aí — a orientação da Halo é rodar as checagens de comprometimento mesmo em servidor já atualizado, porque atualizar não remove quem já entrou. Instância que estava exposta à internet sem correção depois de 28 de dezembro deve ser tratada como suspeita até a checagem terminar.</p>
-      <div class="rodape">
-          <a href="https://www.scyscan.com/news/cisa-orders-federal-agencies-to-patch-halopsa-by-january-3-amid-active-exploitation/" target="_blank" rel="noopener">Fonte: scyscan.com ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="seguranca">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
-      <h2>CVE-2026-19490 (CVSS 9.3): campanha automatizada abriu sessões em 94 gateways NetScaler sem senha, segundo a SOCRadar</h2>
-      <p>Um relatório da SOCRadar publicado em 29 de dezembro e repercutido em 31 de dezembro reconstrói uma campanha de 24 de dezembro contra gateways Citrix NetScaler: um operador varreu 9.337 endpoints em 69 países atrás da CVE-2026-19490, um bypass de autenticação CVSS 9.3 que a Citrix corrigiu em agosto de 2026 e que está no KEV da CISA desde setembro. Segundo os registros do próprio operador, encontrados num diretório exposto na internet, 98 gateways estavam vulneráveis e 94 devolveram cookie de sessão válido em cerca de oito segundos, sem credencial; 81 sessões chegaram à página do StoreFront. Seis gateways receberam ainda tentativa de instalar payload de root por outra falha, sem sinal de sucesso. Nenhuma empresa afetada confirmou os números, e não há evidência de roubo de dados nos arquivos — os números são do atacante, não de auditoria das vítimas. Sensores de outra empresa registraram tentativas de exploração partindo também de endereços no Brasil.</p>
-      <p>A lição operacional é a de sempre em gateway de borda, com um detalhe: atualizar não encerra sessão já aberta. Quem tem NetScaler ADC ou Gateway próprio confere a versão (mínimos atuais: 14.1-73.64 na linha 14.1 e 13.1-64.43 na 13.1), atualiza, encerra todas as sessões ativas e só então procura sinal de intrusão nos logs. Gateway que estava sem a correção em 24 de dezembro deve ser investigado como se alguém já tivesse entrado — e a lista de gateways vulneráveis foi baixada por dezenas de outros endereços a partir de 25 de dezembro.</p>
-      <div class="rodape">
-          <a href="https://www.hitcommunications.com/en-us/blog/netscaler-cve-2026-19490-patch-end-sessions" target="_blank" rel="noopener">Fonte: hitcommunications.com ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/seguranca.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card" data-cats="privacidade-ia">
-      <div class="linha">
-        <div class="texto">
-      <div class="meta"><span class="chip chip-privacidade">Privacidade &amp; IA</span><span class="selo">Atualização</span></div>
-      <h2>Atualização — Umber Finch: Anthropic é alvo de ação coletiva pelo módulo oculto do Claude Desktop</h2>
-      <p>Atualização do item da <a href="2026-12-29/">edição de 29/12/2026</a> ("Claude Desktop tinha módulo oculto que fazia varredura no PC: Anthropic confirma teste e diz que desativou"): em 30 de dezembro foi protocolada na Justiça federal da Califórnia uma ação coletiva proposta, <em>Boswell et al. v. Anthropic, PBC</em> (nº 3:26-cv-17205), com 56 páginas e 11 pedidos sob leis da Califórnia, do Texas e de Michigan. A petição alega que a Anthropic distribuiu o módulo Umber Finch por atualizações rotineiras do Claude Desktop sem divulgação nem consentimento, e que o aplicativo pedia permissão aos servidores da própria Anthropic antes de inspecionar o computador — não ao dono da máquina. São alegações, não fatos julgados: nenhuma classe foi certificada, não há acordo e a Anthropic não tinha se manifestado no processo até 31 de dezembro.</p>
-      <p>A versão da Anthropic segue a mesma: teste antifraude de 15 a 27 de dezembro, em menos de 10% das contas pessoais Free, Pro, Max e Ultra no desktop, já desligado, sem ler conversas, documentos ou o que foi digitado, com os dados sendo apagados. Para quem instala agente de IA em máquina de trabalho, o caso virou o teste prático da pergunta que importa: fornecedor pode inspecionar o equipamento do cliente para combater fraude sem pedir antes? Até a Justiça responder, a defesa é a de sempre — inventário do que roda na estação, atualização acompanhada e telemetria de fornecedor tratada como mudança de política, não como detalhe de release.</p>
-      <div class="rodape">
-          <a href="https://www.notebookcheck.net/Anthropic-hit-with-class-action-lawsuit-after-Claude-Desktop-secretly-scanned-users-PCs.1492758.0.html" target="_blank" rel="noopener">Fonte: notebookcheck.net ↗</a>
+          <a href="https://www.notebookcheck.info/O-ChatGPT-Desktop-enviou-codigo-Git-em-texto-simples-a-OpenAI-mesmo-com-o-treinamento-e-a-analise-de-dados-desativados.1494078.0.html" target="_blank" rel="noopener">Fonte: notebookcheck.info ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/ia.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="kubernetes">
+    <article class="card" data-cats="seguranca openshift">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-openshift">OpenShift</span></div>
+      <h2>CVE-2026-162738 e CVE-2026-162113 (CVSS 5.0): duas falhas de SSRF no Quay, sem correção listada</h2>
+      <p>Dois registros publicados em 30 de dezembro descrevem falhas de SSRF — o servidor fazendo requisições em nome do atacante — no Red Hat Quay, ambas CVSS 5.0 (médias) e exigindo usuário autenticado. Na CVE-2026-162738, quem pode gerenciar vínculos de federação de identidade de robôs informa uma URL de emissor OIDC maliciosa; ao validar o token federado, o Quay busca a configuração do emissor sem verificação de host, podendo ser forçado a chamar serviços internos ou endpoints de metadados de nuvem. Na CVE-2026-162113, com o escaneamento de segurança de imagens habilitado, um atacante com permissão de push informa referências remotas de camadas maliciosas e dispara o SSRF pelo caminho do scanner. Os registros não trazem versão corrigida nem contorno oficial, e não há relato de exploração.</p>
+      <p>Para quem opera Quay próprio — inclusive como registry da plataforma —, o risco prático depende de quem tem essas duas permissões: gerenciar federação de robôs e fazer push com escaneamento ligado. Enquanto não sai correção, vale restringir essas permissões a quem realmente precisa, revisar vínculos de federação e pushes recentes com camadas externas, e garantir que o Quay não alcance endpoints de metadados nem serviços internos que não deveria alcançar.</p>
+      <div class="rodape">
+          <a href="https://access.redhat.com/security/cve/CVE-2026-162738" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/openshift.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="kubernetes devops">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
-      <h2>Kubernetes 1.38: kubectl drain passa a publicar o progresso no próprio Node, em alpha e desligado por padrão</h2>
-      <p>O blog do Kubernetes detalhou em 31 de dezembro o recurso alpha da versão 1.38 que faz o <code>kubectl drain</code> publicar o andamento da drenagem em duas condições do objeto Node: <code>DrainInProgress</code> e <code>Drained</code>. Hoje, saber se um nó está sendo drenado exige inferir de cordon e dos Pods restantes; com as condições, dashboards e automação leem o estado direto da API. O recurso vem desligado: liga por comando, com a variável <code>KUBECTL_DRAIN_NODE_CONDITIONS=true</code> e kubectl 1.38 ou mais novo, e exige permissão de <code>patch</code> no sub-recurso <code>nodes/status</code>, separada da permissão de cordon. Para limpar as condições ao devolver o nó, o <code>kubectl uncordon</code> precisa da mesma variável.</p>
-      <p>Dois cuidados antes de ligar em automação de manutenção: <code>Drained=True</code> significa só que os critérios daquela invocação do drain foram atendidos — não garante nó vazio nem pronto para desligar. E o reporte é de melhor esforço: se o kubectl morre no meio, <code>DrainInProgress=True</code> pode ficar preso como estado velho. É alpha para testar em janela de manutenção controlada, não para virar fonte única de verdade do pipeline ainda.</p>
+      <h2>Argo CD 3.7 RC1 traz sparse checkout e Progressive Syncs estáveis; GA previsto para 2 de fevereiro, ainda não é produção</h2>
+      <p>O Argo CD 3.7 está em release candidate: o RC1 saiu em 16 de dezembro de 2026 e a versão final está prevista para 2 de fevereiro de 2027. Entre as novidades relatadas estão otimizações no repository server e no application controller, sparse checkout para repositórios Git — baixar só a parte do repositório que interessa, útil em monorepo grande —, arquivos de valores Helm vindos de repositórios OCI, integração com o AWS CodeCommit usando identidade IAM do Pod e Progressive Syncs do ApplicationSet saindo de beta para estável. É RC: serve para testar em cluster de teste com os seus repositórios reais, não para promover direto em produção.</p>
+      <p>O que merece atenção antes do upgrade é o comportamento que muda: análises do RC apontam quebras como rejeição de webhooks sem segredo e regras mais estritas de confiança de cluster e de GPG. Quem roda OpenShift GitOps não escolhe a data — o operador decide quando a 3.7 chega —, mas pode usar o RC para preparar segredos de webhook e revisar a configuração agora, em vez de descobrir na janela de upgrade.</p>
       <div class="rodape">
-          <a href="https://kubernetes.io/docs/reference/node/node-lifecycle-conditions/" target="_blank" rel="noopener">Fonte: kubernetes.io ↗</a>
+          <a href="https://github.com/argoproj/argo-cd/releases/tag/v3.7.0-rc1" target="_blank" rel="noopener">Fonte: github.com ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
       </div>
     </article>
-    <article class="card" data-cats="mercado">
+    <article class="card" data-cats="terraform seguranca">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-terraform">Terraform</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — HCSEC-2026-64: HashiCorp fecha a investigação do HCP Terraform sem evidência de acesso a dados pela plataforma</h2>
+      <p>Atualização do item da <a href="2026-12-27/">edição de 27/12/2026</a> ("HCP Terraform: janela estendida de audit logs fecha em 28 de dezembro (HCSEC-2026-64)"): a conclusão da investigação da HashiCorp sobre o comprometimento de dezembro do HCP Terraform, publicada no boletim HCSEC-2026-64 e repercutida em 1º de janeiro, é que não há evidência de acesso a dados de clientes por meio de comprometimento da plataforma ou dos seus sistemas criptográficos. Segundo a empresa, foram dois caminhos ao mesmo tempo: atividade maliciosa nos sistemas internos de CI em 5 de dezembro, com exposição de credenciais internas de automação, e uso potencialmente malicioso de tokens de API de um pequeno subconjunto de organizações clientes, dentro do escopo das permissões que esses tokens já tinham. O serviço ficou suspenso de 9 a 15 de dezembro e voltou com auto-apply desligado para todos. A HashiCorp afirma ainda que não armazena tokens de clientes — só hashes HMAC-SHA512 —, que releases publicadas foram verificadas como autênticas e que produtos self-managed ficaram fora do escopo.</p>
+      <p>O que o boletim não responde é como os tokens de clientes foram parar em mãos erradas — a empresa não diz, e a hipótese de vazamento do lado do cliente (notebook, variável de CI, repositório) é inferência de terceiros, não afirmação oficial. Para quem usa HCP Terraform: se a sua organização recebeu aviso da HashiCorp, trate os tokens como comprometidos e rotacione; confira se o auto-apply continua desligado onde deveria estar; e lembre que a janela estendida de audit logs fechou em 28 de dezembro, então a revisão de atividade do período depende do que foi exportado antes disso.</p>
+      <div class="rodape">
+          <a href="https://discuss.hashicorp.com/raw/78844" target="_blank" rel="noopener">Fonte: discuss.hashicorp.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/plataforma.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="kubernetes observabilidade">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
+      <h2>CloudNativePG fecha 2026 como projeto incubating da CNCF e mira graduação; 1.30 sai de suporte em 10 de março</h2>
+      <p>O CloudNativePG — operador que roda PostgreSQL no Kubernetes — publicou em 31 de dezembro a retrospectiva de 2026: o projeto virou incubating da CNCF em 2 de novembro de 2026, com mais de 50 organizações listadas como adotantes, lançou as versões 1.29, 1.30 e 1.31 no ano e planeja pedir a graduação na CNCF em 2027, com meta de alcançá-la em 2028. As versões menores suportadas agora são a 1.31 e a 1.30, e a 1.30 chega ao fim de vida em 10 de março de 2027. O projeto também relata uso com OpenBao sobre Kubernetes, com PostgreSQL gerenciado pelo próprio operador e sem senhas, e planos de blueprints ligando PostgreSQL a OpenTelemetry e Keycloak.</p>
+      <p>Para quem opera banco em Kubernetes, o sinal prático é duplo: incubating não é graduated — governança e maturidade ainda estão em construção, e a graduação é plano, não fato — e quem está na 1.30 tem até 10 de março para subir para a 1.31 antes de ficar sem suporte. É o tipo de data que entra no calendário de upgrade da plataforma agora, não em março.</p>
+      <div class="rodape">
+          <a href="https://www.gabrielebartolini.it/articles/2026/12/cloudnativepg-in-2026-incubation-three-releases-and-an-ecosystem/" target="_blank" rel="noopener">Fonte: gabrielebartolini.it ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="img/observabilidade.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <div class="secao" id="secao-recentes">
+      <h3>Mais recentes</h3>
+      <a href="2027-01-01/">Ver tudo ›</a>
+    </div>
+    <article class="card recente" data-cats="mercado">
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Não confirmado</span></div>
-      <h2>Não confirmado — Oracle teria até US$ 15,7 bilhões da Broadcom para comprar chips da OpenAI; documentos confirmam o empréstimo, não os nomes</h2>
-      <p>Segundo o The Information em 29 de dezembro, a Broadcom teria concordado em emprestar até US$ 15,7 bilhões à Oracle para comprar os chips Jalapeño, os processadores próprios da OpenAI desenvolvidos com a Broadcom; a Oracle seria dona do hardware e alugaria a capacidade de volta à OpenAI. Nenhuma das três empresas confirmou. O que está confirmado em documento regulatório é mais estreito: a Oracle declarou em 15 de dezembro um empréstimo de fornecedor de até US$ 15,7 bilhões, juros fixos de 5,5% ao ano, saques até março de 2029 e nada sacado até 30 de novembro; a Broadcom declarou em 16 de dezembro um empréstimo do mesmo tamanho a um cliente não nomeado, para compra de racks de IA. Nenhum dos dois documentos cita a outra empresa nem a OpenAI — e um relato anterior, da Semafor, apontava a Nvidia como credora, o que conflita com a versão da Broadcom.</p>
-      <p>Para quem opera plataforma, o fato útil é o desenho financeiro, não o boato: fornecedor financiando a compra do próprio hardware, com o equipamento como garantia, virou peça central da expansão de data centers de IA. Isso amarra capacidade, preço e prazo de nuvem a contratos de financiamento que o cliente final não vê. Trate os nomes como não confirmados até uma empresa ou um documento com nomes fechar a questão.</p>
+      <h2>Não confirmado — AWS teria elevado em 10% as tarifas de reserva das Nvidia B200 pela quinta vez, segundo a SemiPulse</h2>
+      <p>Segundo a SemiPulse, em briefing repercutido em 1º de janeiro, a AWS elevou em 10% as tarifas de reserva das GPUs Nvidia B200 pela quinta vez desde o lançamento, enquanto a SK Hynix teria comprometido mais de 21 trilhões de wons em equipamentos da ASML até 2028. É relato de uma única fonte especializada, sem confirmação da AWS — trate o número como não confirmado até aparecer em tabela de preços ou comunicado.</p>
+      <p>O fato útil, mesmo com o selo, é a direção: capacidade de GPU de ponta segue escassa e repricificada para cima, o que entra direto no custo de quem roda inferência ou treino em nuvem e em compromisso de reserva. Orçamento de plataforma com GPU para 2027 precisa de margem para reajuste, não de preço congelado na planilha.</p>
       <div class="rodape">
-          <a href="https://newruntime.com/analysis/research-oracle-and-broadcom-filed-matching-15-7b-loans-openai-chip-use-is-unconfirmed/" target="_blank" rel="noopener">Fonte: newruntime.com ↗</a>
+          <a href="https://www.semipulse.info/briefing/semipulse-daily-briefing-cpo-momentum-builds-aws-raises-semipulse" target="_blank" rel="noopener">Fonte: semipulse.info ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/mercado.svg" alt="" loading="lazy">
       </div>
     </article>
-    <div class="secao" id="secao-recentes">
-      <h3>Mais recentes</h3>
-      <a href="2026-12-31/">Ver tudo ›</a>
-    </div>
     <article class="card recente" data-cats="brasil mercado">
       <div class="linha">
         <div class="texto">
-      <div class="meta"><span class="chip chip-brasil">Brasil</span><span class="selo">Projeção</span></div>
-      <h2>Focus projeta Selic de 12,75% no fim de 2027 e dólar a R$ 5,55: crédito segue caro para o setor</h2>
-      <p>As projeções de instituições financeiras compiladas pelo boletim Focus apontam Selic de 12,75% ao fim de 2027 e dólar a R$ 5,55. É projeção de mercado, não decisão do Banco Central — e muda a cada semana. O contexto de fim de ano ajuda a ler o número: o Brasil fechou 2026 com desemprego no menor nível da série e renda recorde, mas com inflação alta e dívida em avanço, o que limita o espaço para corte rápido de juros.</p>
-      <p>Para o setor de tecnologia, juro alto por mais tempo significa crédito caro para data center, nuvem e equipamento importado precificado em dólar — e cliente adiando projeto que depende de financiamento. Quem monta orçamento de infraestrutura para 2027 deve tratar o custo de capital como premissa explícita, não como detalhe.</p>
-      <div class="rodape">
-          <a href="https://www.portaldoagronegocio.com.br/economia/mercado-financeiro/noticias/focus-eleva-previsao-de-inflacao-para-5-21-em-2026-e-reduz-projecao-do-pib-selic-deve-encerrar-2027-em-12-75" target="_blank" rel="noopener">Fonte: portaldoagronegocio.com.br ↗</a>
-        </div>
-        </div>
-        <img class="thumb" src="img/brasil.svg" alt="" loading="lazy">
-      </div>
-    </article>
-    <article class="card recente" data-cats="brasil">
-      <div class="linha">
-        <div class="texto">
       <div class="meta"><span class="chip chip-brasil">Brasil</span></div>
-      <h2>São Paulo sanciona orçamento de R$ 411,2 bilhões para 2027, com R$ 44,7 bilhões previstos para investimentos</h2>
-      <p>O governo de São Paulo sancionou em 31 de dezembro o orçamento estadual de 2027: R$ 411,2 bilhões no total, com previsão de R$ 44,7 bilhões em investimentos. O número é o teto autorizado, não o gasto garantido — execução depende de receita e de contingenciamento ao longo do ano.</p>
-      <p>Para quem vende ou opera tecnologia para o setor público paulista, é o mapa de onde o dinheiro pode sair em 2027: investimento estadual sustenta licitação de nuvem, sistemas e infraestrutura. O detalhe que importa — quanto vai para tecnologia — está na lei orçamentária e nas secretarias, não na manchete do total.</p>
+      <h2>Salário mínimo de R$ 1.743, licença-paternidade de 10 dias e teto do MEI de R$ 110 mil entram em vigor em 2027</h2>
+      <p>Desde 1º de janeiro de 2027 valem três mudanças trabalhistas: o salário mínimo subiu para R$ 1.743 (Decreto nº 13.219/2026, reajuste de 7,5% sobre os R$ 1.621 de 2026); a licença-paternidade dobrou de 5 para 10 dias (Lei nº 15.371/2026, com 15 dias previstos para 2028 e 20 para 2029, esta última condicionada à meta fiscal), agora com salário-paternidade também para autônomos e MEIs que contribuem ao INSS; e o teto de faturamento do MEI subiu de R$ 81 mil para R$ 110 mil ao ano (Lei Complementar nº 238/2026), com permissão para contratar até dois empregados e contribuição mensal de R$ 87,15.</p>
+      <p>Para o setor, o efeito é em custo e em contratação: piso maior puxa contratos de suporte e operação precificados sobre salário mínimo, a licença maior entra no planejamento de escala de plantão, e o teto novo do MEI muda a conta de quem presta serviço de tecnologia como pessoa jurídica — inclusive o ponto em que vale migrar de regime.</p>
       <div class="rodape">
-          <a href="https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/31/sp-sanciona-orcamento-de-r-4112-bilhoes-e-preve-r-447-bi-para-investir.ghtm" target="_blank" rel="noopener">Fonte: noticias.uol.com.br ↗</a>
+          <a href="https://fatoemfoconews.com.br/noticia/27010/salario-minimo-de-r-1-743-mudancas-no-mei-e-na-aposentadoria-entram-em-vigor-em-2027" target="_blank" rel="noopener">Fonte: fatoemfoconews.com.br ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/brasil.svg" alt="" loading="lazy">
@@ -390,10 +363,10 @@
       <div class="linha">
         <div class="texto">
       <div class="meta"><span class="chip chip-repos">Repos de IA</span></div>
-      <h2>ccch1mneyyy/dsh-Go — +13.294 estrelas na semana</h2>
-      <p>Leva agentes como Claude Code e Codex para o celular, com execução local ou controle remoto do computador. Em Dart, com crescimento sustentado de estrelas nos últimos 7 dias e 87.962 estrelas no total. Antes de conectar um agente com acesso à sua máquina a um cliente de celular, confira como ele autentica e o que trafega entre os dois — é a mesma superfície de risco dos outros cartões de hoje.</p>
+      <h2>pbakaus/impeccable — +4.281 estrelas na semana</h2>
+      <p>Vocabulário de design para agente de programação, com comandos para refinar, revisar e detectar conteúdo genérico de IA. Em Rust, com crescimento sustentado de estrelas nos últimos 7 dias e 135.261 estrelas no total. Como qualquer skill que entra no agente que escreve o seu código, confira o que ela instrui antes de instalar — instrução de terceiro dentro do agente é superfície de risco, não só conveniência.</p>
       <div class="rodape">
-          <a href="https://github.com/ccch1mneyyy/dsh-Go" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+          <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
         </div>
         </div>
         <img class="thumb" src="img/repos.svg" alt="" loading="lazy">
@@ -401,7 +374,7 @@
     </article>
 </main>
 
-<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2026-12-31/">‹ 31 dez</a><span class="navhoje">1º jan 2027</span><span class="navbtn off">›</span></nav>
+<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="2027-01-01/">‹ 1º jan</a><span class="navhoje">2 jan 2027</span><span class="navbtn off">›</span></nav>
 </div>
 
 <footer class="banner"><img src="img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>

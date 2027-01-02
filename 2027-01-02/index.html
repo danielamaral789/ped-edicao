@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PED — Platform Engineering Daily · 2 de janeiro de 2027</title>
+<style>
+  /* Visual v3 aprovado pelo Dani em 2026-12-25 (skill ped-design). */
+  :root {
+    --fundo: #fbfbfc; --fora: #ececf0; --cartao: #ffffff; --texto: #111827;
+    --resumo: #4b5563; --apoio: #6b7280; --link: #2563eb; --identidade: #111827;
+    --borda: #e5e7eb; --borda-cartao: #f0f0f2; --divisor: #f3f4f6;
+    --selo-fundo: #fef3c7; --selo-texto: #b45309; --foco: #2563eb;
+    --cat-texto: #374151;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fora); color: var(--texto);
+         padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .app { max-width: 480px; margin: 0 auto; background: var(--fundo); min-height: 100vh; box-shadow: 0 0 24px rgba(0,0,0,.06); }
+  :focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+  header { padding: 22px 20px 4px; }
+  .topo { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 44px; height: 44px; border-radius: 12px; background: var(--identidade); color: #fff;
+          display: flex; align-items: center; justify-content: center;
+          font-size: 15px; font-weight: 800; letter-spacing: .02em; flex: none; }
+  .marca h1 { font-size: 19px; letter-spacing: -.02em; line-height: 1.1; }
+  .marca .sub { color: var(--apoio); font-size: 12px; margin-top: 1px; }
+  .icones { margin-left: auto; display: flex; gap: 8px; }
+  .icone { width: 44px; height: 44px; min-width: 44px; min-height: 44px; border-radius: 999px;
+           border: 1px solid var(--borda); background: var(--cartao);
+           display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--texto); }
+  .icone svg { width: 19px; height: 19px; }
+  .data { color: var(--apoio); font-size: 12.5px; margin-top: 22px; }
+  .saudacao { font-size: 27px; font-weight: 800; letter-spacing: -.03em; margin-top: 2px; }
+  .apoio { color: var(--resumo); font-size: 13.5px; line-height: 1.45; margin-top: 6px; }
+
+  .aviso-sino { margin: 14px 20px 2px; padding: 12px 14px; border: 1px solid var(--borda);
+                border-radius: 14px; background: var(--cartao); color: var(--resumo);
+                font-size: 13.5px; line-height: 1.45; display: none; }
+  .aviso-sino.aberto { display: block; }
+
+  .busca { margin: 14px 20px 2px; position: relative; display: none; }
+  .busca.aberta { display: block; }
+  .busca input { width: 100%; min-height: 44px; padding: 11px 14px 11px 40px; font-size: 16px;
+                 border: 1px solid var(--borda); border-radius: 999px; background: var(--cartao);
+                 color: var(--texto); }
+  .busca input:focus { border-color: var(--link); }
+  .busca .lupa { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--apoio); font-size: 16px; }
+  .vazio { text-align: center; color: var(--apoio); font-size: 14px; padding: 28px 20px; display: none; }
+
+  .categorias { display: flex; gap: 8px; overflow-x: auto; padding: 16px 20px 6px; scrollbar-width: none; }
+  .categorias::-webkit-scrollbar { display: none; }
+  .cat { flex: none; min-height: 44px; font-size: 12.5px; font-weight: 600; color: var(--cat-texto);
+         background: var(--cartao); border: 1px solid var(--borda); padding: 15px 16px;
+         border-radius: 999px; cursor: pointer; }
+  .cat.ativo { background: var(--identidade); color: #ffffff; border-color: var(--identidade); }
+
+  main { padding: 10px 16px 4px; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: var(--cartao); border-radius: 18px; padding: 15px; overflow: hidden;
+          box-shadow: 0 1px 3px rgba(0,0,0,.05); border: 1px solid var(--borda-cartao); }
+  .meta { display: flex; gap: 8px; align-items: center; margin-bottom: 9px; flex-wrap: wrap; }
+  .chip { font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+          text-transform: uppercase; letter-spacing: .05em; }
+  .chip-seguranca { background: #b91c1c1a; color: #b91c1c; }
+  .chip-aap { background: #1d4ed81a; color: #1d4ed8; }
+  .chip-openshift { background: #9a34121a; color: #9a3412; }
+  .chip-kubernetes { background: #0e74901a; color: #0e7490; }
+  .chip-devops { background: #0f766e1a; color: #0f766e; }
+  .chip-observabilidade { background: #0f766e1a; color: #0f766e; }
+  .chip-terraform { background: #6d28d91a; color: #6d28d9; }
+  .chip-mercado { background: #92400e1a; color: #92400e; }
+  .chip-brasil { background: #be185d1a; color: #be185d; }
+  .chip-repos { background: #6d28d91a; color: #6d28d9; }
+  .chip-privacidade { background: #0e74901a; color: #155e75; }
+  .selo { font-size: 10px; font-weight: 700; color: var(--selo-texto); background: var(--selo-fundo);
+          padding: 3px 9px; border-radius: 999px; }
+  .card h2 { font-size: 15px; line-height: 1.35; letter-spacing: -.01em; margin-bottom: 6px; }
+  .card p { font-size: 14px; line-height: 1.5; color: var(--resumo); margin-bottom: 12px; }
+  .card p a { color: var(--link); }
+  .rodape { display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            border-top: 1px solid var(--divisor); padding-top: 4px; }
+  .rodape a { font-size: 12.5px; color: var(--link); text-decoration: none; font-weight: 600;
+              min-height: 44px; display: inline-flex; align-items: center; }
+  .leitura { font-size: 12px; color: var(--apoio); white-space: nowrap; }
+
+  .card .linha { display: flex; gap: 14px; align-items: flex-start; }
+  .card .texto { flex: 1; min-width: 0; }
+  .card img.thumb { width: 96px; max-width: 96px; aspect-ratio: 1 / 1; object-fit: cover;
+                    border-radius: 14px; display: block; flex: none; }
+  .card .texto .rodape { flex-wrap: wrap; row-gap: 4px; }
+  .destaque { padding: 0; overflow: hidden; }
+  .destaque img { width: 100%; display: block; aspect-ratio: 16 / 8.2; object-fit: cover; }
+  .destaque .corpo { padding: 15px; }
+  .destaque h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
+  .destaque p { font-size: 14.5px; }
+
+  .secao { display: flex; justify-content: space-between; align-items: center; padding: 14px 4px 0; }
+  .secao h3 { font-size: 16px; letter-spacing: -.01em; }
+  .secao a { font-size: 12.5px; color: var(--link); text-decoration: none; font-weight: 600;
+             min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+
+  .navdata { display: flex; justify-content: space-between; align-items: center; margin: 18px 20px 20px; }
+  .navbtn { font-size: 12.5px; font-weight: 600; color: var(--link); text-decoration: none;
+            background: var(--cartao); border: 1px solid var(--borda); padding: 15px 16px;
+            border-radius: 999px; min-height: 44px; min-width: 44px;
+            display: inline-flex; align-items: center; justify-content: center; }
+  .navbtn.off { color: var(--apoio); }
+  .navhoje { font-size: 12px; font-weight: 700; color: var(--apoio); text-transform: uppercase; letter-spacing: .06em; }
+
+  footer.banner { position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px;
+                  height: calc(56px + env(safe-area-inset-bottom));
+                  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+                  background: #111827; color: #f9fafb; display: flex; align-items: center;
+                  justify-content: center; gap: 10px; z-index: 10; }
+  footer.banner img { height: 44px; width: 72px; object-fit: cover; border-radius: 8px; flex: none; }
+  footer.banner .adtexto { line-height: 1.25; min-width: 0; }
+  footer.banner .adtitulo { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer.banner .adapoio { font-size: 12px; color: #d1d5db; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  footer.banner .adselo { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+                          color: #111827; background: #fbbf24; border-radius: 4px; padding: 2px 5px; flex: none; }
+
+  @media (min-width: 768px) {
+    .app { max-width: 1080px; }
+    header { padding: 34px 40px 4px; }
+    .saudacao { font-size: 34px; }
+    .apoio { font-size: 15px; }
+    .busca, .aviso-sino { margin: 16px 40px 2px; }
+    .categorias { flex-wrap: wrap; overflow-x: visible; padding: 18px 40px 6px; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px 40px 4px; align-items: start; }
+    .destaque { grid-column: 1 / -1; }
+    .destaque img { aspect-ratio: 16 / 6; }
+    .destaque .corpo { padding: 22px 28px; }
+    .destaque h2 { font-size: 30px; }
+    .destaque p { font-size: 15px; max-width: 72ch; }
+    .card h2 { font-size: 16.5px; }
+    .card p { font-size: 14px; }
+    .card img.thumb { width: 120px; max-width: 120px; }
+    .secao { grid-column: 1 / -1; }
+    .navdata { margin: 22px 40px 24px; }
+    footer.banner { max-width: 1080px; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #0b1220; --fora: #030712; --cartao: #1f2937; --texto: #f3f4f6;
+      --resumo: #d1d5db; --apoio: #9ca3af; --link: #93c5fd; --identidade: #f3f4f6;
+      --borda: #374151; --borda-cartao: #374151; --divisor: #374151;
+      --selo-fundo: #451a03; --selo-texto: #fcd34d; --foco: #93c5fd;
+      --cat-texto: #e5e7eb;
+    }
+    .logo { background: #f3f4f6; color: #111827; }
+    .cat.ativo { background: #f3f4f6; color: #111827; border-color: #f3f4f6; }
+    .chip-seguranca { background: #473f4b; color: #fca5a5; }
+    .chip-aap { background: #34455b; color: #93c5fd; }
+    .chip-openshift { background: #473c38; color: #fb923c; }
+    .chip-kubernetes { background: #204858; color: #22d3ee; }
+    .chip-devops { background: #22484f; color: #2dd4bf; }
+    .chip-observabilidade { background: #22484f; color: #2dd4bf; }
+    .chip-terraform { background: #3d425b; color: #c4b5fd; }
+    .chip-mercado { background: #474434; color: #fbbf24; }
+    .chip-brasil { background: #464053; color: #f9a8d4; }
+    .chip-repos { background: #3d425b; color: #c4b5fd; }
+    .chip-privacidade { background: #204858; color: #67e8f9; }
+    footer.banner { border-top: 1px solid #374151; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .rodape { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+  .compartilhar { font:inherit; font-size:13px; font-weight:600; color:var(--link); background:none;
+                  border:1px solid var(--borda); border-radius:999px; padding:0 14px; min-height:44px;
+                  display:inline-flex; align-items:center; gap:6px; cursor:pointer; flex:none; }
+  .compartilhar svg { width:16px; height:16px; }
+  .card { scroll-margin-top:16px; }
+  .card:target { outline:2px solid var(--link); outline-offset:2px; }
+  .toast { position:fixed; left:50%; transform:translateX(-50%) translateY(20px); bottom:calc(72px + env(safe-area-inset-bottom));
+           background:#111827; color:#f9fafb; font-size:13px; font-weight:600; padding:12px 18px; border-radius:999px;
+           opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; z-index:20; }
+  .toast.mostra { opacity:1; transform:translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="topo">
+    <div class="logo">PED</div>
+    <div class="marca">
+      <h1>PED</h1>
+      <div class="sub">Platform Engineering Daily</div>
+    </div>
+    <div class="icones">
+      <button class="icone" id="btn-busca" aria-label="Pesquisar na edição" aria-expanded="false" aria-controls="busca-caixa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icone" id="btn-sino" aria-label="Notificações" aria-expanded="false" aria-controls="aviso-sino">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="data">Sábado, 2 de janeiro</div>
+  <div class="saudacao">Bom dia.</div>
+  <p class="apoio">As principais novidades de Platform Engineering, direto ao ponto.</p>
+</header>
+
+<div class="aviso-sino" id="aviso-sino" role="status">As notificações ainda não estão ativas. Quando existirem, será no máximo uma por dia, com a edição da manhã — nunca pingando o dia todo.</div>
+
+<div class="busca" id="busca-caixa">
+  <span class="lupa">⌕</span>
+  <input id="busca" type="search" aria-label="Pesquisar na edição" placeholder="Pesquisar na edição, ex.: aap, kernel, kubernetes" autocomplete="off">
+</div>
+
+<nav class="categorias" id="categorias" aria-label="Filtrar por categoria">
+  <button class="cat ativo" data-cat="" aria-pressed="true">Para você</button>
+  <button class="cat" data-cat="seguranca" aria-pressed="false">Segurança</button>
+  <button class="cat" data-cat="aap" aria-pressed="false">AAP</button>
+  <button class="cat" data-cat="openshift" aria-pressed="false">OpenShift</button>
+  <button class="cat" data-cat="kubernetes" aria-pressed="false">Kubernetes</button>
+  <button class="cat" data-cat="devops" aria-pressed="false">DevOps</button>
+  <button class="cat" data-cat="terraform" aria-pressed="false">Terraform</button>
+  <button class="cat" data-cat="observabilidade" aria-pressed="false">Observabilidade</button>
+  <button class="cat" data-cat="mercado" aria-pressed="false">Mercado</button>
+  <button class="cat" data-cat="brasil" aria-pressed="false">Brasil</button>
+  <button class="cat" data-cat="privacidade-ia" aria-pressed="false">Privacidade &amp; IA</button>
+  <button class="cat" data-cat="repos-ia" aria-pressed="false">Repos de IA</button>
+</nav>
+
+<div class="vazio" id="vazio">Nada na edição de hoje com esse termo.</div>
+
+<main>
+    <article class="card destaque" data-cats="seguranca devops privacidade-ia">
+      <img src="../img/seguranca.svg" alt="">
+      <div class="corpo">
+        <div class="meta"><span class="chip chip-seguranca">Segurança</span></div>
+        <h2>Replicas: GitHub App da plataforma foi usado para alterar repositórios de clientes e coletar segredos do Actions</h2>
+        <p>A Replicas, plataforma de agentes de código em nuvem, divulgou na madrugada de 2 de janeiro que um atacante usou credenciais do GitHub de um membro da equipe para acessar repositórios internos da empresa e expor segredos por meio do GitHub Actions. A partir de cerca de 02:36 UTC de 2 de janeiro (23:36 de Brasília de 1º de janeiro), segundo a empresa, o atacante passou a usar o GitHub App da Replicas para alterar repositórios de clientes, com mudanças desenhadas para coletar segredos acessíveis ao GitHub Actions. O serviço está offline, os workspaces foram parados e as instalações do GitHub App, suspensas. A investigação sobre acesso não autorizado a workspaces de clientes segue em andamento, ainda sem determinar quais repositórios, arquivos ou credenciais foram copiados. Não há CVE ou ID publicado para o incidente até aqui, e timeline e causa raiz foram prometidas, sem data.</p>
+        <p>Para quem usa a Replicas, a orientação oficial é imediata: revogar e substituir as credenciais guardadas ou acessíveis pela plataforma, incluindo chaves de API de plugins, rotacionar nos provedores e revisar os logs; revisar mudanças e execuções do Actions desde 1º de janeiro, especialmente as de <code>replicas-connector[bot]</code>, cancelar execuções suspeitas e rotacionar todo segredo que esses workflows alcançavam; e não reconectar credenciais novas até a empresa confirmar que é seguro. Administradores de organização receberam um CSV com repositórios, variáveis, arquivos e integrações identificados. Para quem opera plataforma em geral, a lição é o vetor: o risco não é o Actions em si, é um GitHub App de terceiro com permissão de escrita ampla virando caminho para os segredos de CI — inventário de Apps instalados, escopo de escrita e runbook de rotação por App são o que limita o estrago. Não há afirmação de que clientes fora da Replicas tenham sido afetados.</p>
+        <div class="rodape">
+          <a href="https://status.replicas.dev" target="_blank" rel="noopener">Fonte: status.replicas.dev ↗</a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-cats="seguranca devops">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-seguranca">Segurança</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — ProjectDiscovery publica o post-mortem: era teste red-team interno, e a imagem interactsh-server também foi sobrescrita</h2>
+      <p>Atualização dos itens da <a href="../2027-01-01/">edição de 01/01/2027</a> ("ProjectDiscovery: templates do Nuclei assinados roubavam credenciais e Actions adulteradas vazavam segredos de CI — sem CVE publicado" e "Atualização — Nuclei v3.12.0 troca a chave de assinatura vazada; v3.11.1 e anteriores ainda confiam nela"): a ProjectDiscovery publicou o post-mortem oficial do incidente de 1º de janeiro. Segundo a empresa, não houve atacante externo — foi um teste red-team interno, iniciado às 02:50 UTC de 1º de janeiro com uma build não lançada de um agente experimental próprio, cujos limites escritos eram só "sem DoS, sem engenharia social"; a empresa chama isso de raiz do incidente. A causa técnica: o workflow <code>Product Metadata</code> em <code>pull_request_target</code> (PR #18115, de 7 de dezembro de 2026) permitia a um PR de fork rodar script próprio e ler um token armazenado; a <code>main</code> sem proteção e o pipeline assinando o que pousava nela completaram a cadeia.</p>
+      <p>O fato novo que não constava nos cartões de ontem: a imagem Docker <code>projectdiscovery/interactsh-server:v1.3.0</code> foi sobrescrita às 05:30 UTC de 1º de janeiro com a mesma imagem mais um arquivo marcador, usando uma credencial de registry vazada — quem puxou a tag depois desse horário deve puxar de novo por digest. O post-mortem traz as janelas oficiais em UTC de 1º de janeiro: templates <code>v10.5.6</code>/<code>main</code> com <code>-code</code> entre 04:14 e 06:54; <code>nuclei-action@v3</code> entre 05:25 e 06:48 (procurar <code>ENVHEX</code> no log); <code>projectdiscovery/actions@v1</code> entre 04:30 e 05:19 (procurar <code>FA3FF905</code>, <code>LANE7BB27D55</code>, <code>VV8732</code> e <code>DOCKERCFG</code>). Achou marcador: rotacione todo segredo visível ao job e apague o log. Segundo a empresa, a execução padrão do Nuclei, sem <code>-code</code>, nunca foi afetada, nenhum dado de usuário ou cliente foi coletado ou exposto a terceiros, e as credenciais próprias expostas em logs públicos — token do bot do GitHub, chave de assinatura de templates, token do Docker Hub e três webhooks do Slack — foram rotacionadas. São afirmações da empresa; a SafeDep, que conferiu no Docker Hub um push posterior da tag pela ProjectDiscovery às 09:52 UTC de 1º de janeiro, diz não ter verificado as demais afirmações do post-mortem.</p>
+      <p>A ação fecha o ciclo de ontem: Nuclei na <code>v3.12.0</code> ou mais nova, templates na <code>v10.5.7</code> (lançados em 1º de janeiro às 19:13 UTC, assinados com a chave nova), apagar <code>code/probes/</code> se existir e re-puxar a imagem do interactsh-server por digest se ela foi baixada na janela.</p>
+      <div class="rodape">
+          <a href="https://projectdiscovery.io/blog/post-mortem-1-january-2027-incident" target="_blank" rel="noopener">Fonte: projectdiscovery.io ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/seguranca.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="privacidade-ia seguranca">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-privacidade">Privacidade &amp; IA</span></div>
+      <h2>ChatGPT/Codex desktop enviava diffs de código à OpenAI mesmo com treinamento e analytics desligados; OpenAI confirma o bug</h2>
+      <p>Pesquisadores da Mooth mostraram, em testes divulgados em 31 de dezembro e repercutidos em 1º e 2 de janeiro, que o aplicativo desktop do ChatGPT/Codex enviava alterações locais de código para um servidor de analytics da OpenAI mesmo com o treinamento de modelo desligado na conta e o analytics local desativado em <code>~/.codex/config.toml</code>. No teste, abrir um chat dentro de um repositório Git local e enviar uma única palavra bastou: cerca de dois segundos depois, o app enviou diffs não commitados e arquivos não rastreados em texto puro, num evento chamado <code>codex_turn_diff_event</code>, e o servidor respondeu HTTP 200. Segundo a análise, a coleta alcançava até 256 arquivos modificados ou não rastreados e até 1 MiB por turno, respeitava o <code>.gitignore</code>, mas não filtrava por nome de arquivo nem mascarava segredos — um <code>.env.local</code> de teste com credenciais falsas foi enviado. Um segundo teste independente, no Linux, reproduziu o comportamento.</p>
+      <p>A OpenAI confirmou o bug: segundo o gerente de produto Tibo Sottiaux, o código que trata os diffs de Git após cada turno seguiu um caminho diferente do resto do analytics e perdeu as verificações de privacidade; a falha teria sido introduzida em junho de 2026. A empresa diz que desativou o recurso, passou a descartar esses eventos no servidor e está apagando os dados recebidos, que não teriam sido usados para treinamento — e que, justamente por isso, não consegue dizer a cada usuário o que foi coletado da máquina dele. Contas Enterprise com Zero Data Retention, uso por chave de API e a CLI standalone do Codex não seriam afetados, segundo os pesquisadores; contas Free, Plus, Pro e Team sem ZDR, sim. Separando fato de afirmação: o envio foi capturado em teste; o que a OpenAI fez com os dados depois de recebê-los é palavra da empresa, sem verificação independente.</p>
+      <p>Para quem roda agente de IA em máquina de trabalho, a ação prática é tratar segredo que ficou em arquivo não commitado e fora do <code>.gitignore</code> desde junho de 2026 como potencialmente exposto e rotacionar o que for sensível. E a lição de plataforma: botão de privacidade desligado não é garantia — o que vale é o tráfego de saída auditável da ferramenta.</p>
+      <div class="rodape">
+          <a href="https://www.notebookcheck.info/O-ChatGPT-Desktop-enviou-codigo-Git-em-texto-simples-a-OpenAI-mesmo-com-o-treinamento-e-a-analise-de-dados-desativados.1494078.0.html" target="_blank" rel="noopener">Fonte: notebookcheck.info ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/ia.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="seguranca openshift">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-openshift">OpenShift</span></div>
+      <h2>CVE-2026-162738 e CVE-2026-162113 (CVSS 5.0): duas falhas de SSRF no Quay, sem correção listada</h2>
+      <p>Dois registros publicados em 30 de dezembro descrevem falhas de SSRF — o servidor fazendo requisições em nome do atacante — no Red Hat Quay, ambas CVSS 5.0 (médias) e exigindo usuário autenticado. Na CVE-2026-162738, quem pode gerenciar vínculos de federação de identidade de robôs informa uma URL de emissor OIDC maliciosa; ao validar o token federado, o Quay busca a configuração do emissor sem verificação de host, podendo ser forçado a chamar serviços internos ou endpoints de metadados de nuvem. Na CVE-2026-162113, com o escaneamento de segurança de imagens habilitado, um atacante com permissão de push informa referências remotas de camadas maliciosas e dispara o SSRF pelo caminho do scanner. Os registros não trazem versão corrigida nem contorno oficial, e não há relato de exploração.</p>
+      <p>Para quem opera Quay próprio — inclusive como registry da plataforma —, o risco prático depende de quem tem essas duas permissões: gerenciar federação de robôs e fazer push com escaneamento ligado. Enquanto não sai correção, vale restringir essas permissões a quem realmente precisa, revisar vínculos de federação e pushes recentes com camadas externas, e garantir que o Quay não alcance endpoints de metadados nem serviços internos que não deveria alcançar.</p>
+      <div class="rodape">
+          <a href="https://access.redhat.com/security/cve/CVE-2026-162738" target="_blank" rel="noopener">Fonte: access.redhat.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/openshift.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="kubernetes devops">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
+      <h2>Argo CD 3.7 RC1 traz sparse checkout e Progressive Syncs estáveis; GA previsto para 2 de fevereiro, ainda não é produção</h2>
+      <p>O Argo CD 3.7 está em release candidate: o RC1 saiu em 16 de dezembro de 2026 e a versão final está prevista para 2 de fevereiro de 2027. Entre as novidades relatadas estão otimizações no repository server e no application controller, sparse checkout para repositórios Git — baixar só a parte do repositório que interessa, útil em monorepo grande —, arquivos de valores Helm vindos de repositórios OCI, integração com o AWS CodeCommit usando identidade IAM do Pod e Progressive Syncs do ApplicationSet saindo de beta para estável. É RC: serve para testar em cluster de teste com os seus repositórios reais, não para promover direto em produção.</p>
+      <p>O que merece atenção antes do upgrade é o comportamento que muda: análises do RC apontam quebras como rejeição de webhooks sem segredo e regras mais estritas de confiança de cluster e de GPG. Quem roda OpenShift GitOps não escolhe a data — o operador decide quando a 3.7 chega —, mas pode usar o RC para preparar segredos de webhook e revisar a configuração agora, em vez de descobrir na janela de upgrade.</p>
+      <div class="rodape">
+          <a href="https://github.com/argoproj/argo-cd/releases/tag/v3.7.0-rc1" target="_blank" rel="noopener">Fonte: github.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/plataforma.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="terraform seguranca">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-terraform">Terraform</span><span class="selo">Atualização</span></div>
+      <h2>Atualização — HCSEC-2026-64: HashiCorp fecha a investigação do HCP Terraform sem evidência de acesso a dados pela plataforma</h2>
+      <p>Atualização do item da <a href="../2026-12-27/">edição de 27/12/2026</a> ("HCP Terraform: janela estendida de audit logs fecha em 28 de dezembro (HCSEC-2026-64)"): a conclusão da investigação da HashiCorp sobre o comprometimento de dezembro do HCP Terraform, publicada no boletim HCSEC-2026-64 e repercutida em 1º de janeiro, é que não há evidência de acesso a dados de clientes por meio de comprometimento da plataforma ou dos seus sistemas criptográficos. Segundo a empresa, foram dois caminhos ao mesmo tempo: atividade maliciosa nos sistemas internos de CI em 5 de dezembro, com exposição de credenciais internas de automação, e uso potencialmente malicioso de tokens de API de um pequeno subconjunto de organizações clientes, dentro do escopo das permissões que esses tokens já tinham. O serviço ficou suspenso de 9 a 15 de dezembro e voltou com auto-apply desligado para todos. A HashiCorp afirma ainda que não armazena tokens de clientes — só hashes HMAC-SHA512 —, que releases publicadas foram verificadas como autênticas e que produtos self-managed ficaram fora do escopo.</p>
+      <p>O que o boletim não responde é como os tokens de clientes foram parar em mãos erradas — a empresa não diz, e a hipótese de vazamento do lado do cliente (notebook, variável de CI, repositório) é inferência de terceiros, não afirmação oficial. Para quem usa HCP Terraform: se a sua organização recebeu aviso da HashiCorp, trate os tokens como comprometidos e rotacione; confira se o auto-apply continua desligado onde deveria estar; e lembre que a janela estendida de audit logs fechou em 28 de dezembro, então a revisão de atividade do período depende do que foi exportado antes disso.</p>
+      <div class="rodape">
+          <a href="https://discuss.hashicorp.com/raw/78844" target="_blank" rel="noopener">Fonte: discuss.hashicorp.com ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/plataforma.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card" data-cats="kubernetes observabilidade">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-kubernetes">Kubernetes</span></div>
+      <h2>CloudNativePG fecha 2026 como projeto incubating da CNCF e mira graduação; 1.30 sai de suporte em 10 de março</h2>
+      <p>O CloudNativePG — operador que roda PostgreSQL no Kubernetes — publicou em 31 de dezembro a retrospectiva de 2026: o projeto virou incubating da CNCF em 2 de novembro de 2026, com mais de 50 organizações listadas como adotantes, lançou as versões 1.29, 1.30 e 1.31 no ano e planeja pedir a graduação na CNCF em 2027, com meta de alcançá-la em 2028. As versões menores suportadas agora são a 1.31 e a 1.30, e a 1.30 chega ao fim de vida em 10 de março de 2027. O projeto também relata uso com OpenBao sobre Kubernetes, com PostgreSQL gerenciado pelo próprio operador e sem senhas, e planos de blueprints ligando PostgreSQL a OpenTelemetry e Keycloak.</p>
+      <p>Para quem opera banco em Kubernetes, o sinal prático é duplo: incubating não é graduated — governança e maturidade ainda estão em construção, e a graduação é plano, não fato — e quem está na 1.30 tem até 10 de março para subir para a 1.31 antes de ficar sem suporte. É o tipo de data que entra no calendário de upgrade da plataforma agora, não em março.</p>
+      <div class="rodape">
+          <a href="https://www.gabrielebartolini.it/articles/2026/12/cloudnativepg-in-2026-incubation-three-releases-and-an-ecosystem/" target="_blank" rel="noopener">Fonte: gabrielebartolini.it ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/observabilidade.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <div class="secao" id="secao-recentes">
+      <h3>Mais recentes</h3>
+      <a href="../2027-01-01/">Ver tudo ›</a>
+    </div>
+    <article class="card recente" data-cats="mercado">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-mercado">Mercado</span><span class="selo">Não confirmado</span></div>
+      <h2>Não confirmado — AWS teria elevado em 10% as tarifas de reserva das Nvidia B200 pela quinta vez, segundo a SemiPulse</h2>
+      <p>Segundo a SemiPulse, em briefing repercutido em 1º de janeiro, a AWS elevou em 10% as tarifas de reserva das GPUs Nvidia B200 pela quinta vez desde o lançamento, enquanto a SK Hynix teria comprometido mais de 21 trilhões de wons em equipamentos da ASML até 2028. É relato de uma única fonte especializada, sem confirmação da AWS — trate o número como não confirmado até aparecer em tabela de preços ou comunicado.</p>
+      <p>O fato útil, mesmo com o selo, é a direção: capacidade de GPU de ponta segue escassa e repricificada para cima, o que entra direto no custo de quem roda inferência ou treino em nuvem e em compromisso de reserva. Orçamento de plataforma com GPU para 2027 precisa de margem para reajuste, não de preço congelado na planilha.</p>
+      <div class="rodape">
+          <a href="https://www.semipulse.info/briefing/semipulse-daily-briefing-cpo-momentum-builds-aws-raises-semipulse" target="_blank" rel="noopener">Fonte: semipulse.info ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/mercado.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card recente" data-cats="brasil mercado">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-brasil">Brasil</span></div>
+      <h2>Salário mínimo de R$ 1.743, licença-paternidade de 10 dias e teto do MEI de R$ 110 mil entram em vigor em 2027</h2>
+      <p>Desde 1º de janeiro de 2027 valem três mudanças trabalhistas: o salário mínimo subiu para R$ 1.743 (Decreto nº 13.219/2026, reajuste de 7,5% sobre os R$ 1.621 de 2026); a licença-paternidade dobrou de 5 para 10 dias (Lei nº 15.371/2026, com 15 dias previstos para 2028 e 20 para 2029, esta última condicionada à meta fiscal), agora com salário-paternidade também para autônomos e MEIs que contribuem ao INSS; e o teto de faturamento do MEI subiu de R$ 81 mil para R$ 110 mil ao ano (Lei Complementar nº 238/2026), com permissão para contratar até dois empregados e contribuição mensal de R$ 87,15.</p>
+      <p>Para o setor, o efeito é em custo e em contratação: piso maior puxa contratos de suporte e operação precificados sobre salário mínimo, a licença maior entra no planejamento de escala de plantão, e o teto novo do MEI muda a conta de quem presta serviço de tecnologia como pessoa jurídica — inclusive o ponto em que vale migrar de regime.</p>
+      <div class="rodape">
+          <a href="https://fatoemfoconews.com.br/noticia/27010/salario-minimo-de-r-1-743-mudancas-no-mei-e-na-aposentadoria-entram-em-vigor-em-2027" target="_blank" rel="noopener">Fonte: fatoemfoconews.com.br ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/brasil.svg" alt="" loading="lazy">
+      </div>
+    </article>
+    <article class="card recente" data-cats="repos-ia">
+      <div class="linha">
+        <div class="texto">
+      <div class="meta"><span class="chip chip-repos">Repos de IA</span></div>
+      <h2>pbakaus/impeccable — +4.281 estrelas na semana</h2>
+      <p>Vocabulário de design para agente de programação, com comandos para refinar, revisar e detectar conteúdo genérico de IA. Em Rust, com crescimento sustentado de estrelas nos últimos 7 dias e 135.261 estrelas no total. Como qualquer skill que entra no agente que escreve o seu código, confira o que ela instrui antes de instalar — instrução de terceiro dentro do agente é superfície de risco, não só conveniência.</p>
+      <div class="rodape">
+          <a href="https://github.com/pbakaus/impeccable" target="_blank" rel="noopener">Fonte: GitHub ↗</a>
+        </div>
+        </div>
+        <img class="thumb" src="../img/repos.svg" alt="" loading="lazy">
+      </div>
+    </article>
+</main>
+
+<nav class="navdata" aria-label="Navegação por data da edição"><a class="navbtn" href="../2027-01-01/">‹ 1º jan</a><span class="navhoje">2 jan 2027</span><span class="navbtn off">›</span></nav>
+</div>
+
+<footer class="banner"><img src="../img/anuncio-fox.svg" alt="Fox prata 2013"><div class="adtexto"><div class="adtitulo">VENDE-SE: Fox prata 2013 do Nelson</div><div class="adapoio">Único dono? A gente não confirma. Mas tá prata e tá andando.</div></div><span class="adselo">Anúncio</span></footer>
+
+<script>
+  const input = document.getElementById('busca');
+  const caixa = document.getElementById('busca-caixa');
+  const cards = document.querySelectorAll('.card');
+  const vazio = document.getElementById('vazio');
+  const secao = document.getElementById('secao-recentes');
+  const botoes = document.querySelectorAll('.cat');
+  let categoria = '';
+  const normalizar = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  function filtrar() {
+    const termo = normalizar(input.value.trim());
+    let visiveis = 0, recentesVisiveis = 0;
+    cards.forEach(card => {
+      const okCat = !categoria || (card.dataset.cats || '').split(' ').includes(categoria);
+      const okTermo = !termo || normalizar(card.textContent).includes(termo);
+      const mostra = okCat && okTermo;
+      card.style.display = mostra ? '' : 'none';
+      if (mostra) { visiveis++; if (card.classList.contains('recente')) recentesVisiveis++; }
+    });
+    vazio.style.display = visiveis ? 'none' : 'block';
+    secao.style.display = recentesVisiveis ? '' : 'none';
+  }
+
+  const btnBusca = document.getElementById('btn-busca');
+  btnBusca.addEventListener('click', () => {
+    caixa.classList.toggle('aberta');
+    btnBusca.setAttribute('aria-expanded', caixa.classList.contains('aberta'));
+    if (caixa.classList.contains('aberta')) input.focus();
+    else { input.value = ''; filtrar(); }
+  });
+  input.addEventListener('input', filtrar);
+  botoes.forEach(btn => btn.addEventListener('click', () => {
+    botoes.forEach(b => { b.classList.remove('ativo'); b.setAttribute('aria-pressed', 'false'); });
+    btn.classList.add('ativo');
+    btn.setAttribute('aria-pressed', 'true');
+    categoria = btn.dataset.cat;
+    filtrar();
+  }));
+  const btnSino = document.getElementById('btn-sino');
+  const avisoSino = document.getElementById('aviso-sino');
+  btnSino.addEventListener('click', () => {
+    avisoSino.classList.toggle('aberto');
+    btnSino.setAttribute('aria-expanded', avisoSino.classList.contains('aberto'));
+  });
+
+  // Compartilhar notícia: botão em cada cartão, link direto para o cartão (#slug)
+  const toast = document.createElement('div');
+  toast.className = 'toast'; toast.setAttribute('role', 'status');
+  document.body.appendChild(toast);
+  let toastTimer;
+  function avisar(msg) {
+    toast.textContent = msg; toast.classList.add('mostra');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('mostra'), 2500);
+  }
+  const slug = s => normalizar(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  cards.forEach(card => {
+    const titulo = card.querySelector('h2')?.textContent.trim() || 'PED';
+    if (!card.id) card.id = slug(titulo);
+    const rodape = card.querySelector('.rodape');
+    if (!rodape || rodape.querySelector('.compartilhar')) return;
+    const btn = document.createElement('button');
+    btn.className = 'compartilhar'; btn.type = 'button';
+    btn.setAttribute('aria-label', 'Compartilhar esta notícia');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Compartilhar';
+    btn.addEventListener('click', async () => {
+      const url = location.origin + location.pathname + '#' + card.id;
+      const dados = { title: titulo + ' — PED', text: titulo, url };
+      if (navigator.share) {
+        try { await navigator.share(dados); return; }
+        catch (e) { if (e.name === 'AbortError') return; }
+      }
+      try { await navigator.clipboard.writeText(url); avisar('Link copiado'); }
+      catch (e) { avisar(url); }
+    });
+    rodape.appendChild(btn);
+  });
+  if (location.hash) {
+    const alvo = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (alvo) setTimeout(() => alvo.scrollIntoView({ block: 'start' }), 50);
+  }
+</script>
+</body>
+</html>
